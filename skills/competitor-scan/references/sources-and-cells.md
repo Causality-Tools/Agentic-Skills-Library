@@ -5,7 +5,8 @@ parts marked (checked).
 
 ## sources.csv
 
-The same columns as `desk-research`, so one log can be read by both, plus `whose`.
+`desk-research`'s columns without its optional `repeats`, plus `whose`, so a source can be copied from one log to the
+other.
 
 | Column | What goes in it |
 |---|---|

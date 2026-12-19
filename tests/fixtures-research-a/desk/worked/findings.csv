@@ -1,0 +1,5 @@
+id,question,finding,sources,confidence,reason,conflicts
+F-01,Q1,"Of workplaces with 10 to 49 staff, 38% mainly build the rota in a spreadsheet and 9% on paper; 41% use rota software",S-01 Findings,medium,"one survey with a stated method; S-05 repeats it and is not independent; work limited to supplied sources",F-02
+F-02,Q1,"Of member shops with fewer than 10 staff, 62% manage rotas on paper or in spreadsheets; 31% use software",S-03 How members run their week,medium,"one trade survey, members only, not weighted",F-01
+F-03,Q2,"57% of workplaces with 10 to 49 staff usually agree swaps in a group chat, 22% in person",S-01 Findings,medium,one survey with a stated method,
+F-04,Q3,"Rota software use is reported as growing quickly, with no rate given; one analyst said the market could double by 2030",S-05,low,"one news report, the growth claim not measured; the analyst quote gives no base",

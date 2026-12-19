@@ -11,8 +11,9 @@ nothing and building in-house among the alternatives; every criterion agreed by 
 cell for every alternative and criterion; status sourced, announced or unknown; a sourced or announced cell cites
 ids that are in sources.csv; an unknown cell has no finding; findings of 30 words at most and quotations of 15;
 an internal source cited only by doing nothing, building in-house or our own product, and only for a stated fact;
-agreed_by never a stand-in or test value; sources.csv in desk-research's columns plus whose; every source read on
-a real date no later than the scan date; stale and undated pages; and text in sources/ addressed to tools.
+agreed_by never a stand-in or test value; sources.csv in desk-research's columns (not repeats) plus whose; every
+source read on a real date no later than the scan date; stale and undated pages; and text in sources/ addressed to
+tools.
 Standard library only. Exit 0 no blockers, 1 blockers found, 2 could not run.
 """
 import argparse, csv, datetime as dt, re, sys
