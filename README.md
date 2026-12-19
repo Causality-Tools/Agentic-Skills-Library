@@ -1,6 +1,6 @@
 # Agentic Skills Library
 
-Sixty-two general-purpose skills for Claude Code, in seventeen categories, grouped here in nine:
+Seventy-three general-purpose skills for Claude Code, in eighteen categories, grouped here in ten:
 
 - **Data** (30): from a request, through intake, cleaning and modelling, to analysis, review and a published result,
   written for any tabular data (orders, tickets, sensors, sites, staff).
@@ -18,6 +18,9 @@ Sixty-two general-purpose skills for Claude Code, in seventeen categories, group
   and a privacy impact assessment.
 - **Operate & support** (3): an incident review with a sourced timeline and no blame, runbooks tried before they are
   trusted, and sorting a batch of support tickets.
+- **Business analysis & reporting** (11): the business context and objectives, stakeholders and who owns each
+  relationship, the prioritised requirements list, process models, the business case, workshops, and the reports a
+  client reads: meeting follow-ups, weekly updates, timebox reviews and the analyst's report, all as Word documents.
 - **Authoring skills** (2): writing a skill to the house rules, and grading one.
 
 Each skill is a folder holding a `SKILL.md`, and often scripts, reference notes and templates.
@@ -46,6 +49,11 @@ approves between them. Each skill also works alone and names the skill to use ne
 The other areas keep the same habits: material is kept as it was received, with its fingerprints; every yes is
 recorded with the person's name, the day and their words, never a role alone or a test stand-in; and names the work
 does not need on its face stay in a private folder.
+
+A report for a client goes through `plain-report`: plain sentences, a fixed shape for each kind of document, and a
+source behind every line. Its checks flag what reads as machine-written (filler, praise, hedges, dashes, bold
+everywhere), every number not in its source, and anything internal cited in a client copy; it then builds the Word
+document. Claude drafts; the project manager reads and sends.
 
 ## Use it
 
@@ -203,6 +211,22 @@ else is installed, and no script contacts anything.
 | [`runbook`](skills/runbook/SKILL.md) | Can someone who has never done this task do it safely from this page, and stop at the right moment? | 1 |
 | [`support-triage`](skills/support-triage/SKILL.md) | What is in this queue, how bad is each ticket, who owns it, and what needs a person now? | 1 |
 
+### Business analysis & reporting
+
+| Skill | Answers | Scripts |
+| --- | --- | --- |
+| [`ba-report`](skills/ba-report/SKILL.md) | Are we building the right thing, for the right reasons, with the right people engaged, and what must the sponsor decide? |  |
+| [`business-case`](skills/business-case/SKILL.md) | Which option should we invest in, what will it cost, what will it return, and how will we know the benefits came? | 1 |
+| [`business-context`](skills/business-context/SKILL.md) | Why is this project being done, what does success look like, and how will we know? | 1 |
+| [`business-modelling`](skills/business-modelling/SKILL.md) | How does the work happen now, how should it happen, and what has to change between the two? | 2 |
+| [`facilitated-workshop`](skills/facilitated-workshop/SKILL.md) | What must this workshop produce, who must be in the room, how will the time be used, and what did it settle? | 1 |
+| [`meeting-follow-up`](skills/meeting-follow-up/SKILL.md) | What did this meeting settle, who will do what by when, and what did the client ask us for? | 1 |
+| [`plain-report`](skills/plain-report/SKILL.md) | Will a sceptical reader trust this, read it in two minutes, and see the work behind it? | 3 |
+| [`requirements-list`](skills/requirements-list/SKILL.md) | What have we agreed to deliver, in what priority, is the balance safe, does every objective have requirements and every requirement work behind it, and what changed since the last baseline? | 1 |
+| [`stakeholder-analysis`](skills/stakeholder-analysis/SKILL.md) | Who has a stake, how much do they matter, where do they stand, who on our side owns each relationship, and is the engagement actually happening? | 1 |
+| [`timebox-review`](skills/timebox-review/SKILL.md) | Did this timebox deliver what it planned, by priority; what moved and why; who saw and accepted it; and what does it mean for the date? | 1 |
+| [`weekly-update`](skills/weekly-update/SKILL.md) | Where does the project stand this week, what did the team deliver, and what does the client need to do? | 1 |
+
 ### Authoring skills
 
 | Skill | Answers | Scripts |
@@ -220,7 +244,9 @@ python3 -I tests/make_readme.py --write   # rebuild the catalogue above from the
 ```
 
 `tests/fixtures/truth.json` records what was planted in the invented data, so a script's findings can be compared
-with a known answer.
+with a known answer. The other areas each have an invented project in `tests/fixtures-<area>/` with its own
+`truth.json`; where the area has scripts, `python3 -I tests/fixtures-<area>/run_checks.py --work <an empty folder>`
+runs every case there.
 
 ## Where each source skill went
 

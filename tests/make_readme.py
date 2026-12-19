@@ -40,10 +40,10 @@ def catalogue() -> str:
             continue
         text = f.read_text(encoding="utf-8")
         fm = front(text)
-        answers = re.search(r"^Answers:\s*\*\*(.+?)\*\*", text, re.M)
+        answers = re.search(r"^Answers:\s*\*\*(.+?)\*\*", text, re.M | re.S)  # the question may wrap
         scripts = len(list((d / "scripts").glob("*.py"))) if (d / "scripts").is_dir() else 0
         by.setdefault(fm.get("category", "?"), []).append(
-            (d.name, answers.group(1) if answers else "", scripts, len(text.encode()))
+            (d.name, " ".join(answers.group(1).split()) if answers else "", scripts, len(text.encode()))
         )
     lines: list[str] = []
     for cat, rows in by.items():

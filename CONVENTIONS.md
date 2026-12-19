@@ -214,7 +214,7 @@ evidence/                the approved answer library, shared by every bid: one f
 | `bids/` | beside each bid: `outcomes.csv`, `reasons.csv`, `win-rates.csv`; in a bid, `win-loss.md` and `pricing/` | win-loss-review, pricing-notes |
 | `launches/<release>/`, `stories/<customer>/`, `marketing/` | an announcement, a customer story, the content calendar | launch-announcement, case-study, content-calendar |
 | `project/` | people, the running log (actions, decisions, asks), meetings with their transcripts and follow-ups, weekly updates, timebox reviews | meeting-follow-up, weekly-update, timebox-review, plain-report |
-| `analysis/` | business context and objectives, stakeholders and engagement, the requirements list, models, the business case, workshops, business analysis reports | business-context, stakeholder-analysis, requirements-list, business-modelling, business-case, facilitated-workshop, ba-report |
+| `analysis/` | business context and objectives, stakeholders and engagement, the requirements list, models, the business case, workshops, business analysis reports; `decisions.md` | business-context, stakeholder-analysis, requirements-list, business-modelling, business-case, facilitated-workshop, ba-report |
 
 - **Habits every area shares.** Material as received goes in a `received/` folder with a `received.csv` of
   fingerprints (`file,bytes,sha256,recorded_on`) and is never changed. Each area keeps a `decisions.md`: dated
