@@ -116,7 +116,7 @@ def owners_picture(people, ours):
     groups = list(dict.fromkeys(order + sorted({p["group"] for p in people})))
     def often(g):
         counts = {o: sum(1 for p in people if p["group"] == g and p["how_often"] == o) for o in OFTEN}
-        return max(counts, key=counts.get).lower() if any(counts.values()) else "no set rhythm"
+        return ", ".join(o.lower() for o in OFTEN if counts[o]) or "no set rhythm"   # every rhythm in the group, in OFTEN's order
     def label(g):
         n = sum(1 for p in people if p["group"] == g)
         owned = any(p["owner"] for p in people if p["group"] == g)
