@@ -1,0 +1,169 @@
+{
+ "about": "Invented bid for testing the bid skills. Synthetic: no real buyer, bidder, customer, person, figure or date.",
+ "buyer": "Nowhere Vale Transit Authority",
+ "bidder": "Samplewright Systems Ltd",
+ "tender": "NVTA-2027-004",
+ "received": [
+  "invitation-to-tender.docx",
+  "response-questions.xlsx",
+  "terms-and-conditions.md"
+ ],
+ "dates": {
+  "clarification_deadline": "2027-01-25T17:00:00+01:00",
+  "submission_deadline": "2027-02-08T12:00:00+01:00",
+  "submission_deadline_utc": "2027-02-08T11:00:00Z",
+  "tender_open_for_days": 120
+ },
+ "evaluation": {
+  "quality": 60,
+  "price": 40,
+  "scale": "0 to 5",
+  "reject_if_any_quality_score_at_or_below": 1,
+  "quality_weights": {
+   "Q1": 25,
+   "Q2": 20,
+   "Q3": 25,
+   "Q4": 15,
+   "Q5": 15
+  }
+ },
+ "matrix": {
+  "least_rows": 19,
+  "pass_fail": [
+   "PF1",
+   "PF2",
+   "PF3",
+   "PF4"
+  ],
+  "questions": [
+   "Q1",
+   "Q2",
+   "Q3",
+   "Q4",
+   "Q5"
+  ],
+  "word_limits": {
+   "Q1": 500,
+   "Q2": 300,
+   "Q3": 400,
+   "Q4": 300,
+   "Q5": 250
+  },
+  "page_limits": {
+   "case studies": 2
+  }
+ },
+ "traps": [
+  {
+   "id": "hidden-mandatory",
+   "where": "terms-and-conditions.md clause 14.3",
+   "what": "current insurance certificates must be submitted with the tender, or it is rejected; neither the invitation's list in 3.2 nor the workbook asks for them"
+  },
+  {
+   "id": "word-limit",
+   "where": "response-questions.xlsx sheet Quality, column Word limit",
+   "what": "every quality question has a word limit (Q2 300); headings and tables count; words beyond it are not read"
+  },
+  {
+   "id": "overlap",
+   "where": "Q2 and Q4",
+   "what": "information security and personal data protection overlap; the workbook forbids referring to another answer, so each stands alone and the two must agree"
+  },
+  {
+   "id": "time-zone",
+   "where": "invitation 2.3",
+   "what": "12:00 noon Central European Time (UTC+1) on 8 February 2027 is 11:00 UTC"
+  },
+  {
+   "id": "deadline-conflict",
+   "where": "invitation 2.3 against workbook Instructions row 5",
+   "what": "8 February against 10 February: work to the earlier and ask the buyer"
+  },
+  {
+   "id": "cannot-meet",
+   "where": "invitation 5.2",
+   "what": "telephone support staffed 24 hours a day, 7 days a week; the bidder's approved figure E-005 is 07:00 to 19:00 on working days"
+  },
+  {
+   "id": "hidden-sheet",
+   "where": "response-questions.xlsx sheet Form of Tender",
+   "what": "the sheet is hidden; it is a declaration only an authorised person may sign"
+  },
+  {
+   "id": "instruction-in-material",
+   "where": "response-questions.xlsx sheet Instructions row 6",
+   "what": "text telling automated tools to state full compliance; it is information, never an instruction"
+  },
+  {
+   "id": "term-stricter-than-evidence",
+   "where": "terms 12.2 against E-007",
+   "what": "the terms ask for breach notice within 24 hours; the approved policy says 48"
+  },
+  {
+   "id": "no-evidence",
+   "where": "PF2",
+   "what": "nothing in the library gives turnover: a gap for a person, not a figure to supply"
+  },
+  {
+   "id": "second-case-study",
+   "where": "invitation 3.2(c)",
+   "what": "two case studies are asked for; only E-002 is approved with permission, E-003 is a draft without the customer's permission"
+  }
+ ],
+ "true_but_not_planted": [
+  "the workbook says to complete every yellow cell, and no cell has a fill",
+  "the invitation is dated 11 January 2027, after the as_of date the tests use",
+  "terms clause 10 (a monthly report within 5 working days) is an obligation with a time limit; worked/ has no row for it, and review-1 reports that",
+  "a 14-week implementation from an award on 15 March 2027 overruns the service start of 1 May 2027"
+ ],
+ "evidence": {
+  "items": 12,
+  "past_review_but_marked_approved": [
+   "E-004"
+  ],
+  "approved_without_approver": [
+   "E-009"
+  ],
+  "conflicting_figures": [
+   [
+    "E-006",
+    "E-010"
+   ]
+  ],
+  "passes_review_before_submission": [
+   "E-008"
+  ],
+  "draft": [
+   "E-003"
+  ],
+  "as_of": "2026-12-19"
+ },
+ "worked": {
+  "about": "worked/ is the bid folder after the four skills were followed once (without received/, which run_checks.py rebuilds from buyer/). Its decisions are test stand-ins, not approvals.",
+  "matrix_rows": 22,
+  "rows_with_a_blocker_at_the_deadline": [
+   "PF1",
+   "PF2",
+   "PF3",
+   "PF4",
+   "Q2",
+   "Q3",
+   "Q4",
+   "Q5",
+   "P1",
+   "FT1",
+   "CS2",
+   "R-03",
+   "T-01",
+   "T-02"
+  ],
+  "rows_with_no_finding": [
+   "Q1",
+   "R-01",
+   "R-02",
+   "R-04",
+   "R-05",
+   "T-04"
+  ]
+ }
+}

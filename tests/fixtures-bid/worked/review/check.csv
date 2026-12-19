@@ -1,0 +1,17 @@
+id,severity,issue,detail
+PF1,blocker,no answer,a gap is still open
+PF2,blocker,no answer,a gap is still open
+PF3,blocker,no answer,a gap is still open
+PF4,blocker,no answer,a gap is still open
+Q2,blocker,a gap is still open,
+Q3,blocker,a gap is still open,
+Q4,blocker,a gap is still open,
+Q5,blocker,a gap is still open,
+P1,blocker,no answer,a gap is still open
+FT1,blocker,awaits a person's signature,
+CS2,blocker,no answer,a gap is still open
+R-03,blocker,"mandatory, and the answer does not comply",
+T-01,blocker,no answer,a gap is still open
+T-02,blocker,cites evidence past its review date at 2027-02-08,E-008 review_by 2027-01-31
+T-03,major,"mandatory, and the answer complies only in part",
+CS1,note,page limit not measured: check the file by eye,2 pages
