@@ -97,8 +97,7 @@ In `outputs/data-report/<data-to date>/`:
 - A headline measure differs by more than 5% from a total the person already knows or published.
 - Two tables give different values for the same measure: report both once, and ask which leads.
 - The latest period is incomplete and the reader wants a trend from it (`reporting-lag` comes first).
-- Any group in a table to be shown has fewer than 10 records (`disclosure-check` comes first). A period of a
-  series is not a group: a low day does not stop a series (its reference, "Counts over time", has the rule).
+- Any group in a table to be shown has fewer than 10 records (`disclosure-check` comes first).
 
 ## Next
 

@@ -97,9 +97,7 @@ a person adds it to `"accept"` in the config. Never add it yourself.
   carry on: find how it got there.
 - `check-failed`: any other FAIL. `page-too-large`: over 10 images or 200 KB. Split it, and ask how.
 - The clone has uncommitted changes, or the page already exists with edits you did not make.
-- A table to be shown has a group of fewer than 10 records and `disclosure-check` has not seen it. A
-  period is not a group: a daily series is not stopped for a low day, when the whole series holds 10 or
-  more and a date cannot lead to a person (`disclosure-check`'s reference, "Counts over time").
+- A table to be shown has a group of fewer than 10 records and `disclosure-check` has not seen it.
 - The wiki's conventions cannot be told from its pages: fewer than 2 pages to copy from.
 - A figure is an SVG, the wiki does not show them, and no route to a PNG works here.
 

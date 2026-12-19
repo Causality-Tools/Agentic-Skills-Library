@@ -87,8 +87,6 @@ A rule with a name is checked by the script. One that fires ends the run: exit 1
   breakdown. This rule cannot be accepted.
 - `over-quarter-withheld`: more than 25% of the figures in a table would be withheld (step 6).
 - `small-total`: a row or column total is itself below the minimum count.
-- A series of counts over time has a low period: a period is not a group. The reference, "Counts over time",
-  says when such a series needs this check and when it does not.
 - An earlier release or an overlapping table exists and its counts cannot be found.
 - The table holds sums or averages where 1 contributor could make up most of a figure (see the reference).
 - The table has 3 or more dimensions or subtotals within rows: the script does not cover it.
