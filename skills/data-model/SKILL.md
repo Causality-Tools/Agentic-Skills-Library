@@ -1,6 +1,6 @@
 ---
 name: data-model
-description: Designs or checks how tables fit together - the grain of each table in one sentence, primary and foreign keys, cardinality intended against cardinality found, normalised or star shape - and tests it on the data (unique keys, orphans, join fan-out), writing a model a diagram can be drawn from. Use when tables must be joined, a join changes the row count, or a data model, entity-relationship diagram or star schema is asked for. Not for naming columns (use schema-map), removing repeated rows (use find-duplicates) or value rules (use data-validate).
+description: Designs or checks how tables fit together - the grain of each table in one sentence, primary and foreign keys, cardinality intended against cardinality found, normalised or star shape - and tests it on the data (unique keys, orphans, join fan-out), writing a model a diagram can be drawn from. Use when tables must be joined, a join changes the row count, or a data model, entity-relationship diagram or star schema is asked for. Not for naming columns (use schema-map), removing repeated rows (use find-duplicates), value rules (use data-validate) or drawing the picture itself (use draw-diagram).
 metadata:
   category: Structure & model
   version: "0.1"

@@ -1,0 +1,62 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram name="Diagram" id="page1">
+    <mxGraphModel dx="840" dy="500" grid="1" gridSize="10" page="1" pageWidth="840" pageHeight="500" background="#FFFFFF">
+      <root>
+        <mxCell id="0" /><mxCell id="1" parent="0" />
+
+        <!-- Order in the file is order on the page: title, zones, boxes, labels, connectors, legend. -->
+        <mxCell id="title" value="&lt;b&gt;Title&lt;/b&gt; · one line saying what this picture shows" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=16;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="40" y="16" width="700" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- A zone: an outline with no fill, drawn before the boxes it holds. -->
+        <mxCell id="z_group" value="Zone · what these boxes share" style="rounded=1;absoluteArcSize=1;arcSize=12;fillColor=none;strokeColor=#C9C9C9;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontStyle=1;html=1;fontFamily=Helvetica;fontSize=12;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="290" y="70" width="250" height="250" as="geometry" />
+        </mxCell>
+
+        <mxCell id="n_a" value="&lt;b&gt;Box A&lt;/b&gt;&lt;br&gt;what it is, in a few words" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontFamily=Helvetica;fontSize=12;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="40" y="115" width="170" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="n_b" value="&lt;b&gt;Box B&lt;/b&gt;&lt;br&gt;what it does" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontFamily=Helvetica;fontSize=12;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="310" y="120" width="210" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="n_c" value="&lt;b&gt;Box C&lt;/b&gt;&lt;br&gt;what it keeps" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontFamily=Helvetica;fontSize=12;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="310" y="220" width="210" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="n_d" value="&lt;b&gt;Box D&lt;/b&gt;&lt;br&gt;not built yet" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#666666;dashed=1;fontFamily=Helvetica;fontSize=12;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="620" y="215" width="170" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- Short connectors: side hints only, between boxes whose centres line up, so each runs straight.
+             The 80 px gaps between columns are the corridors. -->
+        <mxCell id="e_a_b" value="asks" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontFamily=Helvetica;fontSize=10;fontColor=#666666;strokeColor=#666666;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="n_a" target="n_b">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_b_c" value="saves" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontFamily=Helvetica;fontSize=10;fontColor=#666666;strokeColor=#666666;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="n_b" target="n_c">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c_d" value="will feed" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontFamily=Helvetica;fontSize=10;fontColor=#666666;strokeColor=#666666;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;dashed=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="n_c" target="n_d">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <!-- A long connector: waypoints carry it along the corridor under the zone (y = 350). -->
+        <mxCell id="e_d_a" value="will report to" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontFamily=Helvetica;fontSize=10;fontColor=#666666;strokeColor=#666666;endArrow=block;endFill=1;labelBackgroundColor=#FFFFFF;dashed=1;exitX=0.5;exitY=1;entryX=0.5;entryY=1;" edge="1" parent="1" source="n_d" target="n_a">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="705" y="350" /><mxPoint x="125" y="350" /></Array></mxGeometry>
+        </mxCell>
+
+        <!-- The legend: every id starts with "legend". Needed as soon as anything is dashed. -->
+        <mxCell id="legend" value="Legend" style="rounded=1;absoluteArcSize=1;arcSize=12;fillColor=none;strokeColor=#C9C9C9;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontStyle=1;html=1;fontFamily=Helvetica;fontSize=12;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="40" y="390" width="750" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_solid" value="exists today" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#666666;fontFamily=Helvetica;fontSize=11;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="60" y="424" width="120" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_dashed" value="planned" style="rounded=1;absoluteArcSize=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#666666;dashed=1;fontFamily=Helvetica;fontSize=11;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="200" y="424" width="120" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_arrow" value="blue: where it starts · green: does the work · yellow: keeps data&lt;br&gt;an arrow points from the one that acts to the one acted on" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=11;fontColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="340" y="418" width="440" height="42" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
