@@ -85,9 +85,12 @@ class Doc:
     def table(self, rows):
         cols = max(len(r) for r in rows)
         rows = [r + [""] * (cols - len(r)) for r in rows]
-        word = lambda c: max((len(w) for w in c.split()), default=1) + 2   # never narrower than its longest word
-        weight = [max(max(word(r[j]) for r in rows), min(max(len(r[j]) for r in rows), 40)) for j in range(cols)]
-        widths = [int(self.width * w / sum(weight)) for w in weight]
+        tw = lambda n: n * 135 + 240   # twips for n characters of 10 pt Arial, capitals included, plus cell margins
+        mins = [tw(max(max((len(w) for w in r[j].split()), default=1) for r in rows)) for j in range(cols)]   # never break a word
+        extra = [max(tw(min(max(len(r[j]) for r in rows), 40)) - m, 0) for j, m in enumerate(mins)]
+        spare = self.width - sum(mins)
+        widths = ([int(self.width * m / sum(mins)) for m in mins] if spare <= 0 else
+                  [m + int(spare * (e / sum(extra) if sum(extra) else m / sum(mins))) for m, e in zip(mins, extra)])
         border = "".join(f'<w:{s} w:val="single" w:sz="4" w:space="0" w:color="BFBFBF"/>' for s in ("top", "left", "bottom", "right", "insideH", "insideV"))
         x = [f'<w:tbl><w:tblPr><w:tblW w:w="{self.width}" w:type="dxa"/><w:tblBorders>{border}</w:tblBorders><w:tblLayout w:type="fixed"/>'
              '<w:tblCellMar><w:top w:w="40" w:type="dxa"/><w:left w:w="80" w:type="dxa"/><w:bottom w:w="40" w:type="dxa"/>'
