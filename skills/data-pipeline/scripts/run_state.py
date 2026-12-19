@@ -25,7 +25,7 @@
 
 Exit 0 done, 1 done with blockers (something changed, failed or is out of date), 2 could not run.
 """
-import argparse, hashlib, json, shutil, sys
+import argparse, hashlib, json, re, shutil, sys
 from datetime import date, datetime, timezone
 from pathlib import Path
 
@@ -126,6 +126,8 @@ def approve(a, out, key, done, state):
     who, on = a.by.strip(), said_on(a.on)
     if not who:
         stop('say who approves: --by "<their name or initials>". Nothing was approved.')
+    if re.search(r"\b(stand-in|test)\b", who, re.I):
+        stop('--by is a test or stand-in. Only the person who approves is recorded. Nothing was approved.')
     if a.words is not None:                                 # the person said it in words: record exactly that
         words = a.words.strip()
         if not words:

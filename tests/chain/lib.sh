@@ -5,7 +5,7 @@ export PYTHONDONTWRITEBYTECODE=1                                # and -B below: 
 PYTHON="${PYTHON:-python3}"
 ASOF=2026-12-05        # the day the invented extract was taken (tests/make_fixture.py)
 TODAY=2026-12-19       # the test's fixed "decided on" and "issued" day, so that two runs write the same files
-WHO="the test, playing the person"
+WHO="A. Sample"                  # an invented person, played by the test; never a word a script refuses
 
 py() { "$PYTHON" -B "$@"; }
 

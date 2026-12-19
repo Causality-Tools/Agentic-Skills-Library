@@ -100,6 +100,8 @@ def main():
         if r["status"] == "approved":
             lacks = [k for k in ("source", "owner", "approved_on", "review_by") if not r[k]] + ([] if (head or {}).get("approved_by") else ["approved_by"])
             if lacks: add("blocker", at, f"approved without: {', '.join(lacks)}")
+            if re.search(r"\b(stand-in|test)\b", (head or {}).get("approved_by", ""), re.I):
+                add("blocker", at, "approved_by is a test or stand-in, never a real approval")
             if r["kind"] in NEEDS_PERMISSION and (head or {}).get("permission", "").lower() in ("", "none", "no", "not needed"):
                 add("blocker", at, f"a {r['kind']} approved without a recorded permission")
             review = day(r["review_by"])

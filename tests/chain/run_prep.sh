@@ -51,6 +51,7 @@ run 2 "next stage blocked by the gate" state --stage schema-map --status done
 run 2 "approval with no words and no terminal is refused" state --approve data-profile --by "$WHO"
 run 2 "approval with empty words is refused" state --approve data-profile --by "$WHO" --words "  "
 run 2 "approval with no name is refused" state --approve data-profile --by "" --words "Yes, approved."
+run 2 "approval from a test stand-in is refused" state --approve data-profile --by "Test stand-in" --words "Yes, approved."
 run 2 "still blocked: nothing was approved" state --stage schema-map --status done
 approve data-profile "Yes, I have read the findings and the personal columns. Approved, go on to the structure."
 run 0 "recording the approved stage again changes nothing" state --stage data-profile --status done --in outputs/data-profile
@@ -88,6 +89,7 @@ draft clean-dates.json
 run 0 "dates check with config" py "$CD" --in data/work/schema-map --out data/work/clean-dates --config config/clean-dates.json --check
 run 2 "dates repair refused unconfirmed" py "$CD" --in data/work/schema-map --out data/work/clean-dates --config config/clean-dates.json
 run 2 "a yes with empty words is refused" py "$RC" --config config/clean-dates.json --by "$WHO" --words "" --on "$TODAY"
+run 2 "a yes from a test stand-in is refused" py "$RC" --config config/clean-dates.json --by "TEST STAND-IN" --words "Yes." --on "$TODAY"
 run 2 "a yes with no name is refused" py "$RC" --config config/clean-dates.json --by " " --words "Yes." --on "$TODAY"
 run 2 "dates repair still refused: nothing was confirmed" py "$CD" --in data/work/schema-map --out data/work/clean-dates --config config/clean-dates.json
 said_yes clean-dates.json "Yes. The window, the pairs and the serials are right, go ahead with the repair."
