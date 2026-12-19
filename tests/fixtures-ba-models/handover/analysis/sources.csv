@@ -1,0 +1,8 @@
+id,kind,where,dated,audience,says
+M-1,meeting,project/meetings/2026-12-10-claims-workshop/transcript.csv,2026-12-10,client,Claims process workshop with operations and finance
+S-8,document,project/calendar.csv,2026-12-18,client,Booked: costs review with Eve Sample on 5 Jan; access check with Gus Sample on 6 Jan
+S-9,document,analysis/plan.md,2026-12-18,client,Form testing planned for timebox 4
+S-10,document,analysis/stakeholders/raci.csv,2026-12-18,client,Responsibilities for 3 areas
+S-11,document,project/meetings/2026-12-10-claims-workshop/attendance.csv,2026-12-10,client,Workshop attendance: 4 from operations
+S-12,document,research/requirements/claims/requirements.csv,2026-12-15,client,Requirements R-3 to R-5: the form checks itself; approval online; claims post to the ledger
+S-13,document,analysis/models/claims/gaps.csv,2026-12-18,client,4 gaps between the current and target process

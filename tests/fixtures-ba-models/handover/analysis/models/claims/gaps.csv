@@ -1,0 +1,5 @@
+id,area,current,target,change,kind,owner,source
+G-1,Form,Paper form returned by post when incomplete,Online form that checks itself,Build checks into the form,technology,Cy Sample,R-3
+G-2,Approval,Signature on paper,Approval online,Give managers an approval screen,technology,Cy Sample,R-4
+G-3,Ledger,Finance types each claim again,Claims post to the ledger,Agree the ledger feed,data,Gus Sample,R-5
+G-4,Rules,Rules held by the policy team on paper,Rules set in the system,Agree who keeps the rules up to date,policy,Eve Sample,R-6

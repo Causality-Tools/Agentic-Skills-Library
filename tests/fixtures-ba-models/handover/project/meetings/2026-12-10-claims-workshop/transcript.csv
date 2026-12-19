@@ -1,0 +1,17 @@
+n,start,speaker,text
+1,0:00,Ana Sample,Thanks for coming. Today we map how an expense claim runs now.
+2,0:40,Fay Sample,I brought four of my team who handle claims every day.
+3,1:10,Hal Sample,It starts when someone needs to claim back what they spent.
+4,1:45,Ana Sample,What happens first?
+5,2:05,Hal Sample,They fill in the paper form. It often comes back incomplete.
+6,2:50,Ana Sample,Who looks at it next?
+7,3:10,Fay Sample,Their team manager checks it and signs it.
+8,3:40,Ana Sample,Then finance?
+9,4:00,Eve Sample,Finance checks the form is complete.
+10,4:30,Ana Sample,And when it is not complete?
+11,4:50,Eve Sample,We post it back. That takes about five working days.
+12,5:30,Hal Sample,I am happy to test anything that stops the forms coming back.
+13,6:00,Eve Sample,When it is complete we type it into the ledger. So it is typed twice.
+14,6:40,Fay Sample,If the form checked itself it would save my team a lot of time.
+15,7:20,Eve Sample,Then we pay the claim.
+16,7:45,Hal Sample,And the claimant is paid.

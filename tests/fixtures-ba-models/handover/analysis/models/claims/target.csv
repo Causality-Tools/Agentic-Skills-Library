@@ -1,0 +1,6 @@
+id,lane,step,kind,next,pain,source
+T1,Claimant,Claim needed,start,T2,,R-2
+T2,Claimant,Fill in online form,task,T3,,R-3
+T3,Team manager,Approve online,task,T4,,R-4
+T4,Finance,Pay claim,task,T5,,R-5
+T5,Claimant,Paid,end,,,R-5

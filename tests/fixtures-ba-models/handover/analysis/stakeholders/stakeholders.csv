@@ -1,0 +1,7 @@
+name,group,organisation,role,influence,interest,stance,wanted,owner,how,how_often,source,notes
+Dee Sample,Sponsor office,Samplecorp,sponsor,High,High,Supporter,Champion,Ben Sample,Meeting,Weekly,S-1,
+Eve Sample,Finance,Samplecorp,finance lead,High,Medium,Critic,Supporter,Ana Sample,Meeting,Fortnightly,M-4:2,asks about running costs
+Fay Sample,Operations,Samplecorp,operations manager,Medium,High,Neutral,Supporter,Ana Sample,Workshop,Each timebox,M-1:9,
+Gus Sample,IT services,Samplecorp,IT manager,High,Low,Neutral,Neutral,Cy Sample,Call,Monthly,S-2,
+Hal Sample,Operations,Samplecorp,operations supervisor,Low,High,Champion,Champion,Ana Sample,Demo,Each timebox,M-1:12,
+Ivy Sample,Finance,Samplecorp,finance analyst,Low,Low,Unknown,Supporter,,Email,As needed,S-3,

@@ -1,0 +1,9 @@
+id,lane,step,kind,next,pain,source
+S1,Claimant,Claim needed,start,S2,,M-1:3
+S2,Claimant,Fill in paper form,task,S3,Form often comes back incomplete,M-1:5
+S3,Team manager,Check and sign,task,S4,,M-1:7
+S4,Finance,Form complete?,decision,S5:Yes;S6:No,,M-1:9
+S6,Finance,Return form by post,task,S2,Takes 5 working days,M-1:11
+S5,Finance,Key into ledger,task,S7,Typed twice: form then ledger,M-1:13
+S7,Finance,Pay claim,task,S8,,M-1:15
+S8,Claimant,Paid,end,,,M-1:16

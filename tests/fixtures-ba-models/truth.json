@@ -1,0 +1,27 @@
+{
+  "on": "2026-12-18",
+  "stakeholders": {
+    "facts": 18,
+    "says": {
+      "STK-1": "Stakeholder groups: 4; with a named owner: 4 of 4; stakeholders: 6; contacts from 2026-11-21 to 2026-12-18: 5",
+      "STK-2": "Areas: 3; with exactly one accountable: 3 of 3; with a responsible: 3 of 3",
+      "STK-3": "Overdue for contact on 2026-12-18: 2 of 6 stakeholders",
+      "STK-4": "Stance changes from 2026-11-21 to 2026-12-18: 1; towards wanted: 1",
+      "STK-6": "Group Finance: stakeholders 2; owners Ana Sample; contacts 1; last contact 2026-11-28; overdue 1 of 2",
+      "STK-10": "Owner Ana Sample: groups Finance, Operations; relationships 3; contacts due a month 6; contacts from 2026-11-21 to 2026-12-18: 3",
+      "STK-14": "Eve Sample (Finance): influence High, interest Medium, stance Critic, wanted Supporter, last contact 2026-11-28, overdue yes"
+    }
+  },
+  "models": {
+    "summary": "0 blockers; current 8 steps, 4 hand-offs, 3 pains; target 5 steps, 3 hand-offs; 4 gaps; wrote 5 facts",
+    "current": "8 steps in 3 lanes, 8 connectors, 3 pains",
+    "target": "5 steps in 3 lanes, 4 connectors, 0 pains",
+    "context": "5 entities, 8 flows",
+    "says": {
+      "MOD-1": "Current process: steps 8; lanes 3; hand-offs 4; choices 1; pains 3",
+      "MOD-3": "From current to target: steps 8 to 5; hand-offs 4 to 3",
+      "MOD-4": "Gaps: 4; data 1; technology 2; policy 1",
+      "MOD-5": "Current process confirmed by Fay Sample on 2026-12-12"
+    }
+  }
+}
