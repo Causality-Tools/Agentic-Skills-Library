@@ -1,0 +1,10 @@
+number,title,base,merged_on,commits,body
+41,Filter a board by label,main,2027-01-13,2d7b9f0,"Adds a label picker above the columns. Choosing one or more labels shows only cards with any of them. Clearing the picker shows all cards."
+42,Export board to spreadsheet,main,2027-01-15,3f6c1b4,"Adds Export in the board menu, writing every card to a spreadsheet file."
+43,Read the data directory from data.dir,main,2027-02-02,70c4a12,"Replaces storage.path with data.dir. See the commit message for the upgrade step."
+44,Check board membership before serving an attachment,main,2027-02-05,81fe3d9,"Security fix. Details are in TW-105; please do not copy them here."
+45,"Revert ""Export board to spreadsheet""",main,2027-02-12,a05e9f8,"Dates were written as text in some locales. Reverting until it is fixed."
+46,Keep due dates on the chosen day west of UTC,main,2027-02-17,b6d4c30,"Saves due dates as dates, not as midnight local time."
+47,Load card comments only when a card is opened,main,2027-02-20,c7a2e55,"Should be roughly twice as fast to open a big board. Not measured yet."
+48,Offline mode,experiment/offline-mode,2027-02-22,f1e2d3c,"Cards can be edited without a connection and sync when it returns."
+49,Deprecate tw import --legacy,main,2027-02-24,d93f0a1,"Prints a warning on every run of the legacy importer."

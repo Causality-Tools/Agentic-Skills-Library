@@ -1,0 +1,12 @@
+{
+  "name": "tallyweave",
+  "version": "2.3.0",
+  "description": "A small task board for teams (invented for testing)",
+  "author": "",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "build": "node build.js",
+    "test": "node test.js"
+  }
+}

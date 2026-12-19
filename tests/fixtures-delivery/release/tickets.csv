@@ -1,0 +1,10 @@
+id,title,status,resolution,labels,fix_version,description
+TW-101,Filter a board by label,Closed,Done,feature,2.4.0,"Requested by Northbank Pantry during their renewal call. They want to see only the cards for one team at a time."
+TW-102,Export a board to a spreadsheet,Closed,Done,feature,2.4.0,"Export every card of a board, with its column, labels and due date, to a spreadsheet file."
+TW-103,Board does not load when a card title is empty,Closed,Done,bug,2.3.1,"A card saved with an empty title stops the whole board from loading."
+TW-104,Let the data directory be set in config,Closed,Done,feature,2.4.0,"Operators want the data outside the install folder. Use a new setting data.dir."
+TW-105,Attachments can be downloaded from other boards,Closed,Done,security,2.4.0,"Reported by Sam Reporter (sam.reporter@example.com). Any signed-in user can download an attachment from a board they are not a member of: GET /api/attachments/<id> with another board's attachment id returns the file. Ids are sequential so they can be guessed. Seen on the server at boards.northbank.example. Severity high. No advisory published yet; the security rota will decide the advisory and the date."
+TW-106,Dark theme,Closed,Won't do,feature,,"Not planned this year."
+TW-107,Due date shows one day early,Closed,Done,bug,2.4.0,"Users west of UTC see due dates one day early."
+TW-108,Retire the legacy importer,Closed,Done,feature,2.4.0,"Deprecate tw import --legacy in 2.4. Removal date not agreed."
+TW-109,Show board activity feed,Closed,Duplicate,feature,,"Duplicate of TW-077."
