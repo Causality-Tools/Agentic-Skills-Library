@@ -17,7 +17,9 @@ A team wants to learn from people who use, buy or could use what it makes, befor
 not working. This skill plans the round and writes up what was heard.
 
 Not for: published sources (`desk-research`); named alternatives (`competitor-scan`); turning findings into
-needs (`requirements-discovery`); a customer story (`case-study`); tabulating a survey (`summarise-data`).
+needs (`requirements-discovery`); a customer story (`case-study`); tabulating a survey (`summarise-data`);
+a meeting's follow-up (`meeting-follow-up`) or a workshop (`facilitated-workshop`); who has a stake and who
+owns each relationship (`stakeholder-analysis`).
 
 ## Needs
 

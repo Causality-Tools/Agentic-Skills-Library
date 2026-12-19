@@ -18,7 +18,8 @@ The report states what the tables hold. It works nothing out itself.
 
 Not for: a page the reader filters (use `build-dashboard`); handing over tables (use `export-dataset`);
 putting a finished report on a wiki (use `publish-to-wiki`); a measure nobody has computed yet (go back
-to `summarise-data`, `time-series` or the skill that makes it).
+to `summarise-data`, `time-series` or the skill that makes it); the analyst's report to a sponsor (use
+`ba-report`) or a weekly status (use `weekly-update`).
 
 ## Needs
 

@@ -18,7 +18,8 @@ should change, a risk has passed or happened, or nobody is sure the register is 
 
 Not for: recording a choice that was made (`decision-record`); assessing how a project uses personal data
 (`privacy-impact`); learning from something that already went wrong (`incident-review`); checking a process
-against a policy (`policy-check`).
+against a policy (`policy-check`); who has a stake and who owns each relationship (`stakeholder-analysis`,
+whose map a stakeholder risk cites).
 
 ## Needs
 

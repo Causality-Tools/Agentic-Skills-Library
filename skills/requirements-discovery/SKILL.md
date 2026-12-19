@@ -18,7 +18,8 @@ into needs and requirements that a team can build a backlog from.
 
 Not for: gathering the findings it starts from (`user-interviews`, `desk-research`, `competitor-scan`); sorting
 incoming tickets (`support-triage`); a buyer's tender (`rfp-intake`); an analysis's questions (`analysis-brief`);
-a brief whose needs are already stated, ready for epics and stories (`backlog-shaping`).
+a brief whose needs are already stated, ready for epics and stories (`backlog-shaping`); keeping the agreed
+list's priorities, balance and coverage over the project (`requirements-list`).
 
 ## Needs
 

@@ -18,7 +18,7 @@ wants it checked; or someone asks for the quantities to be put into the pricing 
 
 Not for: writing the answers or filling other forms (`rfp-answer`); the whole bid's review and verdict
 (`rfp-review`, which reads these notes); reading the buyer's pack (`rfp-intake`); learning from a result
-(`win-loss-review`).
+(`win-loss-review`); a case for investing, with options and benefits (`business-case`).
 
 ## Needs
 

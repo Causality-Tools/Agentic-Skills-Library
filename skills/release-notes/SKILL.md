@@ -18,7 +18,7 @@ changed, what broke and what to do about it.
 
 Not for: a marketing announcement that picks the highlights and sells them (`launch-announcement`, which may
 start from approved notes); other wiki pages (`living-wiki`); recording a decision made along the way
-(`decision-record`); building the stories themselves (`story-delivery`).
+(`decision-record`); building the stories themselves (`story-delivery`); a weekly status (`weekly-update`).
 
 ## Needs
 

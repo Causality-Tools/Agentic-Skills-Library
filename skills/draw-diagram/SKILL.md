@@ -18,7 +18,8 @@ wants an existing `.drawio` file changed, repaired or exported.
 
 Not for: finding out what is in a software system (`architecture-diagram`, which hands its confirmed list to
 this skill); a chart of numbers (`build-dashboard`, `data-report`); deciding grain, keys and links
-(`data-model`, whose `model.md` this skill draws from).
+(`data-model`, whose `model.md` this skill draws from); how the business works now and is to work, with the
+gaps between them (`business-modelling`).
 
 ## Needs
 

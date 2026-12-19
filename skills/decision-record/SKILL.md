@@ -19,7 +19,8 @@ accident, or reversed without anyone noticing.
 Not for: changing the pages that describe the product after the decision (use `living-wiki`); building the first
 decisions page of a new wiki from old notes (use `wiki-setup`); a choice still being argued, which is a discussion
 and not a decision; a note of who is doing what, which is backlog; keeping the project's risks and their ratings
-(`risk-register`); a review of what went wrong in an incident (`incident-review`).
+(`risk-register`); a review of what went wrong in an incident (`incident-review`);
+the decisions and actions of one meeting (`meeting-follow-up`).
 
 ## Needs
 

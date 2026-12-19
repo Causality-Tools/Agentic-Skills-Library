@@ -18,7 +18,8 @@ Answers: **what is one row of each table, how do the tables join, and do the key
 - When asked for a data model, an entity-relationship diagram, or a star schema for reporting.
 
 Not for: column names and types (`schema-map`); repeated records (`find-duplicates`); ranges, allowed values and
-date order (`data-validate`); personal data (`protect-personal-data`).
+date order (`data-validate`); personal data (`protect-personal-data`); how the business works and the
+process around the data (`business-modelling`).
 
 ## Needs
 

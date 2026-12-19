@@ -18,7 +18,8 @@ of stories) and the team needs a backlog it can pick up: epics, stories, criteri
 
 Not for: a brief whose needs still have to be found or backed by evidence (`requirements-discovery`, which
 comes first); building a story already agreed, or proposing the next run of agreed stories (`story-delivery`);
-recording a choice made while shaping (`decision-record`); other wiki pages (`living-wiki`).
+recording a choice made while shaping (`decision-record`); other wiki pages (`living-wiki`); the whole list's
+priorities, balance and coverage (`requirements-list`).
 
 ## Needs
 

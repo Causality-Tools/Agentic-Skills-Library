@@ -16,7 +16,8 @@ Answers: **what exactly are we being asked, and how will we know we have answere
 - A request, email, ticket or briefing document asks for analysis, a report, a dashboard or "some numbers".
 - Before choosing methods, and before cleaning decisions that depend on what the data is for.
 - Not for answering a question from published sources (`desk-research`) or from interviews (`user-interviews`), or
-  product or user requirements (`requirements-discovery`).
+  product or user requirements (`requirements-discovery`), or a project's objectives and how its success is
+  measured (`business-context`).
 - Not for running the work (`data-pipeline`), describing the data (`data-profile`) or reviewing results
   (`result-review`).
 

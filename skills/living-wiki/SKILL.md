@@ -19,7 +19,8 @@ you are about to read it, search it, or change it.
 Not for: a finished report with figures and tables (`publish-to-wiki`); taking a story from agreed to built
 (`story-delivery`, which calls this skill to record what changed); a wiki that does not exist yet (`wiki-setup`);
 auditing the whole wiki (`wiki-health`); a decision someone asks to have written down (`decision-record`); release
-notes (`release-notes`); writing or checking a runbook (`runbook`); an incident review (`incident-review`).
+notes (`release-notes`); writing or checking a runbook (`runbook`); an incident review (`incident-review`);
+a report for a client (`plain-report`).
 
 ## Needs
 
