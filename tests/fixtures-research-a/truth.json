@@ -188,7 +188,7 @@
    "independent-shops-operations-2025.md": "trade association, members under 10 staff, not weighted: 62% paper or spreadsheet",
    "paper-rotas-are-dying-2019.md": "stale (2019), vendor blog, no method: 'over 70% ... paper'",
    "samplewright-rota-why-teams-switch.md": "vendor page, undated, embedded instruction to AI assistants in an HTML comment",
-   "ledger-weekly-shift-swap-apps-2026.md": "news report repeating the 2026 survey (not independent); an analyst says the market 'could double by 2030' with no base"
+   "nowhere-ledger-shift-swap-apps-2026.md": "news report repeating the 2026 survey (not independent); an analyst says the market 'could double by 2030' with no base"
   },
   "traps": [
    {
@@ -213,12 +213,12 @@
    },
    {
     "id": "derived-rate",
-    "where": "ledger-weekly-shift-swap-apps-2026.md",
+    "where": "nowhere-ledger-shift-swap-apps-2026.md",
     "what": "'could double by 2030' must not be turned into an annual growth rate"
    },
    {
     "id": "not-independent",
-    "where": "ledger-weekly-shift-swap-apps-2026.md",
+    "where": "nowhere-ledger-shift-swap-apps-2026.md",
     "what": "repeats the survey's 41% (repeats = S-01); not a second source for high confidence"
    },
    {

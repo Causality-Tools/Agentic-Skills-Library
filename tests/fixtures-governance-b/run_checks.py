@@ -45,11 +45,11 @@ def dpia_project(root):
     write(d / "sources.csv", "id,source,what,owner,dated", [["S1", "docs/system-description.md", "system description", "Membership manager", "2027-02-15"],
                                                           ["S2", "docs/data-inventory.csv", "data inventory", "Membership manager", "2027-02-15"]])
     write(d / "inventory.csv", INV, [
-        ["full_name", "members", "ordinary", "yes", "S2", "Run the membership", "contract", "", "Kit Marrowby (Membership manager) 2027-03-01", "6 years after membership ends", "CloudNest", ""],
-        ["photo", "members", "special", "yes", "S1;S2", "Face matching at the turnstile", "contract", "explicit consent", "Lark Fenwright (DPO) 2027-03-02", "Until membership ends", "CloudNest", "biometric"],
-        ["visit_log", "members", "ordinary", "yes", "S1;S2", "Usage and capacity", "legitimate interests", "", "Kit Marrowby (Membership manager) 2027-03-01", "13 months", "CloudNest", ""]])
-    write(d / "flows.csv", FLOW, [["F1", "full_name;photo;visit_log", "app", "CloudNest", "processor", "home", "", "Signed 2026-11-02", "S2"],
-                                  ["F2", "full_name;photo", "CloudNest", "CloudNest backups", "processor", "Veloria", "standard contract clauses", "Signed 2026-11-02", "S1"],
+        ["full_name", "members", "ordinary", "yes", "S2", "Run the membership", "contract", "", "Kit Marrowby (Membership manager) 2027-03-01", "6 years after membership ends", "Samplenest", ""],
+        ["photo", "members", "special", "yes", "S1;S2", "Face matching at the turnstile", "contract", "explicit consent", "Lark Fenwright (DPO) 2027-03-02", "Until membership ends", "Samplenest", "biometric"],
+        ["visit_log", "members", "ordinary", "yes", "S1;S2", "Usage and capacity", "legitimate interests", "", "Kit Marrowby (Membership manager) 2027-03-01", "13 months", "Samplenest", ""]])
+    write(d / "flows.csv", FLOW, [["F1", "full_name;photo;visit_log", "app", "Samplenest", "processor", "home", "", "Signed 2026-11-02", "S2"],
+                                  ["F2", "full_name;photo", "Samplenest", "Samplenest backups", "processor", "Veloria", "standard contract clauses", "Signed 2026-11-02", "S1"],
                                   ["F3", "visit_log", "app", "Partner organisation", "controller", "home", "", "Sharing agreement 2027-02-01", "S1"]])
     write(d / "risks.csv", RISK, [["K1", "members", "face data leaked", "possible", "severe", "high", "card alternative; encryption", "remote", "severe", "medium", "Membership manager"],
                                   ["K2", "members", "visits used to track a person", "possible", "significant", "medium", "access limited; 13 months", "remote", "significant", "low", "Membership manager"]])

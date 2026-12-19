@@ -1,6 +1,6 @@
 # Shift-swap apps gain ground among small employers (invented)
 
-The Ledger Weekly, 2026-09-02
+The Nowhere Ledger, 2026-09-02
 
 Rota software use has grown quickly among small employers, according to a survey by the Institute for Workplace
 Practice, which found that 41% of workplaces with 10 to 49 staff now use dedicated software.

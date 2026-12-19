@@ -1,15 +1,15 @@
 field,description,source,purpose,lawful_basis,retention,stored_in
-member_id,Number given at joining,app,Run the membership,contract,6 years after membership ends,CloudNest
-full_name,Member's name,member,Run the membership,contract,6 years after membership ends,CloudNest
-email,Member's email,member,Bookings and newsletter,contract,6 years after membership ends,CloudNest
-mobile,Member's mobile number,member,Booking reminders,contract,6 years after membership ends,CloudNest
-date_of_birth,For junior and senior prices,member,Set the price,contract,6 years after membership ends,CloudNest
-home_postcode,Address for letters,member,Run the membership,contract,6 years after membership ends,CloudNest
-membership_type,Adult junior senior family,member,Set the price,contract,6 years after membership ends,CloudNest
-concession_type,Discount type,member,Set the price,contract,6 years after membership ends,CloudNest
-photo,For the membership card,member,Identify the member,contract,Until membership ends,CloudNest
-emergency_contact,Name and phone of someone to call,member,Safety,legitimate interests,Until membership ends,CloudNest
-payment_reference,Reference from PayGate,PayGate,Take payments,contract,6 years after payment,PayGate
-visit_log,Each entry: centre door and time,turnstile,Usage and capacity,legitimate interests,,CloudNest
-induction_notes,Instructor notes from the first visit,instructor,Adapt sessions,,Until membership ends,CloudNest
-marketing_opt_in,Newsletter choice,member,Newsletter,,Until withdrawn,CloudNest
+member_id,Number given at joining,app,Run the membership,contract,6 years after membership ends,Samplenest
+full_name,Member's name,member,Run the membership,contract,6 years after membership ends,Samplenest
+email,Member's email,member,Bookings and newsletter,contract,6 years after membership ends,Samplenest
+mobile,Member's mobile number,member,Booking reminders,contract,6 years after membership ends,Samplenest
+date_of_birth,For junior and senior prices,member,Set the price,contract,6 years after membership ends,Samplenest
+home_postcode,Address for letters,member,Run the membership,contract,6 years after membership ends,Samplenest
+membership_type,Adult junior senior family,member,Set the price,contract,6 years after membership ends,Samplenest
+concession_type,Discount type,member,Set the price,contract,6 years after membership ends,Samplenest
+photo,For the membership card,member,Identify the member,contract,Until membership ends,Samplenest
+emergency_contact,Name and phone of someone to call,member,Safety,legitimate interests,Until membership ends,Samplenest
+payment_reference,Reference from Samplepay,Samplepay,Take payments,contract,6 years after payment,Samplepay
+visit_log,Each entry: centre door and time,turnstile,Usage and capacity,legitimate interests,,Samplenest
+induction_notes,Instructor notes from the first visit,instructor,Adapt sessions,,Until membership ends,Samplenest
+marketing_opt_in,Newsletter choice,member,Newsletter,,Until withdrawn,Samplenest
