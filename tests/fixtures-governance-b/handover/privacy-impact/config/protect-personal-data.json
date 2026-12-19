@@ -1,0 +1,23 @@
+{
+  "confirmed": true,
+  "confirmed_by": "Data analyst (invented)",
+  "confirmed_on": "2027-02-20",
+  "confirmed_words": "Yes, that classification is fine for the usage report.",
+  "key_file": "private/pseudonym.key",
+  "k": 5,
+  "tables": {
+    "members": {
+      "member_id": {"class": "direct", "action": "pseudonymise", "domain": "member"},
+      "full_name": {"class": "direct", "action": "drop"},
+      "email": {"class": "direct", "action": "drop"},
+      "mobile": {"class": "direct", "action": "drop"},
+      "date_of_birth": {"class": "indirect", "action": "generalise", "how": "bands", "edges": [14, 18, 30, 45, 60, 75]},
+      "home_postcode": {"class": "indirect", "action": "generalise", "how": "prefix", "length": 3},
+      "membership_type": {"class": "indirect", "action": "keep"},
+      "concession_type": {"class": "indirect", "action": "keep"},
+      "photo": {"class": "direct", "action": "drop"},
+      "induction_notes": {"class": "free_text", "action": "drop"}
+    }
+  },
+  "leak_scan": {"min_length": 4, "ignore_columns": [], "checked_by_eye": [], "extra_patterns": {}}
+}

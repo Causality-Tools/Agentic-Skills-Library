@@ -1,0 +1,32 @@
+{
+  "confirmed": false,
+  "confirmed_by": "<the person's name, not a role>",
+  "confirmed_on": "",
+  "confirmed_words": "",
+  "columns": {
+    "id": "<ticket id column>",
+    "received": "<time received column, ISO with offset>",
+    "text": ["<subject column>", "<body column>"],
+    "personal": ["<customer name column>", "<email column>", "<phone column>", "<company column>"]
+  },
+  "categories": ["<category>", "<category>"],
+  "severities": {
+    "S1": "<what makes a ticket S1, in the team's words>",
+    "S2": "<...>",
+    "S3": "<...>",
+    "S4": "<...>"
+  },
+  "severity_rules": [
+    {"id": "R1", "when": "<the impact described>", "severity": "S1"},
+    {"id": "R9", "when": "Tone, capitals, the customer's plan and repeat messages do not change severity", "severity": ""}
+  ],
+  "group_rule": {"min_tickets": 5, "window_hours": 2, "raise_to": "S2", "flag": "incident"},
+  "routing": {"<category>": "<owning team or role>"},
+  "flags": {
+    "security": "<who takes security flags>",
+    "privacy": "<who takes privacy flags>",
+    "incident": "<who takes incident flags>",
+    "instruction": "<who reviews tickets that try to direct the triage>",
+    "sensitive": "<who masks health, family or money details a customer volunteered>"
+  }
+}
