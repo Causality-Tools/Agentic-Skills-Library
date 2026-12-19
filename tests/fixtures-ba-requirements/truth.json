@@ -31,8 +31,8 @@
    "O-2: 2 requirements, 3 stories, 1 built",
    "O-3: 0 requirements, 0 stories, 0 built",
    "Since 2026-11-28: 1 added, 1 removed, 2 priority changed (1 agreed), 1 title changed; priority 113 Could to Should; added 115; title 211; priority 301 Could to Should; removed 116",
-   "With the unagreed priority changes undone (301): Musts 56% of effort, Shoulds 16%, Coulds 28%",
-   "Gaps: 1 acceptance, 1 added, 2 balance, 1 code, 1 effort, 1 no-stories, 2 objective, 1 parent, 1 priority, 1 removed, 1 unagreed; ids: 115 (effort), 213 (acceptance), 400 (objective), 401 (priority), 402 (parent), 450 (no-stories), O-3 (objective), all (balance), Booking\\TB4 (balance), 212 (code), 115 (added), 301 (unagreed), 116 (removed)"
+   "Gaps: 1 acceptance, 1 added, 2 balance, 1 code, 1 effort, 1 no-stories, 2 objective, 1 parent, 1 priority, 1 removed, 1 unagreed; ids: 115 (effort), 213 (acceptance), 400 (objective), 401 (priority), 402 (parent), 450 (no-stories), O-3 (objective), all (balance), Booking\\TB4 (balance), 212 (code), 115 (added), 301 (unagreed), 116 (removed)",
+   "With the unagreed priority changes undone (301): Musts 56% of effort, Shoulds 16%, Coulds 28%"
   ],
   "changes": [
    [

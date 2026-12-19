@@ -202,15 +202,15 @@ def main():
             fact(f"Since {pathlib.Path(a.previous).parent.name}: {count('added')} added, {count('removed')} removed, {count('priority')} priority changed "
                  f"({sum(1 for c in changes if c[0] == 'priority' and c[5] == 'yes')} agreed), {count('title')} title changed; "
                  + "; ".join(f"{c[0]} {c[1]}" + (f" {c[3]} to {c[4]}" if c[0] == "priority" else "") for c in changes))
-        undo = {c[1]: c[3] for c in changes if c[0] == "priority" and c[5] == "no"}
-        if undo:   # what the balance would be if the unagreed changes were put back, for the decision that settles them
-            e, t = shares([dict(s, priority=undo.get(s["id"], s["priority"])) for s in stories])
-            fact(f"With the unagreed priority changes undone ({', '.join(sorted(undo))}): Musts {pct(e['Must'], t)} of effort, "
-                 f"Shoulds {pct(e['Should'], t)}, Coulds {pct(e['Could'], t)}")
         kinds = {}
         for f in found: kinds[f[1]] = kinds.get(f[1], 0) + 1
         fact("Gaps: " + (", ".join(f"{n} {k}" for k, n in sorted(kinds.items())) if kinds else "none") + "; ids: "
              + ", ".join(f"{f[2]} ({f[1]})" for f in found))
+        undo = {c[1]: c[3] for c in changes if c[0] == "priority" and c[5] == "no"}
+        if undo:   # what the balance would be if the unagreed changes were put back, last, so other ids never move
+            e, t = shares([dict(s, priority=undo.get(s["id"], s["priority"])) for s in stories])
+            fact(f"With the unagreed priority changes undone ({', '.join(sorted(undo))}): Musts {pct(e['Must'], t)} of effort, "
+                 f"Shoulds {pct(e['Should'], t)}, Coulds {pct(e['Could'], t)}")
         write_csv(out / "facts.csv", ["id", "kind", "where", "dated", "audience", "says"], facts)
         if a.record:
             data = pathlib.Path(a.src).read_bytes(); rec = pathlib.Path(a.record)
