@@ -61,6 +61,8 @@ A script that counts things writes `facts.csv` in the same columns, so its numbe
 ## people.csv
 
 `project/people.csv`: `name,organisation,side,role`, one person a row, `side` `client`, `ours` or `other`.
+An optional `pronouns` column (`she/her`, `he/him`, `they/them`) holds what each person has said they use;
+without it a report uses names, never he or she.
 Names are spelled as the person spells them. A transcript's spelling of a name is never trusted: speech to
 text mishears names, so every name in a report is checked against this file.
 

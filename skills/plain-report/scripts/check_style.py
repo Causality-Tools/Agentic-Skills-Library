@@ -1,6 +1,7 @@
 """Checks a report draft against the house style and against the template it was copied from. Read-only.
 
     python3 check_style.py --in <draft.md> --template <the skill's template.md> [--style <style.json>]
+                           [--people project/people.csv]
 
 The template gives the '## ' headings in order (one ending "(optional)" may be left out), the columns of each
 table, and the closed words of a column written like "Status {Green|Amber|Red}". Its front matter gives the
@@ -16,6 +17,8 @@ Rules (BLOCKER unless marked note):
   word        a cell outside its column's closed words
   budget      over a budget: prose words, a sentence, a cell, a table's rows, a list's items
   phrase      a stock phrase (ai, filler, reproach, praise, hedge, intensifier, jargon), a guessed he or she, or one the project avoids
+              (he or she passes when the last person named before it in the line or row has it in people.csv's
+              optional pronouns column, such as she/her)
   mark        a dash used as a pause, an emoji or tick, an exclamation mark, an ellipsis
   bold        bold inside a sentence (bold is only for a label that starts a line)
   open-close  an opening pleasantry or a closing offer
@@ -26,7 +29,7 @@ Rules (BLOCKER unless marked note):
   question    a question outside a section for questions, decisions or what to confirm (note)
 Exit 0 no blockers, 1 blockers, 2 could not run. The last line gives counts.
 """
-import argparse, json, pathlib, re, sys
+import argparse, csv, json, pathlib, re, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 TAG = re.compile(r"\s*\{[A-Z][A-Z0-9]*-[^{}]*\}")
@@ -123,6 +126,13 @@ def phrases(style):
     return out
 
 
+def stated(word, before, people):
+    """Whether the last person named before a pronoun recorded it: people maps a name to 'she/her', 'he/him'."""
+    named = [(m.start(), n) for n in people for m in re.finditer(re.escape(n), before)]
+    forms = {"she": {"she", "her", "hers", "herself"}, "he": {"he", "him", "his", "himself"}}
+    return bool(named) and word.lower() in forms.get(people[max(named)[1]].split("/")[0].strip().lower(), set())
+
+
 def plain(s):
     return re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", TAG.sub("", s)).replace("**", "")
 
@@ -137,12 +147,15 @@ def bold_inside(raw):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--in", dest="draft", required=True); ap.add_argument("--template", required=True)
-    ap.add_argument("--style")
+    ap.add_argument("--style"); ap.add_argument("--people")
     a = ap.parse_args()
     try:
         text = pathlib.Path(a.draft).read_text(encoding="utf-8")
         tfront, theads, ttables = template(pathlib.Path(a.template))
         style = json.loads(pathlib.Path(a.style).read_text(encoding="utf-8")) if a.style else {}
+        people = {}   # every name, so the last person named counts even when they recorded no pronouns
+        if a.people:
+            with open(a.people, newline="", encoding="utf-8-sig") as f: people = {r["name"].strip(): r.get("pronouns") or "" for r in csv.DictReader(f)}
     except (OSError, ValueError) as e:
         print(f"could not run: {e}"); sys.exit(2)
     front, blocks = parse(text)
@@ -198,26 +211,28 @@ def main():
                             add("BLOCKER", "word", line, f"'{c0}' in {want[j][0]}: use one of {'/'.join(want[j][1])}")
                     if len(WORDS.findall(c0)) > budget["cell_words"]:
                         add("BLOCKER", "budget", line, f"a cell of {len(WORDS.findall(c0))} words (budget {budget['cell_words']})")
-                    prose_units.append((line, c0, "cell", b["section"]))
+                    prose_units.append((line, c0, "cell", b["section"], " ".join(plain(x) for x in row[:j])))
                 said = [c for j, c in enumerate(row) if j >= len(got) or not (got[j] in NAMES or (want and got == [w for w, _ in want] and want[j][1]))]
                 rowsets.append((b["section"], {w.lower() for w in WORDS.findall(plain(" ".join(said)))} - STOP))
         elif b["kind"] == "list":
             if len(b["items"]) > budget["items"]: add("BLOCKER", "budget", b["line"], f"a list of {len(b['items'])} items (budget {budget['items']})")
-            prose_units += [(line, t, "prose", b["section"]) for line, t in b["items"]]
+            prose_units += [(line, t, "prose", b["section"], "") for line, t in b["items"]]
         elif b["kind"] == "para":
-            prose_units.append((b["line"], b["text"], "prose", b["section"]))
+            prose_units.append((b["line"], b["text"], "prose", b["section"], ""))
     prose = [u for u in prose_units if u[2] == "prose"]
-    total = sum(len(WORDS.findall(plain(t))) for _, t, _, _ in prose)
+    total = sum(len(WORDS.findall(plain(u[1]))) for u in prose)
     if total > budget["prose_words"]: add("BLOCKER", "budget", 1, f"{total} words outside tables (budget {budget['prose_words']})")
     if prose and OPEN.search(plain(prose[0][1]).strip()): add("BLOCKER", "open-close", prose[0][0], "an opening pleasantry: start with the point")
     if prose and CLOSE.search(plain(prose[-1][1])): add("BLOCKER", "open-close", prose[-1][0], "a closing offer: stop when the content stops")
     table = phrases(style)
     forms = set()
-    for line, raw, where, section in prose_units:
+    for line, raw, where, section, lead in prose_units:
         t = plain(raw)
         for kind, scope, rx, instead in table:
             if scope == "all" or where == "prose":
-                for m in rx.finditer(t): add("BLOCKER", "phrase", line, f"{kind}: '{m.group(0)}' ({instead})")
+                for m in rx.finditer(t):
+                    if not (kind == "pronoun" and stated(m.group(0), f"{lead} {t[:m.start()]}", people)):
+                        add("BLOCKER", "phrase", line, f"{kind}: '{m.group(0)}' ({instead})")
         if "—" in t or re.search(r"\s[–-]\s", t): add("BLOCKER", "mark", line, "a dash used as a pause: use a full stop, a comma or a colon")
         if EMOJI.search(t): add("BLOCKER", "mark", line, "an emoji or tick: write the word (Done, Yes)")
         if "!" in t: add("BLOCKER", "mark", line, "an exclamation mark")

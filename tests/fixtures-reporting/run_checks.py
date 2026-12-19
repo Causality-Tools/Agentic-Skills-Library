@@ -67,11 +67,15 @@ def facts_case(work, name, kind, change, code, words=()):
     case(name, FACTS, ["--in", draft, "--sources", *sources, "--log", log, "--people", "project/people.csv"], root, code, words)
 
 
-def style_case(work, name, kind, change, code, words=(), style=None):
+def style_case(work, name, kind, change, code, words=(), style=None, pronouns=None):
     root = work / name; shutil.rmtree(root, ignore_errors=True); root.mkdir(parents=True)
     draft, _, _ = example(root, kind, change)
     extra = []
     if style: (root / "style.json").write_text(json.dumps(style), encoding="utf-8"); extra = ["--style", "style.json"]
+    if pronouns:
+        (root / "people-pronouns.csv").write_text("name,organisation,side,role,pronouns\n" + "".join(
+            f"{n},Sample Delivery,ours,tester,{p}\n" for n, p in pronouns.items()), encoding="utf-8")
+        extra += ["--people", "people-pronouns.csv"]
     case(name, STYLE, ["--in", draft, "--template", SK / TRUTH["examples"][kind]["template"], *extra], root, code, words)
 
 
@@ -153,6 +157,9 @@ def main():
             ("an empty section", ("- Link test results shared by 19 Mar (Eve Sample). {ACT-6}\n- Portal demo for the grants team on 17 Mar (Ana Sample). {ASK-5}\n- Data-sharing agreement with the legal team by 16 Mar (Kit Nowhere). {ACT-4}\n", ""), 1, ["'next week' is empty"])]:
         style_case(work, f"style: {name}", W, change, code, words)
     style_case(work, "style: a word the project avoids", W, None, 1, ["project: 'test system'"], {"avoid": ["test system"]})
+    his = ("Samplecorp test feed set up (Ben Sample).", "Samplecorp test feed set up by Ben Sample and his team.")
+    style_case(work, "style: a pronoun its person recorded", W, his, 0, ["0 blockers"], pronouns={"Ben Sample": "he/him"})
+    style_case(work, "style: a pronoun its person did not record", W, his, 1, ["pronoun: 'his'"], pronouns={"Ben Sample": "she/her"})
     style_case(work, "style: a restated row in its own section", W,
                ("| Applicant portal | Cy Sample | Green | Amber | 12 of 12 accessibility checks pass {S-1} |",
                 "| Applicant portal | Cy Sample | Green | Amber | 12 of 12 accessibility checks pass {S-1} |\n\nThe applicant portal: 12 of 12 accessibility checks pass. {S-1}"), 1, ["says again what a table row says"])

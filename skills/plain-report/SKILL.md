@@ -40,9 +40,9 @@ Not for: deciding a report's content (the skill that owns it: `weekly-update`, `
    source: take the source's number, cite the right source, or take the line out. A line resting on an
    internal source leaves a client draft unless the project manager says the fact may be shared; then it goes
    in the log with visibility `client`, and their name, date and words go in the area's `decisions.md`.
-3. **Then style.** `python3 <skill>/scripts/check_style.py --in <draft> --template <template> [--style
-   style.json]`. Cut rather than reword: a shorter sentence, a row instead of a paragraph, a number instead of
-   an adjective. Run both checks again until each shows 0 blockers.
+3. **Then style.** `python3 <skill>/scripts/check_style.py --in <draft> --template <template> [--style style.json]
+   --people project/people.csv`. Cut rather than reword: a shorter sentence, a row instead of a paragraph, a number
+   instead of an adjective. Run both checks again until each shows 0 blockers.
 4. **Read it as the most sceptical person who will receive it**, with the six questions in the reference.
    Fix what fails. A script cannot judge tone.
 5. **Build.** `python3 <skill>/scripts/build_docx.py --in <draft> --out <same folder>/<name>.docx [--template
