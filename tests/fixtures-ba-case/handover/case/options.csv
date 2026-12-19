@@ -1,0 +1,4 @@
+id,option,description,source
+OP-1,Do nothing,Keep the shared inbox and spreadsheet,S-1
+OP-2,Do minimum,Inbox rules and a request template; keep the spreadsheet,S-2
+OP-3,Online request form,An online form with tracking that replaces the inbox and spreadsheet,S-3

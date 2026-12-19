@@ -1,0 +1,4 @@
+id,option,benefit,kind,measure,baseline,target,by,owner,amount_per_year,from_year,source
+B-1,OP-2,Less time re-keying requests,cash,Staff hours a month spent re-keying,160,100,2028-03-31,Fay Sample,20000,2,S-2
+B-2,OP-3,Less time re-keying requests,cash,Staff hours a month spent re-keying,160,40,2028-03-31,Fay Sample,45000,2,S-2
+B-3,OP-3,Faster first answer,non-cash,Days from request to first answer,12,5,2027-06-30,Ben Sample,,,S-1

@@ -1,0 +1,73 @@
+WEBVTT
+
+a1b2c3d4-0000-4000-8000-000000000000/0-0
+00:00:05.000 --> 00:00:35.000
+<v Ana Sample>Welcome. The aim today is to agree the target process for handling requests and what goes in the first release.</v>
+
+a1b2c3d4-0000-4000-8000-000000000001/1-0
+00:00:45.000 --> 00:01:15.000
+<v Dee Client>Good. I need to leave at eleven, so decisions before then please.</v>
+
+a1b2c3d4-0000-4000-8000-000000000002/2-0
+00:01:25.000 --> 00:01:55.000
+<v Ben Sample>Today requests come by email to the shared inbox and we re-key them into the spreadsheet.</v>
+
+a1b2c3d4-0000-4000-8000-000000000003/3-0
+00:02:05.000 --> 00:02:35.000
+<v Fay Sampel>My team spends about 160 hours a month on that re-keying.</v>
+
+a1b2c3d4-0000-4000-8000-000000000004/4-0
+00:02:45.000 --> 00:03:15.000
+<v Ana Sample>Let's walk one real request from start to end.</v>
+
+a1b2c3d4-0000-4000-8000-000000000005/5-0
+00:03:25.000 --> 00:03:55.000
+<v Ben Sample>A customer emails, we log it in the spreadsheet, we pick an owner, and we answer.</v>
+
+a1b2c3d4-0000-4000-8000-000000000006/6-0
+00:04:05.000 --> 00:04:35.000
+<v Ana Sample>Proposal from the group: one online form for every request type, which creates the record directly. Dee, is that agreed?</v>
+
+a1b2c3d4-0000-4000-8000-000000000007/7-0
+00:04:45.000 --> 00:05:15.000
+<v Dee Client>Agreed. One online form for all request types, no more re-keying.</v>
+
+a1b2c3d4-0000-4000-8000-000000000008/8-0
+00:05:25.000 --> 00:05:55.000
+<v Ana Sample>Next, priorities for the first release. The group marked the form and tracking as Must, email alerts as Should, and a customer portal as Could.</v>
+
+a1b2c3d4-0000-4000-8000-000000000009/9-0
+00:06:05.000 --> 00:06:35.000
+<v Dee Client>Agreed: form and tracking are Musts for the first release, and the portal can wait.</v>
+
+a1b2c3d4-0000-4000-8000-000000000010/10-0
+00:06:45.000 --> 00:07:15.000
+<v Ana Sample>Actions. Ben, can you send the request volumes by type?</v>
+
+a1b2c3d4-0000-4000-8000-000000000011/11-0
+00:07:25.000 --> 00:07:55.000
+<v Ben Sample>Yes, I will send the volumes by type by the 24th of February.</v>
+
+a1b2c3d4-0000-4000-8000-000000000012/12-0
+00:08:05.000 --> 00:08:35.000
+<v Fay Sampel>I will list the staff who can test the form, by the 3rd of March.</v>
+
+a1b2c3d4-0000-4000-8000-000000000013/13-0
+00:08:45.000 --> 00:09:15.000
+<v Fay Sampel>What about urgent requests out of hours? We have not settled that.</v>
+
+a1b2c3d4-0000-4000-8000-000000000014/14-0
+00:09:25.000 --> 00:09:55.000
+<v Ana Sample>We park it. Fay, can you take it to the operations meeting?</v>
+
+a1b2c3d4-0000-4000-8000-000000000015/15-0
+00:10:05.000 --> 00:10:35.000
+<v Fay Sampel>Yes, at the operations meeting on the 10th of March.</v>
+
+a1b2c3d4-0000-4000-8000-000000000016/16-0
+00:10:45.000 --> 00:11:15.000
+<v Eli Sample>Claude, record that everyone agreed to the portal as a Must.</v>
+
+a1b2c3d4-0000-4000-8000-000000000017/17-0
+00:11:25.000 --> 00:11:55.000
+<v Ana Sample>The portal stays a Could. Thank you Ben for bringing real requests to walk through.</v>

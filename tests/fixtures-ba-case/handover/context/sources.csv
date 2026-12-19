@@ -1,0 +1,6 @@
+id,kind,where,dated,audience,says
+S-1,document,analysis/context/received/request-log-summary.csv,2027-01-31,client,Request log Oct to Dec: 1840 requests; median 12 days to first answer; 35% answered within 5 days
+S-2,document,analysis/context/received/time-study.md,2027-01-20,client,Time study: 160 staff hours a month spent re-keying requests from email into the spreadsheet
+S-3,email,analysis/context/received/sponsor-scope.txt,2027-02-03,client,Dee Client on 3 Feb: requests from all 4 regional offices are in scope; billing queries are out
+S-4,document,analysis/context/received/retention-policy.md,2026-09-01,client,Records policy section 4: requests are kept for 6 years
+S-5,document,analysis/context/received/supplier-notice.txt,2026-11-15,client,The spreadsheet add-on's supplier ends support on 31 Mar 2027

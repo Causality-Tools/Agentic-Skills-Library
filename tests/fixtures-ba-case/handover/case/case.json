@@ -1,0 +1,9 @@
+{
+  "years": 5,
+  "discount_rate": 0.035,
+  "currency": "GBP",
+  "confirmed": true,
+  "confirmed_by": "Dee Client",
+  "confirmed_on": "2027-02-10",
+  "words": "Five years at 3.5% is fine for this case."
+}

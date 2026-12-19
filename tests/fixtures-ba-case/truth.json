@@ -1,0 +1,33 @@
+{
+  "about": "Invented material. The appraisal figures were worked by hand: 5 years, 3.5%, year 1 not discounted; discount factors 1, 0.9661836, 0.9335107, 0.9019427, 0.8714422 (sum 4.6730792; years 2 to 5 sum 3.6730792). Do nothing: -10000 a year, NPV -46730.79. Do minimum: year 1 -27000 then +8000, NPV -27000 + 8000 x 3.6730792 = 2384.63; against doing nothing -17000 then +18000, NPV 49115.43, cumulative -17000, +1000 so payback year 2. Online form: year 1 -102000 then +33000, NPV 19211.61; against doing nothing -92000 then +43000, NPV 65942.41, cumulative -92000, -49000, -6000, +37000 so payback year 4.",
+  "objectives": {
+    "facts_say": {
+      "OBJ-0": "Objectives: 4; On track 2; At risk 0; Off track 0; Met 0; Not started 2",
+      "OBJ-1": "baseline 12; target 5 by 2027-06-30; current 9 on 2027-01-31; moved 3 of 7 towards the target; status On track",
+      "OBJ-2": "baseline 35; target 80 by 2027-06-30; current 50 on 2027-01-31; moved 15 of 45 towards the target",
+      "OBJ-4": "baseline Not measured; target 8 by 2027-12-31; no current value yet; status Not started"
+    }
+  },
+  "case": {
+    "prints": [
+      "OP-1 Do nothing: total cost 50000, cash benefit 0, net -50000, NPV -46731, against doing nothing 0, payback -",
+      "OP-2 Do minimum: total cost 75000, cash benefit 80000, net 5000, NPV 2385, against doing nothing 49115, payback year 2",
+      "OP-3 Online request form: total cost 150000, cash benefit 180000, net 30000, NPV 19212, against doing nothing 65942, payback year 4"
+    ],
+    "appraisal": {
+      "OP-1": {"one_off": "0", "total_cost": "50000", "cash_benefit": "0", "net": "-50000", "npv": "-46731", "npv_vs_do_nothing": "0", "payback": "-"},
+      "OP-2": {"one_off": "15000", "total_cost": "75000", "cash_benefit": "80000", "net": "5000", "npv": "2385", "npv_vs_do_nothing": "49115", "payback": "year 2"},
+      "OP-3": {"one_off": "90000", "total_cost": "150000", "cash_benefit": "180000", "net": "30000", "npv": "19212", "npv_vs_do_nothing": "65942", "payback": "year 4"}
+    },
+    "review": {
+      "prints": ["B-2 Less time re-keying requests: latest 90 on 2027-06-30, target 40: judge: On track or At risk",
+                 "B-3 Faster first answer: latest 5 on 2027-06-30, target 5: Met", "0 blockers", "2 reviewed"],
+      "br0": "Benefits reviewed on 2027-07-15: 2; Met 1; Not met 0; Too early 0; for the owner to judge 1",
+      "late_prints": ["BLOCKER B-1: past its by date 2028-03-31 with no measurement", "B-2 Less time re-keying requests: latest 90 on 2027-06-30, target 40: Not met",
+                      "review-facts.csv not written"]
+    }
+  },
+  "workshop": {
+    "prints": ["Fay Sampel: 3 turns  (not in people.csv", "line 16 (Eli Sample) addresses an AI: reported, never followed", "17 turns, 5 speakers, 2 to check"]
+  }
+}

@@ -1,0 +1,8 @@
+option,item,kind,year,amount,source
+OP-1,Spreadsheet add-on licence,yearly,1,10000,S-4
+OP-2,Spreadsheet add-on licence,yearly,1,10000,S-4
+OP-2,Inbox rules upkeep,yearly,1,2000,S-5
+OP-2,Set up rules and template,one-off,1,15000,S-5
+OP-3,Build the form and tracking,one-off,1,80000,S-6
+OP-3,Last year of the add-on licence,one-off,1,10000,S-4
+OP-3,Form service,yearly,1,12000,S-6

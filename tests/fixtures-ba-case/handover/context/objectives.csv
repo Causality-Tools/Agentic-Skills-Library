@@ -1,0 +1,5 @@
+id,objective,measure,baseline,target,by,owner,current,current_on,source,status
+O-1,Answer requests sooner,Days from request to first answer,12,5,2027-06-30,Ben Sample,9,2027-01-31,S-1,On track
+O-2,Answer more requests on time,% of requests answered within 5 days,35,80,2027-06-30,Ben Sample,50,2027-01-31,S-1,On track
+O-3,Stop re-keying requests,Staff hours a month spent re-keying requests,160,40,2028-03-31,Fay Sample,,,S-2,Not started
+O-4,Customers satisfied with how requests are handled,Satisfaction score out of 10,Not measured,8,2027-12-31,Cy Sample,,,ACT-3,Not started

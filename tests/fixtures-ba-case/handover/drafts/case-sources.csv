@@ -1,0 +1,9 @@
+id,kind,where,dated,audience,says
+S-1,document,analysis/business-case/received/request-log-summary.csv,2027-01-31,client,Request log Oct to Dec: 1840 requests; median 12 days to first answer
+S-2,document,analysis/business-case/received/time-study.md,2027-01-20,client,Time study: 160 staff hours a month spent re-keying requests
+S-3,email,analysis/business-case/received/sponsor-decision-date.txt,2027-02-10,client,Dee Client: the board decides on 3 Mar 2027
+S-4,document,analysis/business-case/received/licence-invoice.pdf,2026-11-15,client,Add-on licence 10000 a year; supplier support ends 31 Mar 2027
+S-5,document,analysis/business-case/received/rules-quote.pdf,2027-02-01,client,Inbox rules and template: 15000 to set up; 2000 a year upkeep
+S-6,document,analysis/business-case/received/form-quote.pdf,2027-02-05,client,Online form and tracking: 80000 to build; 12000 a year service
+S-7,email,analysis/business-case/received/inbox-closure.txt,2027-02-12,client,Ben Sample will close the shared inbox 4 weeks after go-live
+S-8,email,analysis/business-case/received/finance-cash.txt,2027-02-12,client,Finance agrees the staff time saved counts as cash; Fay Sample checks it by 31 Mar 2027

@@ -1,0 +1,4 @@
+id,kind,where,dated,audience,says
+S-1,email,analysis/workshops/2027-02-17-target-process/received/request.txt,2027-02-03,client,Dee Client asked for a workshop to agree the target process and the first release before the end of February
+S-2,document,project/people.csv,2027-02-03,client,Dee Client sponsor; Ben Sample service manager; Fay Sample operations lead; Ana Sample business analyst; Eli Sample project manager
+S-3,document,analysis/context/received/request-log-summary.csv,2027-01-31,client,Request log summary for October to December
