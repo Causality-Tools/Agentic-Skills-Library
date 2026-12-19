@@ -18,6 +18,8 @@ Writes list.csv (id,level,title,parent,objective,priority,state,effort,acceptanc
 (severity,rule,id,message), facts.csv (REQ- ids, for reports) and, with --previous, changes.csv
 (change,id,field,old,new,agreed).
 STOP mapping-unconfirmed / STOP stand-in-confirmer / STOP received (--out inside a received/ folder).
+With unagreed priority changes, a fact gives the effort shares as they would be with those changes put back.
+An item added as a Must with no agreement recorded is a note.
 Exit 0 no blockers, 1 blockers or stopped, 2 could not run. The last lines give counts.
 """
 import argparse, csv, datetime, hashlib, json, pathlib, re, sys
@@ -160,7 +162,10 @@ def main():
     if prev is not None:
         for i, it in its.items():
             p = prev.get(i)
-            if p is None: changes.append(["added", i, "", "", it["title"], ""]); continue
+            if p is None:
+                changes.append(["added", i, "", "", it["title"], ""])
+                if it["priority"] == "Must" and not agreed(i, decisions): add("note", "added", i, "added as a Must since the last baseline: say who agreed")
+                continue
             if it["priority"] and p.get("priority", "") != it["priority"]:
                 ok = agreed(i, decisions)
                 changes.append(["priority", i, "priority", p.get("priority", ""), it["priority"], "yes" if ok else "no"])
@@ -197,6 +202,11 @@ def main():
             fact(f"Since {pathlib.Path(a.previous).parent.name}: {count('added')} added, {count('removed')} removed, {count('priority')} priority changed "
                  f"({sum(1 for c in changes if c[0] == 'priority' and c[5] == 'yes')} agreed), {count('title')} title changed; "
                  + "; ".join(f"{c[0]} {c[1]}" + (f" {c[3]} to {c[4]}" if c[0] == "priority" else "") for c in changes))
+        undo = {c[1]: c[3] for c in changes if c[0] == "priority" and c[5] == "no"}
+        if undo:   # what the balance would be if the unagreed changes were put back, for the decision that settles them
+            e, t = shares([dict(s, priority=undo.get(s["id"], s["priority"])) for s in stories])
+            fact(f"With the unagreed priority changes undone ({', '.join(sorted(undo))}): Musts {pct(e['Must'], t)} of effort, "
+                 f"Shoulds {pct(e['Should'], t)}, Coulds {pct(e['Could'], t)}")
         kinds = {}
         for f in found: kinds[f[1]] = kinds.get(f[1], 0) + 1
         fact("Gaps: " + (", ".join(f"{n} {k}" for k, n in sorted(kinds.items())) if kinds else "none") + "; ids: "

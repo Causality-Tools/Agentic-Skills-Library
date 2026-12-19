@@ -15,9 +15,10 @@
   "notes": [
    "note balance all",
    "note code 212",
+   "note added 115",
    "note removed 116"
   ],
-  "summary": "6 requirements, 12 stories; Musts 56% of effort; 5 changes; 9 blockers, 3 notes",
+  "summary": "6 requirements, 12 stories; Musts 56% of effort; 5 changes; 9 blockers, 4 notes",
   "facts": [
    "Baseline of backlog-2026-12-19.csv: 6 requirements, 2 epics, 12 stories; 6 stories built, 1 accepted",
    "Must: 2 requirements, 5 stories, 3 built, 1 accepted, effort share 56% (limit 60%)",
@@ -30,7 +31,8 @@
    "O-2: 2 requirements, 3 stories, 1 built",
    "O-3: 0 requirements, 0 stories, 0 built",
    "Since 2026-11-28: 1 added, 1 removed, 2 priority changed (1 agreed), 1 title changed; priority 113 Could to Should; added 115; title 211; priority 301 Could to Should; removed 116",
-   "Gaps: 1 acceptance, 2 balance, 1 code, 1 effort, 1 no-stories, 2 objective, 1 parent, 1 priority, 1 removed, 1 unagreed; ids: 115 (effort), 213 (acceptance), 400 (objective), 401 (priority), 402 (parent), 450 (no-stories), O-3 (objective), all (balance), Booking\\TB4 (balance), 212 (code), 301 (unagreed), 116 (removed)"
+   "With the unagreed priority changes undone (301): Musts 56% of effort, Shoulds 16%, Coulds 28%",
+   "Gaps: 1 acceptance, 1 added, 2 balance, 1 code, 1 effort, 1 no-stories, 2 objective, 1 parent, 1 priority, 1 removed, 1 unagreed; ids: 115 (effort), 213 (acceptance), 400 (objective), 401 (priority), 402 (parent), 450 (no-stories), O-3 (objective), all (balance), Booking\\TB4 (balance), 212 (code), 115 (added), 301 (unagreed), 116 (removed)"
   ],
   "changes": [
    [

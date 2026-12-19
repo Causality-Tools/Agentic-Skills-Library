@@ -59,7 +59,8 @@ Not for: turning findings into needs (`requirements-discovery`); writing or spli
 7. **Hand it to `plain-report`**: its fact check (with `--sources analysis/requirements/<date>/facts.csv` and
    the sources file for anything else cited), its style check with this template, then the Word build.
 8. **Reply and stop**: the counts by priority, the Musts' share of effort overall and in each timebox, the
-   findings by kind, the changes and who agreed them, and what was not checked.
+   findings by kind, the changes and who agreed them, the balance with unagreed changes undone (a `REQ-`
+   fact), and what was not checked.
 
 ## Outputs
 

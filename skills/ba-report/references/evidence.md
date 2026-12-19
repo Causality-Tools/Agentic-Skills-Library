@@ -9,7 +9,7 @@ judgement of its own. Each section cites the facts file of the skill that owns t
 | Requirements, Changes, Gaps | `REQ-` | `requirements-list`: `analysis/requirements/facts.csv` and `changes.csv` |
 | Stakeholder engagement | `STK-`, audience `client` only | `stakeholder-analysis`: `analysis/stakeholders/facts.csv` |
 | Models | `MOD-` | `business-modelling`: `analysis/models/<name>/facts.csv`, `gaps.csv` and its pictures |
-| Decisions needed | `ASK-`, `DEC-`, `S-` | the running log; a requirement balance or gap that needs the sponsor |
+| Decisions needed | `ASK-`, `DEC-`, `REQ-`, `S-` | the running log; a balance or gap that needs the sponsor, with the `REQ-` fact for the balance once unagreed changes are undone |
 | Assumptions and dependencies | `S-` rows | `governance/risks.csv` rows of kind assumption or dependency (`risk-register`) |
 | This timebox (in the Summary) | `TBX-` | `timebox-review`: `project/timeboxes/<name>/facts.csv` |
 
