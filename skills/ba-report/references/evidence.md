@@ -1,0 +1,50 @@
+# Where each section's evidence comes from
+
+Read before step 2. The report says what the analysis shows; it never adds a requirement, an objective or a
+judgement of its own. Each section cites the facts file of the skill that owns the evidence.
+
+| Section | Facts | From |
+|---|---|---|
+| Objectives and benefits | `OBJ-` | `business-context`: `analysis/context/facts.csv`; benefits from `business-case` (`BC-`) |
+| Requirements, Changes, Gaps | `REQ-` | `requirements-list`: `analysis/requirements/facts.csv` and `changes.csv` |
+| Stakeholder engagement | `STK-`, audience `client` only | `stakeholder-analysis`: `analysis/stakeholders/facts.csv` |
+| Models | `S-` rows | `business-modelling`: `analysis/models/<name>/gaps.csv` and its pictures |
+| Decisions needed | `ASK-`, `DEC-`, `S-` | the running log; a requirement balance or gap that needs the sponsor |
+| Assumptions and dependencies | `S-` rows | `governance/risks.csv` rows of kind assumption or dependency (`risk-register`) |
+| This timebox (in the Summary) | `TBX-` | `timebox-review`: `project/timeboxes/<name>/facts.csv` |
+
+A facts file dated before the report's last day is out of date: run its skill's script again first. This
+skill never edits another skill's files.
+
+## What a sponsor needs from it
+
+- **Are we building the right thing?** Every objective has requirements; every Must traces to an objective;
+  the share of effort on Musts leaves room for the date to hold (about 60% or less).
+- **For the right reasons?** Objectives have measures, baselines and owners; benefits have someone who will
+  confirm them.
+- **With the right people?** Each stakeholder group has a named owner on our side, contact at the planned rate,
+  and responsibilities set (one accountable person per area).
+- **What must I decide?** Options with a recommendation and a date, never an open question.
+
+## Engagement in a client copy
+
+The stakeholder map holds judgements about named people (stance, influence, interest). None of them reaches a
+client document, at any level of detail: no stance column, no grid, no "critic" or "blocker" in words. The
+client copy shows groups, our owners, contacts, last contact and the next step, from `STK-` facts whose
+audience is `client`. The fact check refuses the rest.
+
+## Kinds of report
+
+| Kind | Subtitle | Emphasis |
+|---|---|---|
+| Monthly | "Monthly report" | Changes since the last report; objectives' movement; engagement against plan |
+| End of feasibility | "End of feasibility" | The need, objectives with measures, the first stakeholder groups and owners, the outline case, the top-level requirements |
+| End of foundations | "End of foundations" | The requirements baseline with priorities and effort shares, the models, the engagement plan, the business case |
+| End of an increment | "End of increment <n>" | Planned against delivered by priority, accepted by whom, early signs of benefit |
+
+A benefits review after delivery uses `business-case`'s own template.
+
+## Words
+
+Business terms the sponsor uses, not the team's: their names for systems, groups and programmes
+(`style.json` "prefer"). Requirement ids only where the reader can look them up.
