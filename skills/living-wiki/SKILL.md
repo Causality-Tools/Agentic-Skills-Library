@@ -1,8 +1,8 @@
 ---
 name: living-wiki
-description: Keeps a project's wiki true as the work changes - finds the page that owns a subject, reads long pages in slices, changes that page to say what is true now, records a hard choice as a new decision, and keeps the index, page sizes, links and privacy right. Use when about to read, search, add or edit a page of the project's wiki, or when code or a decision has changed and the documentation must follow. Not for putting a finished data report on the wiki (use publish-to-wiki) or for building a backlog story (use story-delivery).
+description: Keeps a project's wiki true as the work changes - finds the page that owns a subject, reads long pages in slices, changes that page to say what is true now, records a hard choice as a new decision, and keeps the index, page sizes, links and privacy right. Use when about to read, search, add or edit a page of the project's wiki, or when code or a decision has changed and the documentation must follow. Not for a finished data report (use publish-to-wiki), a backlog story (use story-delivery), a new wiki (use wiki-setup), an audit (use wiki-health) or writing up a decision (use decision-record).
 metadata:
-  category: Delivery
+  category: Docs & diagrams
   version: "0.1"
   origin: "Generalised from a project's own wiki skill (Causal Companion, companion-docs)"
 ---
@@ -17,7 +17,8 @@ The project keeps its goals, decisions, product pages or backlog in a wiki that 
 you are about to read it, search it, or change it.
 
 Not for: a finished report with figures and tables (`publish-to-wiki`); taking a story from agreed to built
-(`story-delivery`, which calls this skill to record what changed).
+(`story-delivery`, which calls this skill to record what changed); a wiki that does not exist yet (`wiki-setup`);
+auditing the whole wiki (`wiki-health`); a decision someone asks to have written down (`decision-record`).
 
 ## Needs
 

@@ -17,7 +17,7 @@ A report, figure or table is finished and checked, and it belongs on the project
 
 Not for: writing or changing the report (use `data-report`); deciding which counts may be shown (use
 `disclosure-check`); attaching datasets (use `export-dataset`, then link to where the package is kept); keeping
-the wiki's other pages true as work changes (use `living-wiki`).
+the wiki's other pages true as work changes (use `living-wiki`); auditing the whole wiki (use `wiki-health`).
 
 ## Needs
 
