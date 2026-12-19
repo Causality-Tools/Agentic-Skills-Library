@@ -15,8 +15,9 @@ Answers: **What exactly is the buyer asking for, by when, how will it be scored,
 
 A buyer has sent a request for proposal, a tender or a questionnaire, or an addendum to one already taken in.
 
-Not for: drafting answers (`rfp-answer`); judging a draft (`rfp-review`); keeping the reusable answers and
-proof (`answer-library`); data files to analyse (`data-intake`).
+Not for: drafting answers (`rfp-answer`); judging a draft (`rfp-review`); keeping the reusable answers and proof
+(`answer-library`); data files to analyse (`data-intake`); a product's own needs and requirements from research
+(`requirements-discovery`).
 
 ## Needs
 
@@ -110,4 +111,5 @@ All in `bids/<bid>/`.
 
 ## Next
 
-`answer-library` to check that the evidence is current, then `rfp-answer` once a person has decided to bid.
+`answer-library` to check that the evidence is current, then `rfp-answer` once a person has decided to bid;
+`pricing-notes` for rows of kind `pricing`.

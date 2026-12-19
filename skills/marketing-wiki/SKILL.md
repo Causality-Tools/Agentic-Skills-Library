@@ -16,9 +16,10 @@ Answers: **What may we say about this product, to whom, and what proves each thi
 A product needs one place that says what may be claimed for it, from which web pages, decks and posts are
 then written. Also to change a page of such a wiki when the product changes, and to check its claims.
 
-Not for: a project or engineering wiki (`wiki-setup` to start one, `living-wiki` to keep it); auditing links,
-sizes and stale pages (`wiki-health`); choosing the position and messages (`positioning-messaging`); writing a
-customer story (`case-study`); answering a tender (`rfp-answer`, which may draw on this wiki's register).
+Not for: a project or engineering wiki (`wiki-setup` to start one, `living-wiki` to keep it); auditing links, sizes
+and stale pages (`wiki-health`); choosing the position and messages (`positioning-messaging`); writing a customer
+story (`case-study`); answering a tender (`rfp-answer`, which may draw on this wiki's register); planning what to
+publish when (`content-calendar`); announcing a release (`launch-announcement`).
 
 ## Needs
 

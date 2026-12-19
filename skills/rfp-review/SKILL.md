@@ -15,8 +15,10 @@ Answers: **If the buyer scored this today, what would it get, and is it safe to 
 
 A draft response exists, in whole or in part, and someone must decide whether it can go. Also after a redraft.
 
-Not for: writing or repairing answers (`rfp-answer`); reading the buyer's documents (`rfp-intake`); renewing
-proof (`answer-library`); reviewing a data analysis, a report of findings or a model (`result-review`).
+Not for: writing or repairing answers (`rfp-answer`); reading the buyer's documents (`rfp-intake`); renewing proof
+(`answer-library`); reviewing a data analysis, a report of findings or a model (`result-review`); checking a
+document or process against an internal policy or standard (`policy-check`); the cost lines behind the price
+(`pricing-notes`); learning from a result once it is known (`win-loss-review`).
 
 ## Needs
 

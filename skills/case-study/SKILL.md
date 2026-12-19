@@ -17,7 +17,8 @@ A customer got a result worth telling, and the story is wanted for a page, a dec
 
 Not for: the marketing wiki's other pages (`marketing-wiki`); the position or messages a story supports
 (`positioning-messaging`); a reference or case answer inside a tender (`rfp-answer`, which may reuse an approved
-story); a figure that still has to be worked out from data (`summarise-data` or `estimate-effect` first).
+story); a figure that still has to be worked out from data (`summarise-data` or `estimate-effect` first); findings
+across several interviews (`user-interviews`); a release announcement (`launch-announcement`).
 
 ## Needs
 

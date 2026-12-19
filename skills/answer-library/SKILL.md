@@ -16,8 +16,9 @@ Answers: **What can we truthfully say about ourselves, where is the proof, and w
 Before a bid, to see that the proof is current. When someone offers a new answer, case study, certificate, policy
 or figure. When a question needs proof. After a bid is finished, to keep what was good.
 
-Not for: writing the answers to one buyer's questions (`rfp-answer`); reading a buyer's documents
-(`rfp-intake`); judging a draft bid (`rfp-review`). Claims for public pages have their own register.
+Not for: writing the answers to one buyer's questions (`rfp-answer`); reading a buyer's documents (`rfp-intake`);
+judging a draft bid (`rfp-review`); why a bid was won or lost (`win-loss-review`, which proposes items to add or
+fix). Claims for public pages have their own register.
 
 ## Needs
 

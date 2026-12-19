@@ -1,6 +1,6 @@
 ---
 name: analysis-brief
-description: Turns a request or briefing into a written brief before analysis starts - answerable questions (who or what is counted, compared with what, which measure with numerator and denominator, what period), the data needed, an assumptions register with sources and ranges, what is out of scope and what done looks like - for a person to sign off. Use when asked to plan or scope an analysis, define aims, research questions, measures or KPIs, extract requirements from a briefing, or when a request is too vague to start. Not for running stages (use data-pipeline) or reviewing results (use result-review).
+description: Turns a request or briefing into a written brief before analysis starts - answerable questions (who or what is counted, compared with what, which measure with numerator and denominator, what period), the data needed, an assumptions register with sources and ranges, what is out of scope and what done looks like - for a person to sign off. Use when asked to plan or scope an analysis, define aims, analysis questions, measures or KPIs, or when a request is too vague to start. Not for running stages (data-pipeline), reviewing results (result-review) or product needs (requirements-discovery).
 metadata:
   category: Plan & organise
   version: "0.1"
@@ -15,6 +15,8 @@ Answers: **what exactly are we being asked, and how will we know we have answere
 
 - A request, email, ticket or briefing document asks for analysis, a report, a dashboard or "some numbers".
 - Before choosing methods, and before cleaning decisions that depend on what the data is for.
+- Not for answering a question from published sources (`desk-research`) or from interviews (`user-interviews`), or
+  product or user requirements (`requirements-discovery`).
 - Not for running the work (`data-pipeline`), describing the data (`data-profile`) or reviewing results
   (`result-review`).
 

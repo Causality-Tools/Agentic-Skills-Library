@@ -16,7 +16,8 @@ Answers: **How many, what share and what rate, by group, and how sure is each fi
 A table of records needs turning into counts, shares, rates or ratios by group, for a report, a dashboard or a decision.
 
 Not for: counts by day, week or month (`time-series`); time between two dates (`durations`); a share where many
-items have no outcome yet (`outcome-rates`); counts by area on a map (`spatial-summary`).
+items have no outcome yet (`outcome-rates`); counts by area on a map (`spatial-summary`); bid win rates
+(`win-loss-review`); counting what interviewees said (`user-interviews`).
 
 ## Needs
 

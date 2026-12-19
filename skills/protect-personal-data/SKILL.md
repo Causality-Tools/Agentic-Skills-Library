@@ -15,8 +15,10 @@ Answers: **what in this table could identify a person, what was done about each 
 
 - Row-level data about people (staff, customers, callers, respondents) will be analysed widely, shared or exported.
 - Any output is about to leave the team: run the leak scan on it, whoever made it.
-- Not for totals and counts that could reveal one person (`disclosure-check`). Not a legal opinion: who may see
-  what is decided by a person who knows the law and the agreement the data came under.
+- Not for assessing a whole system's privacy risks before it is built (`privacy-impact`), or interview notes and
+  transcripts (`user-interviews`).
+- Not for totals and counts that could reveal one person (`disclosure-check`). Not a legal opinion: who may see what
+  is decided by a person who knows the law and the agreement the data came under.
 
 ## Needs
 

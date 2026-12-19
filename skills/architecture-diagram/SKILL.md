@@ -16,9 +16,9 @@ Answers: **What is really in this system at this level, and what proves each box
 Someone wants a picture of how a software system is put together, or doubts that the picture they have is
 still true. This skill decides what goes in the picture. It draws nothing itself.
 
-Not for: placing boxes, writing the diagram file or exporting it (`draw-diagram`, which this skill hands
-to); a flow, a timeline or a data model from a description (`draw-diagram`); charts of numbers
-(`build-dashboard`, `data-report`); tables and keys (`data-model`).
+Not for: placing boxes, writing the diagram file or exporting it (`draw-diagram`, which this skill hands to); a
+flow, a timeline or a data model from a description (`draw-diagram`); charts of numbers (`build-dashboard`,
+`data-report`); tables and keys (`data-model`); what happened in an incident (`incident-review`).
 
 ## Needs
 

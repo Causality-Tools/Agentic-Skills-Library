@@ -20,8 +20,9 @@ Only exact copies are removed. Everything else is listed and left in the data.
 - Before counting, summing or joining a record-level table.
 
 Not for: removing rows from summary or reference tables, where a repeated combination is a fault to report
-(`data-model` tests the key; `--check` here lists the rows and removes nothing); values that differ only in format (`clean-values`, `clean-dates` first); matching
-records between two different sources.
+(`data-model` tests the key; `--check` here lists the rows and removes nothing); values that differ only in format
+(`clean-values`, `clean-dates` first); matching records between two different sources; grouping support tickets
+about one underlying problem (`support-triage`).
 
 ## Needs
 

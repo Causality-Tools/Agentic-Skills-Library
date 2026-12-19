@@ -16,7 +16,8 @@ Answers: **How long does it take from one event to the next, counting the items 
 Lead time, cycle time, time to resolve, waiting time, length of stay, "what share are done within 5 days".
 
 Not for: the share of items that end in a given outcome (`outcome-rates`); topping up recent counts that are still
-arriving (`reporting-lag`); repairing dates (`clean-dates`); projecting forward (`forecast`).
+arriving (`reporting-lag`); repairing dates (`clean-dates`); projecting forward (`forecast`); one incident's
+write-up and its times (`incident-review`).
 
 ## Needs
 

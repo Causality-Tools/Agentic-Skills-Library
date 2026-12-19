@@ -17,7 +17,8 @@ A report, dashboard, table or model output is about to inform a decision or be s
 when a number is doubted, or a result from elsewhere must be judged before use.
 
 Not for: checking that tables are well formed (`data-validate`); testing a method on data with a known answer
-(`method-check`); what may be published about people (`disclosure-check`); grading a skill (`skill-review`).
+(`method-check`); what may be published about people (`disclosure-check`); grading a skill (`skill-review`); whether
+a process or document keeps to a policy (`policy-check`).
 
 ## Needs
 

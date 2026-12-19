@@ -16,8 +16,11 @@ Answers: **For whom is this product the obvious choice, against what, and what d
 A product has to be described the same way everywhere, and nobody has yet agreed how; or the agreed position no
 longer fits what the product does or who buys it.
 
-Not for: building or checking the rest of the marketing wiki (`marketing-wiki`); a customer's story
-(`case-study`); a tender answer (`rfp-answer`); slogans, names or campaign ideas, which come after a position.
+Not for: building or checking the rest of the marketing wiki (`marketing-wiki`); a customer's story (`case-study`);
+a tender answer (`rfp-answer`); slogans, names or campaign ideas, which come after a position; a sourced comparison
+with each alternative (`competitor-scan`; step 3 can use its comparison); what customers did and said, gathered and
+counted (`user-interviews` first); planning what to publish when (`content-calendar`); announcing a release
+(`launch-announcement`).
 
 ## Needs
 

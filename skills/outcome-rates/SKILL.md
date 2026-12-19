@@ -17,7 +17,7 @@ Each item starts on a date and later ends one way or another (an order is kept o
 escalated, a loan is repaid or defaults), and on the day of the extract some items are still open.
 
 Not for: finished items only (`summarise-data`); the time items take (`durations`); late-arriving records
-(`reporting-lag`); whether a change altered the share (`estimate-effect`).
+(`reporting-lag`); whether a change altered the share (`estimate-effect`); win rates of bids (`win-loss-review`).
 
 ## Needs
 

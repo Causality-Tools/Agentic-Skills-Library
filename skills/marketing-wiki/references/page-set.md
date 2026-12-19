@@ -18,7 +18,7 @@ story pages sit in folders under `Capabilities` and `Customer-Stories`.
 | `Voice-and-Wording` | How the product sounds; words to use and to avoid | The interview; existing pages |
 | `Customer-Stories` | The list of stories, and who may be named for what | `case-study` and its permission records |
 | `Story-<Name>` | One customer's story | `case-study` |
-| `Content-Plan` | What will be written or launched, for whom, from which message, by when | The interview |
+| `Content-Plan` | What will be written or launched, for whom, from which message, by when | `content-calendar`, or the interview |
 
 ## What each page holds
 

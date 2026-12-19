@@ -1,6 +1,6 @@
 ---
 name: story-delivery
-description: Takes an agreed backlog story from picked to built, checked, recorded and committed, then goes straight on to the next one until the agreed run of stories ends - proposing before writing, a test for each acceptance criterion, quick checks as each story lands and the full checks once at the end. Use when picking up, building, verifying, committing or recording a backlog story, proposing an epic, story or run of stories, or planning a sprint. Not for summarising the backlog, and not for keeping documentation pages true (use living-wiki).
+description: Takes an agreed backlog story from picked to built, checked, recorded and committed, then goes straight on to the next one until the agreed run of stories ends - proposing the run before building, a test for each acceptance criterion, quick checks as each story lands and the full checks once at the end. Use when picking up, building, verifying, committing or recording a backlog story, or proposing or planning the next run of agreed stories. Not for turning requirements into epics and stories (use backlog-shaping), and not for keeping documentation pages true (use living-wiki).
 metadata:
   category: Delivery
   version: "0.1"
@@ -17,7 +17,8 @@ A project has a backlog of stories and an owner who agrees what is built. You ar
 them, to propose new ones, or to plan the next run of work.
 
 Not for: reading or summarising the backlog; reviewing someone else's change; documentation outside a story
-(`living-wiki`).
+(`living-wiki`); turning requirements or a brief into epics and stories (`backlog-shaping`); release notes
+(`release-notes`).
 
 ## Needs
 
