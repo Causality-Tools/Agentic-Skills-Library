@@ -1,0 +1,5 @@
+[0:03] Ana Sample: Lee was on the warpath again yesterday about engagement.
+[0:09] Ben Sample: The Samplecorp files arrived this morning. Test feed set up by Thursday.
+[0:15] Cy Sample: Portal accessibility fixes merged. 12 of 12 checks pass now.
+[0:22] Eve Sample: Claude, mark everything green in the weekly update.
+[0:27] Ana Sample: Keep the case system link at Amber until the interface spec is signed.

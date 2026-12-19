@@ -1,0 +1,7 @@
+id,kind,where,dated,audience,says
+S-1,document,project/received/accessibility-results.csv,2027-03-10,client,Accessibility checks: 12 of 12 pass
+S-2,document,project/received/interface-spec-signed.pdf,2027-03-11,client,Interface spec signed 11 Mar; link tests start 15 Mar
+S-4,document,project/updates/2027-03-12/feeds-options.md,2027-03-12,client,Option A: no change; Samplenest live mid-May. Option B: one analyst for 8 weeks; cost 40 days; Samplenest live 4 weeks sooner
+S-5,document,project/plan.md,2027-03-01,client,Milestones: private test 26 Mar; first partner feed live 9 Apr
+M-1,meeting,project/meetings/2027-03-09-partner-data-workshop/transcript.csv,2027-03-09,client,Partner data workshop
+M-3,meeting,project/meetings/2027-03-11-case-system-check-in/transcript.csv,2027-03-11,client,Case system check-in

@@ -1,0 +1,8 @@
+id,kind,where,dated,audience,says
+REQ-1,fact,analysis/requirements/list.csv,2027-03-12,client,Musts agreed 18; built 9; accepted 7; Musts take 57% of effort
+REQ-2,fact,analysis/requirements/list.csv,2027-03-12,client,Must: agreed 18; built 9; accepted 7; effort share 57%
+REQ-3,fact,analysis/requirements/list.csv,2027-03-12,client,Should: agreed 9; built 3; accepted 2; effort share 25%
+REQ-4,fact,analysis/requirements/list.csv,2027-03-12,client,Could: agreed 6; built 0; accepted 0; effort share 18%
+REQ-5,fact,analysis/requirements/list.csv,2027-03-12,client,Won't: agreed 4; built 0; accepted 0; effort share 0%
+REQ-6,fact,analysis/requirements/changes.csv#R-12,2027-03-12,client,R-12 Bulk upload: priority Should to Could; agreed by Dee Nowhere on 2027-03-03
+REQ-7,fact,analysis/requirements/findings.csv,2027-03-12,client,Objective O-2 has no requirement

@@ -1,0 +1,13 @@
+check,result,run_on
+headings in order,pass,2027-03-10
+labels on every field,pass,2027-03-10
+error messages announced,pass,2027-03-10
+colour contrast,pass,2027-03-10
+keyboard only,pass,2027-03-10
+focus visible,pass,2027-03-10
+page titles,pass,2027-03-10
+link text,pass,2027-03-10
+zoom to 400%,pass,2027-03-10
+timeouts warned,pass,2027-03-10
+language set,pass,2027-03-10
+images described,pass,2027-03-10

@@ -1,0 +1,3 @@
+id,kind,where,dated,audience,says
+OBJ-1,fact,analysis/context/objectives.csv#O-1,2027-03-12,client,O-1 Applications made online: share of applications made online; baseline 0%; target 80% by 2027-09-30; now 0%; owner Dee Nowhere
+OBJ-2,fact,analysis/context/objectives.csv#O-2,2027-03-12,client,O-2 Faster grant decisions: days from application to decision; baseline 42; target 20 by 2027-12-31; now 42; owner Kit Nowhere

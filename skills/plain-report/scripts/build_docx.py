@@ -85,7 +85,8 @@ class Doc:
     def table(self, rows):
         cols = max(len(r) for r in rows)
         rows = [r + [""] * (cols - len(r)) for r in rows]
-        weight = [min(max(max(len(r[j]) for r in rows), 6), 40) for j in range(cols)]
+        word = lambda c: max((len(w) for w in c.split()), default=1) + 2   # never narrower than its longest word
+        weight = [max(max(word(r[j]) for r in rows), min(max(len(r[j]) for r in rows), 40)) for j in range(cols)]
         widths = [int(self.width * w / sum(weight)) for w in weight]
         border = "".join(f'<w:{s} w:val="single" w:sz="4" w:space="0" w:color="BFBFBF"/>' for s in ("top", "left", "bottom", "right", "insideH", "insideV"))
         x = [f'<w:tbl><w:tblPr><w:tblW w:w="{self.width}" w:type="dxa"/><w:tblBorders>{border}</w:tblBorders><w:tblLayout w:type="fixed"/>'
@@ -194,7 +195,7 @@ def main():
     try:
         styles, rename, theme = styles_xml(a.template)
         doc.para(fm["title"], "Title")
-        if fm.get("subtitle"): doc.para(fm["subtitle"], "Subtitle")
+        if fm.get("subtitle"): doc.para(fm["subtitle"], "Subtitle", '<w:spacing w:after="0"/>')
         date = fm.get("date", "")
         m = re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})", date)
         months = "January February March April May June July August September October November December".split()

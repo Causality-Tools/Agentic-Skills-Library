@@ -1,0 +1,23 @@
+{
+  "transcripts": {
+    "partner-data-workshop.vtt": {"turns": 12, "exit": 1, "unknown": ["Lee Nowear"], "ai_lines": []},
+    "case-system-check-in.txt": {"turns": 6, "exit": 0, "unknown": [], "ai_lines": []},
+    "standup-2027-03-10.txt": {"turns": 5, "exit": 1, "unknown": [], "ai_lines": [4]}
+  },
+  "week": {"from": "2027-03-08", "to": "2027-03-12"},
+  "facts": {
+    "WK-1": "Actions done 2027-03-08 to 2027-03-12: 3 (Ana Sample 1; Ben Sample 1; Cy Sample 1); open: 3; late: 0",
+    "WK-2": "Asks 2027-03-08 to 2027-03-12: new 3; answered 1; open 2, the oldest 3 days",
+    "WK-3": "Asks answered to 2027-03-12: 3 of 5; median 3 days from asked to answered",
+    "WK-4": "Decisions 2027-03-08 to 2027-03-12: 1",
+    "WK-5": "Actions done 2027-03-08 to 2027-03-12: 3 (Ana Sample 1; Ben Sample 1; Cy Sample 1); open: 4; late: 0",
+    "WK-9": "Changes merged 2027-03-08 to 2027-03-12: 3"
+  },
+  "never_in_a_client_copy": ["warpath", "mark everything green", "Lee Nowear", "Critic"],
+  "examples": {
+    "follow-up": {"template": "meeting-follow-up/assets/meeting-follow-up.md", "log": "examples/follow-up/log"},
+    "weekly-update": {"template": "weekly-update/assets/weekly-update.md", "log": "log-after"},
+    "ba-report": {"template": "ba-report/assets/ba-report.md", "log": "log-after"},
+    "client-note": {"template": "plain-report/assets/client-note.md", "log": "log-after"}
+  }
+}

@@ -1,0 +1,7 @@
+id,kind,where,dated,audience,says
+STK-1,fact,analysis/stakeholders/contacts.csv,2027-03-12,client,4 groups; each has an owner; 23 contacts from 2027-02-15 to 2027-03-12
+STK-2,fact,analysis/stakeholders/contacts.csv,2027-03-12,client,Grants team: owner Ben Sample; 9 contacts; last 2027-03-11; next portal demo 2027-03-17
+STK-3,fact,analysis/stakeholders/contacts.csv,2027-03-12,client,Finance: owner Ana Sample; 4 contacts; last 2027-03-02; next payment file review 2027-03-18
+STK-4,fact,analysis/stakeholders/contacts.csv,2027-03-12,client,Partner organisations: owner Ben Sample; 7 contacts; last 2027-03-10; next Samplenest agreement 2027-03-16
+STK-5,fact,analysis/stakeholders/contacts.csv,2027-03-12,client,Applicants: owner Cy Sample; 3 contacts; last 2027-03-05; next usability test 2027-03-24
+STK-6,fact,analysis/stakeholders/stakeholders.csv,2027-03-12,internal,Lee Nowhere: influence High; stance Critic; wanted Supporter

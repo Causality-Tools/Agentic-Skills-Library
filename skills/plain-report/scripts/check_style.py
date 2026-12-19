@@ -19,7 +19,7 @@ Rules (BLOCKER unless marked note):
   mark        a dash used as a pause, an emoji or tick, an exclamation mark, an ellipsis
   bold        bold inside a sentence (bold is only for a label that starts a line)
   open-close  an opening pleasantry or a closing offer
-  restate     a sentence that says again what a table row already says
+  restate     a sentence that says again what a table row in its own section says (the Summary may)
   leftover    a template marker, comment, TODO, TBC or <placeholder> still in the draft
   date        a date month first, with slashes, or as YYYY-MM-DD in a client document; mixed date forms (note)
   spelling    a spelling of the other variety
@@ -41,14 +41,13 @@ CLOSE = re.compile(r"(let me know|hesitate|happy to|feel free|look(ing)? forward
                    r"kind regards|best regards|best wishes|any questions)", re.I)
 LEFT = re.compile(r"<!--|\bTODO\b|\bTBC\b|\bTBD\b|\[to supply\]|<[a-z][^<>\n]{0,40}>|\{[^{}]*\|[^{}]*\}|\(optional\)", re.I)
 ASKING = re.compile(r"confirm|question|decision|ask", re.I)
-UK_US = [(r"(organi|priori|reali|recogni|summari|finali|minimi|maximi|optimi|categori|emphasi|standardi|utili|"
-          r"characteri|authori|visuali|apologi|specialis)z\w*", "-ise"), (r"analyz\w*", "analyse"),
+STEMS = r"(organ|priorit|real|recogn|summar|final|minim|maxim|optim|categor|emphas|standard|util|character|author|visual|apolog|special)"
+UK_US = [(STEMS + r"iz(e|es|ed|ing|ation|ations)", "-ise"), (r"analyz\w*", "analyse"),
          (r"(colo|behavio|favo|hono|labo)r(s|ed|ing)?", "-our"), (r"cent(er|ers|ered)", "centre"),
          (r"model(ed|ing)", "modelled, modelling"), (r"(travel|cancel|label)(ed|ing)", "-lled, -lling"),
          (r"fulfill(s|ment)?", "fulfil"), (r"enrollment", "enrolment"), (r"catalogs?", "catalogue"),
          (r"defense", "defence"), (r"gotten", "got")]
-US_UK = [(r"(organi|priori|reali|recogni|summari|finali|minimi|maximi|optimi|categori|emphasi|standardi|utili|"
-          r"characteri|authori|visuali|apologi)s(e|es|ed|ing|ation)", "-ize"), (r"analys(e|es|ed|ing)", "analyze"),
+US_UK = [(STEMS + r"is(e|es|ed|ing|ation|ations)", "-ize"), (r"analys(e|es|ed|ing)", "analyze"),
          (r"(colo|behavio|favo|hono|labo)ur(s|ed|ing)?", "-or"), (r"cent(re|res|red)", "center"),
          (r"model(led|ling)", "modeled, modeling"), (r"(travel|cancel|label)(led|ling)", "-led, -ling"),
          (r"enrolment", "enrollment"), (r"catalogues?", "catalog"), (r"defence", "defense")]
@@ -201,7 +200,7 @@ def main():
                         add("BLOCKER", "budget", line, f"a cell of {len(WORDS.findall(c0))} words (budget {budget['cell_words']})")
                     prose_units.append((line, c0, "cell", b["section"]))
                 said = [c for j, c in enumerate(row) if j >= len(got) or not (got[j] in NAMES or (want and got == [w for w, _ in want] and want[j][1]))]
-                rowsets.append({w.lower() for w in WORDS.findall(plain(" ".join(said)))} - STOP)
+                rowsets.append((b["section"], {w.lower() for w in WORDS.findall(plain(" ".join(said)))} - STOP))
         elif b["kind"] == "list":
             if len(b["items"]) > budget["items"]: add("BLOCKER", "budget", b["line"], f"a list of {len(b['items'])} items (budget {budget['items']})")
             prose_units += [(line, t, "prose", b["section"]) for line, t in b["items"]]
@@ -237,7 +236,8 @@ def main():
                 n = len(WORDS.findall(s))
                 if n > budget["sentence_words"]: add("BLOCKER", "budget", line, f"a sentence of {n} words (budget {budget['sentence_words']})")
                 content = {w.lower() for w in WORDS.findall(s)} - STOP
-                if len(content) >= 5 and any(len(content & r) >= 0.8 * len(content) for r in rowsets):
+                if section != "summary" and len(content) >= 5 and any(
+                        sec == section and len(content & r) >= 0.8 * len(content) for sec, r in rowsets):
                     add("BLOCKER", "restate", line, "says again what a table row says: keep one")
             if "?" in t and not ASKING.search(section or ""): add("note", "question", line, "a question here: ask it under the questions or decisions heading")
     if len(forms) > 1: add("note", "date", 1, f"dates are written {len(forms)} ways ({', '.join(sorted(forms))}): pick one")

@@ -1,0 +1,5 @@
+id,kind,where,dated,audience,says
+S-1,document,project/updates/2027-03-12/feeds-options.md,2027-03-12,client,Option A: no change; Samplenest live mid-May. Option B: one analyst for 8 weeks; cost 40 days; Samplenest live 4 weeks sooner
+S-2,document,governance/risks.csv#A-003,2027-03-12,client,A-003 Partners keep the field list agreed on 9 Mar; owner Kit Nowhere; review by 2027-03-26
+S-3,document,governance/risks.csv#D-002,2027-03-12,client,D-002 The case system supplier keeps the test environment open to 30 Apr; owner Eve Sample; review by 2027-03-19
+M-1,meeting,project/meetings/2027-03-09-partner-data-workshop/transcript.csv,2027-03-09,client,Partner data workshop
