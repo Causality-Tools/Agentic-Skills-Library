@@ -16,7 +16,7 @@ received/ and ref starts with it and '#'; kind and milestone allowed; each miles
 rows in time order. Checks actions.csv (a blank owner or due date is "waiting for the person" while the review
 is a draft), review.md's sections and status, and decisions.md's approval lines
 (- yyyy-mm-dd | review approved | <name>, <role> | "<their words>"); an approved review needs one. A name or
-owner written as STAND-IN or TEST is refused (a name in any case). Prints the minutes between clock points, to one decimal.
+owner written as STAND-IN or TEST is refused (in the name, in any case). Prints the minutes between clock points, to one decimal.
 Standard library only. Exit 0 no blockers, 1 blockers, 2 could not run.
 Reads only, unless --record. Running twice gives the same result.
 """
@@ -161,7 +161,7 @@ def check_rest(folder, names, add):
             d = APPROVAL.match(line)
             if not d: add("major", f"decisions.md line {i}", 'not in the form - yyyy-mm-dd | <decision> | <name>, <role> | "<words>"'); continue
             who = d.group(3)
-            if NAME_STANDIN.search(who): add("blocker", f"decisions.md line {i}", f"'{who}' is a stand-in: an approval needs the person's own name")
+            if NAME_STANDIN.search(who.split(",")[0]) or STANDIN.search(who): add("blocker", f"decisions.md line {i}", f"'{who}' is a stand-in: an approval needs the person's own name")
             elif "," not in who or not who.split(",")[0].strip(): add("blocker", f"decisions.md line {i}", f"'{who}' needs the person's name and role: ask for the name")
             elif "review approved" in d.group(2).lower(): approvals.append(i)
     if approved and not approvals:

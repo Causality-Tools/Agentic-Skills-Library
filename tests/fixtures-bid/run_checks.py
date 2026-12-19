@@ -90,6 +90,7 @@ def library(work):
         "a file with no index line": (lambda r: shutil.copy(next((r / "evidence").glob("E-001-*.md")), r / "evidence/E-099-stray.md"), "E-099-stray.md: an item file with no line in the index"),
         "an id used twice": (lambda r: rewrite(r / "evidence/index.csv", lambda rows: rows.append(dict(rows[0]))), "E-001: id is used twice"),
         "the same claim twice": (lambda r: (rewrite(r / "evidence/index.csv", lambda rows: rows[11].update(claim=rows[0]["claim"])), sub(next((r / "evidence").glob("E-012-*.md")), r"^claim:.*$", "claim: Samplewright Systems Ltd has supplied enquiry management software to public bodies since 2015.")), "E-001: makes the same claim as E-012: keep one"),
+        "approved by a stand-in": (lambda r: sub(next((r / "evidence").glob("E-002-*.md")), r"^approved_by:.*$", "approved_by: Test stand-in"), "E-002: approved_by is a test or stand-in, never a real approval"),
         "no source": (lambda r: (rewrite(r / "evidence/index.csv", lambda rows: rows[10].update(source="")), sub(next((r / "evidence").glob("E-011-*.md")), r"^source:.*$", "source:")), "E-011: approved without: source"),
     }
     for name, (damage, expect) in breaks.items():

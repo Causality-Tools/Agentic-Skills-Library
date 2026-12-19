@@ -136,6 +136,8 @@ run 0 "bootstrap" py "$SK/quantify-uncertainty/scripts/bootstrap.py" --in $EV --
 run 0 "sensitivity" py "$H/sensitivity.py"
 run 0 "rating check" py "$RC" --config config/quantify-uncertainty.json --in outputs/summarise-data/summary.csv --out outputs/quantify-uncertainty/summarise-data --check
 run 2 "rating refused unconfirmed" py "$RC" --config config/quantify-uncertainty.json --in outputs/summarise-data/summary.csv --out outputs/quantify-uncertainty/summarise-data
+person config/quantify-uncertainty.json confirmed=true confirmed_by='"TEST STAND-IN"' confirmed_on="\"$TODAY\""
+run 2 "rating refused: confirmed by a stand-in" py "$RC" --config config/quantify-uncertainty.json --in outputs/summarise-data/summary.csv --out outputs/quantify-uncertainty/summarise-data
 confirm quantify-uncertainty.json
 run 1 "rating stopped: more than half the forecast's figures rate Low" py "$H/stopped_by.py" mostly-low "$RC" --config config/quantify-uncertainty.json --in outputs/forecast/forecast.csv --out outputs/quantify-uncertainty/forecast
 accept quantify-uncertainty.json mostly-low "single days are too fine to rely on; the forecast is quoted as a total"

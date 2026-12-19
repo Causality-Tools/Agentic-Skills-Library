@@ -188,6 +188,10 @@ def main():
     case("approval by a stand-in", TIMELINE, ["--in", folder], root, 1, "'STAND-IN, head of engineering' is a stand-in", "no approval line")
     (folder / "decisions.md").write_text("# Decisions\n\n" + line.replace("Hale Morrow, head of engineering", "head of engineering"), encoding="utf-8")
     case("approval by a role only", TIMELINE, ["--in", folder], root, 1, "needs the person's name and role")
+    (folder / "decisions.md").write_text("# Decisions\n\n" + line.replace("Hale Morrow, head", "Test stand-in, head"), encoding="utf-8")
+    case("approval by a stand-in, in lower case", TIMELINE, ["--in", folder], root, 1, "'Test stand-in, head of engineering' is a stand-in")
+    (folder / "decisions.md").write_text("# Decisions\n\n" + line.replace("head of engineering", "test lead"), encoding="utf-8")
+    case("a test lead's approval is a person's", TIMELINE, ["--in", folder], root, 0, "0 blockers")
 
     root, folder, _ = incident(work, "owner-test")
     sub(folder / "actions.csv", "release engineer,2027-04-01", "TEST,2027-04-01")
