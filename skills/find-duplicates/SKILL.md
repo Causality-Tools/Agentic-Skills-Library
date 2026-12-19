@@ -19,8 +19,8 @@ Only exact copies are removed. Everything else is listed and left in the data.
 - `data-model` or `data-validate` reports a key that is not unique.
 - Before counting, summing or joining a record-level table.
 
-Not for: summary or reference tables, where a repeated combination is a fault to report, not to remove
-(`data-model` tests the key); values that differ only in format (`clean-values`, `clean-dates` first); matching
+Not for: removing rows from summary or reference tables, where a repeated combination is a fault to report
+(`data-model` tests the key; `--check` here lists the rows and removes nothing); values that differ only in format (`clean-values`, `clean-dates` first); matching
 records between two different sources.
 
 ## Needs
@@ -48,6 +48,9 @@ records between two different sources.
 5. **Sense-check the counts** with the person. Many exact copies, or a long tier 3 list, usually mean the key or
    the entity fields are wrong.
 6. **Confirm.** The person sets `"confirmed": true`.
+   A yes given in words is recorded, never inferred: `data-project-layout`'s `scripts/record_confirmation.py
+   --config config/find-duplicates.json --by "<name>" --words "<their exact words>"` sets the flag and writes
+   `confirmed_by`, `confirmed_on` and `confirmed_words` beside it.
 7. **Apply.** Run without `--check`. Exact copies move to the side file. The script then rebuilds the input
    from kept plus removed rows and stops if they differ.
 8. **Hand over the review list.** For each group the person decides at the source which row stands. Record each
@@ -62,12 +65,13 @@ records between two different sources.
 - `data/work/find-duplicates/_removed/<table>.csv`: every removed row in full, plus `kept_row` (the `_row` it
   copies). It holds whatever the table holds, personal data included: treat it as data, not as a log.
 - `outputs/find-duplicates/review.csv`: `table, tier, group, _row, rows_in_group, kind, differs_in, reason`.
-  `kind` is `conflict`, `complementary`, `format-only`, `likely-same` or `identical-no-key`. Column names only,
-  never values.
+  `kind` is `exact-copy`, `conflict`, `complementary`, `format-only`, `likely-same` or `identical-no-key`.
+  Column names only, never values. This is the one full list of every row that shares a key: `data-model` and
+  `data-validate` report a repeated key in one line and point here.
 - `logs/changes.csv`: one line per removed row (`column` = `(row)`, `rule` = `exact-copy`, `new` names the row
   kept).
-- `logs/issues.csv`: one line per row on the review list (`conflict` and `identical-no-key` are `major`, the
-  rest `minor`), and a `blocker` line for each limit passed.
+- `logs/issues.csv`: one line per row on the review list, exact copies apart (`conflict` and
+  `identical-no-key` are `major`, the rest `minor`), and a `blocker` line for each limit passed.
 
 To undo: append the rows of `_removed/<table>.csv` (without `kept_row`) to the table and sort by the number
 after the colon in `_row`.
@@ -81,7 +85,7 @@ after the colon in `_row`.
 - A row without a key is never removed, even when identical to another.
 - Refer to rows by `_row`. Never print key values, names or the content of rows.
 - Keep `_removed/` with the data it came from; it never goes into a report or a repository.
-- Never set `"confirmed": true` yourself, and never raise a limit yourself.
+- Never set `"confirmed": true` on your own judgement: only the person's edit, or their yes recorded in their words. Never raise a limit yourself.
 
 ## Stop and ask
 

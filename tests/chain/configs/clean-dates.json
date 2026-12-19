@@ -50,9 +50,6 @@
   }
  },
  "serials": true,
- "personal": [
-  "opened_on",
-  "closed_on"
- ],
+ "personal": [],
  "max_unreadable_pct": 5
 }

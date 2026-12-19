@@ -49,6 +49,9 @@ Answers: **what in this table could identify a person, what was done about each 
    known identifier, an email or a phone number.
 3. **Ask, in one message:** show the table of column, class, action and reason, with counts and no values. Ask
    about every column you were unsure of. The person corrects it and sets `"confirmed": true`.
+   A yes given in words is recorded, never inferred: `data-project-layout`'s `scripts/record_confirmation.py
+   --config config/protect-personal-data.json --by "<name>" --words "<their exact words>"` sets the flag and writes
+   `confirmed_by`, `confirmed_on` and `confirmed_words` beside it.
 4. **Check.** `python scripts/pseudonymise.py --in <stage folder> --out data/work/protect-personal-data --config
    config/protect-personal-data.json --check`. It writes nothing. Read the count per column, the values that could
    not be generalised, and the number of rows in groups smaller than `k` on the indirect identifiers left.
@@ -70,7 +73,8 @@ Answers: **what in this table could identify a person, what was done about each 
 - `data/work/protect-personal-data/<table>.csv`: `_row`, then the columns left. A pseudonym is `<domain>-<16 hex characters>`,
   the same for the same value in every table and run. A removed free-text cell reads `[removed]`.
 - `logs/leak-scan.csv`: `file, where, check, hits, rows`. One line per file scanned and one per place something
-  was found, with row keys, never the values.
+  was found, with row keys, never the values. A `same_name_as_dropped` line is a note, not a hit: a header shares
+  a dropped column's name and holds none of its values.
 - `logs/changes.csv`: one row per changed cell with `old` and `new` as `[changed]`; a dropped column is one row
   with `_row` `*`. `logs/issues.csv`: small groups, and columns where over 5% could not be generalised.
 - `private/pseudonym.key`: never committed, never published, never printed.

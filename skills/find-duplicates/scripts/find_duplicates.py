@@ -5,6 +5,7 @@
       --config config/find-duplicates.json [--check] [--reports outputs/find-duplicates] [--logs logs]
 
 Tier 1  exact copy: identical in every compared column as stored, with a filled key. Later copies are removed.
+review.csv is the one full list of every row that shares a key with another: exact copies, then tier 2.
 Tier 2  same key, not identical: listed as conflict, complementary or format-only. Never resolved here.
 Tier 3  different keys, same entity fields after tidying (and near-equal on the "near" fields). Listed only.
 Tables the config does not name are copied through unchanged.
@@ -119,6 +120,8 @@ def find(t, df, spec, missing, limit):
     loose = df[df.duplicated(cols, keep=False) & (K == "")]
     for _, g in loose.groupby(cols, sort=False):
         add(1, g.index, "identical-no-key", [], "identical rows with no key: a person says whether one row is one thing")
+    for _, g in df[df.duplicated(cols, keep=False) & (K != "")].groupby(cols, sort=False):   # listed, so that every row sharing a key is here
+        add(1, g.index, "exact-copy", [], "identical rows with a filled key: exact copies of the first, which is the one kept")
 
     # Tier 2: same key among the rows that stay.
     stay = ~df["_row"].isin(remove) & (K != "") & K.duplicated(keep=False)
@@ -202,7 +205,8 @@ def main():
         changes += [dict(table=t, _row=r, column="(row)", old="present", new=f"removed: exact copy of {k}", rule="exact-copy") for r, k in remove.items()]
         sev = {"conflict": "major", "identical-no-key": "major"}
         issues += [dict(table=t, _row=r["_row"], column=r["differs_in"], issue=f"tier {r['tier']} {r['kind']} in group {r['group']}: {r['reason']}",
-                        severity=sev.get(r["kind"], "minor"), suggestion="a person decides which row stands; nothing was changed") for r in rev]
+                        severity=sev.get(r["kind"], "minor"), suggestion="a person decides which row stands; nothing was changed")
+                   for r in rev if r["kind"] != "exact-copy"]   # an exact copy is a removal in logs/changes.csv, not an open issue
         issues += [dict(table=t, _row="", column="", issue=s, severity="blocker", suggestion="a person changes the config or the limit") for s in st]
         if not a.check:
             side = safe_out(out / "_removed")
@@ -215,7 +219,7 @@ def main():
         groups = lambda tier, kind=None: len({r["group"] for r in rev if r["tier"] == tier and kind in (None, r["kind"])})
         lines.append(f"{t}: rows in {len(df)}, exact copies {'found' if a.check else 'removed'} {len(remove)}, rows out {len(kept)}; "
                      f"tier 2 keys {groups(2)} (conflict {groups(2, 'conflict')}, complementary {groups(2, 'complementary')}, format-only {groups(2, 'format-only')}); "
-                     f"tier 3 groups {groups(3)}; identical without a key {groups(1)} groups")
+                     f"tier 3 groups {groups(3)}; identical without a key {groups(1, 'identical-no-key')} groups")
     pd.DataFrame(review, columns=REVIEW).to_csv(rep / "review.csv", index=False)
     if not a.check:
         write_log(Path(a.logs) / "changes.csv", CHANGES, changes, list(cfg.get("tables", {})))

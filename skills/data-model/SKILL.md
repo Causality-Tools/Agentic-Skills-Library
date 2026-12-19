@@ -48,7 +48,11 @@ date order (`data-validate`); personal data (`protect-personal-data`).
    Add `--check` to write the two reports without touching `logs/issues.csv`.
 8. **Read `model-check.csv`** line by line. The reference says what each failure usually means. A key that is
    not unique means repeated records or a wrong grain sentence: decide which before anything else.
-9. **Confirm.** When the model matches what the person means, they set `"confirmed": true`. Run again so
+9. **Confirm.** When the model matches what the person means, they set `"confirmed": true`.
+   A yes given in words is recorded, never inferred: `data-project-layout`'s `scripts/record_confirmation.py
+   --config config/data-model.json --by "<name>" --words "<their exact words>"` sets the flag and writes
+   `confirmed_by`, `confirmed_on` and `confirmed_words` beside it.
+   Run again so
    `model.md` says so, and again after a later stage (`--in data/work/find-duplicates --out
    outputs/data-model/after`) to show the keys now hold: it reads `<col>__clean` where there is one.
 10. **Reshape only if asked.** To split a wide table into a fact and dimensions, or flatten for a report, write
@@ -64,8 +68,8 @@ date order (`data-validate`); personal data (`protect-personal-data`).
   parents in use. `result` is `pass` or the severity.
 - `outputs/data-model/model.md`: tables with their grain and key, links with intended and found cardinality, and
   a Mermaid `erDiagram` block to draw from.
-- `logs/issues.csv`: one line per failing row, by `_row`. A key that repeats is one line with the counts:
-  `find-duplicates` lists the rows.
+- `logs/issues.csv`: one line per failing row, by `_row`. A key or a parent key that repeats is one line with
+  the counts: `find-duplicates` owns the list of rows (`outputs/find-duplicates/review.csv`).
 
 ## Rules
 
@@ -75,7 +79,7 @@ date order (`data-validate`); personal data (`protect-personal-data`).
 - Report the cardinality found, even when it is better than intended.
 - An orphan is a finding, not a row to drop. Dropping orphans silently changes every count.
 - Logs hold `_row`, column names and counts; never key values or names.
-- Never set `"confirmed": true` yourself.
+- Never set `"confirmed": true` on your own judgement: only the person's edit, or their yes recorded in their words.
 
 ## Stop and ask
 

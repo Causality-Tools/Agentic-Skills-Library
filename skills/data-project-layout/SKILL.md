@@ -26,7 +26,8 @@ Answers: **where does every file go, and has anything changed that should not ha
 ## Steps
 
 1. **Look first.** `python scripts/project_layout.py --out . --check` changes nothing. It lists what is missing, inputs
-   not yet recorded, inputs and recorded stage outputs that changed, and top-level items outside the layout.
+   not yet recorded, inputs, recorded stage outputs and promoted tables that changed, and top-level items outside
+   the layout.
 2. **Create what is missing.** The same command without `--check`. It makes the folders, the empty logs with their
    headers, a `.gitignore`, and records a fingerprint (SHA-256, size, rows) of each file in `data/raw/`.
    It never moves, changes or deletes a file that is already there, and never re-records a recorded input.
@@ -36,8 +37,8 @@ Answers: **where does every file go, and has anything changed that should not ha
    fingerprinted by running step 2 again. Never delete: a file with no clear home is listed and left.
 4. **Hold every skill to the layout.** When another skill names a different path, this layout wins: keep that
    skill's method and file names, change only the folder, and say so in its report.
-5. **Check again** before any result is shared and whenever work resumes: `--check`. Exit 1 means an input or a
-   recorded stage output changed or is gone.
+5. **Check again** before any result is shared and whenever work resumes: `--check`. Exit 1 means an input, a
+   recorded stage output or a table promoted to `data/ready/` changed or is gone.
 6. **To resume**, read `logs/run.json`: the first stage that is not `done`, `approved` or `skipped` is next.
 
 ## Outputs
@@ -47,7 +48,7 @@ data/raw/            inputs exactly as received; never changed
 data/work/<skill>/   each stage's tables, as new files (CSV, UTF-8, ISO dates), in a folder named after the skill
 data/ready/          tables data-validate judged ready and a person accepted; copied in by data-pipeline or on request
 outputs/<skill>/     tables, figures and reports for people, check reports included
-config/<skill>.json  rules a person confirmed, one file per skill ("confirmed": true is set by a person)
+config/<skill>.json  rules a person confirmed, one file per skill ("confirmed": true is a person's decision)
 logs/                inputs.json, run.json, changes.csv, issues.csv, decisions.md
 private/             keys and lookups; owner-only, never committed, never published
 scripts/             code written for this project; no data and no results
@@ -62,6 +63,9 @@ scripts/             code written for this project; no data and no results
 - **`logs/issues.csv`**: `when,skill,table,_row,column,issue,severity,suggestion,status`.
 - **`logs/decisions.md`**: `- YYYY-MM-DD | decision or caveat | what | decided by whom`.
 - **`logs/inputs.json`** and **`logs/run.json`**: the fingerprints and the run record.
+- **A yes given in words** to a config is recorded, never inferred: `python scripts/record_confirmation.py
+  --config config/<skill>.json --by "<name>" --words "<their exact words>"` sets `"confirmed": true` and writes
+  `confirmed_by`, `confirmed_on` and `confirmed_words` beside it. It refuses an empty name or empty words.
 
 Exact formats, allowed values and worked examples: read [references/formats.md](references/formats.md) before
 writing to any log or reading one in code.

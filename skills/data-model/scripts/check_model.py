@@ -143,8 +143,9 @@ def main():
         pfilled = pk[pk != ""]
         pdup = pfilled[pfilled.duplicated(keep=False)]
         test("parent key unique", pt, pc, "1 row per value", f"{pfilled.nunique()} values in {len(pfilled)} rows", len(pfilled), len(pdup), "blocker",
-             "a repeated parent multiplies child rows in a join" if len(pdup) else "", bad=list(parent["_row"][pdup.index]),
-             issue=f"value that {ct} links to is on more than one row", suggestion="run find-duplicates on the parent")
+             f"{pdup.nunique()} values repeated, on {len(pdup)} rows: a repeated parent multiplies child rows in a join" if len(pdup) else "",
+             issue=f"value that {ct} links to is not unique: {pdup.nunique()} values are on {len(pdup)} rows",   # one line, as for a key
+             suggestion="run find-duplicates --check with these columns as the key, which lists the rows; or the parent's grain is wrong")
         blank, orphan = ck == "", (ck != "") & ~ck.isin(set(pfilled))
         loose = orphan & key_of(child, cc, loose=True).isin(set(key_of(parent, pc, loose=True)))
         found = f"{int(orphan.sum())} rows, {ck[orphan].nunique()} values without a parent"

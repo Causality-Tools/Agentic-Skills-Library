@@ -46,6 +46,9 @@ Answers: **does every place name and every point refer to a real, known place, a
 4. **Ask, in one message:** show the suggested mapping as a table of value, rows, suggestion and reason, and ask
    the person to confirm or correct each line; ask what to do with values that have no suggestion; ask whether
    proved swaps may be repaired. Write the answers into the config. The person sets `"confirmed": true`.
+   A yes given in words is recorded, never inferred: `data-project-layout`'s `scripts/record_confirmation.py
+   --config config/clean-locations.json --by "<name>" --words "<their exact words>"` sets the flag and writes
+   `confirmed_by`, `confirmed_on` and `confirmed_words` beside it.
 5. **Apply names**: the step 2 command without `--check`. A name changes only if it is a key of the mapping.
 6. **Apply points**: the step 3 command without `--check` and with `--in data/work/clean-locations/names`, so the
    point is tested against `<area>__clean`. Run both steps even when only one has work: a table with nothing to
@@ -72,7 +75,8 @@ Answers: **does every place name and every point refer to a real, known place, a
 - Never move a point to fit its area, and never rename an area to fit its point. One of them is wrong; say so.
 - A swap is claimed only when the swapped point falls inside the row's claimed area. Being in range is not proof.
 - Never look a place up online or send names or coordinates anywhere.
-- A person's home or position is personal data: list those columns under `personal`, and keep them out of chat.
+- A person's home or position is personal data: list those columns under `personal` (columns marked personal
+  in `config/dictionary.json` are added), and keep them out of chat.
 - Never edit the reference list or the boundary file. Report what is wrong with them.
 
 ## Stop and ask

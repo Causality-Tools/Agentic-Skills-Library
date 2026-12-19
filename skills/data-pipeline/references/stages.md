@@ -42,9 +42,11 @@ files of removed rows, and the open rows of `logs/issues.csv`.
 If `clean-values` is asked to fill missing values from other rows of the same entity, that part runs after
 `find-duplicates`, so that copies do not vote twice.
 
-Put the personal columns agreed at the profile gate under `personal` in every cleaning stage's config, with any
-column `protect-personal-data` will drop or make coarser. A value logged before that fails the leak scan on
-`logs/`, and the cleaning stage must then run again.
+The personal columns agreed at the profile gate reach the cleaning stages through `config/dictionary.json`:
+`schema-map` blocks until each is marked personal there under its new name, and every cleaning skill adds the
+dictionary's personal columns to its own `personal` list. Mark there too any column `protect-personal-data`
+will drop or make coarser. If `schema-map` is skipped, list them under `personal` in each cleaning config. A
+value logged before that fails the leak scan on `logs/`, and the cleaning stage must then run again.
 
 After `find-duplicates`, test the model again without recording a stage (`check_model.py --in
 data/work/find-duplicates --out outputs/data-model/after`): its open lines in `logs/issues.csv` then describe
@@ -62,8 +64,11 @@ of one person would get two pseudonyms. Keep what the analysis stages need: a da
 be checked or measured in days.
 
 `data-validate` runs on the protected tables; its config records, as skips with reasons, the columns protection
-dropped or renamed. It is read-only. When it says ready and its gate is approved, `data-pipeline` copies the
-tables it judged to `data/ready/`.
+dropped, and under `coarsened` each date it made coarser, which is then checked to the month or year (limits,
+order between periods). What only whole days can show is checked by `clean-dates` before protection, or by a
+`--check` validation of the tables before protection. It is read-only. When it says ready and its gate is
+approved, `data-pipeline` copies the tables it judged to `data/ready/` and fingerprints them
+(`run_state.py --promote`).
 
 ## Analyse
 
@@ -124,7 +129,8 @@ analysis the `__clean` one. No gate between them; `result-review` gates them all
 - A stage is recorded once per plan. To profile again after cleaning, run `data-profile` into a second folder
   inside its own (`outputs/data-profile/after/`) and compare; do not record it as a stage.
 - The helper refuses to record a stage while an earlier one is pending, failed or awaiting approval.
-- Redoing an earlier stage makes every later recorded stage out of date; `--check` lists them. Run them again.
+- Redoing an earlier stage makes the later stages out of date only if its files changed: see
+  [run-record.md](run-record.md).
 - Changing the plan after it was confirmed needs the person to confirm it again.
 
 ## What a person looks at, gate by gate

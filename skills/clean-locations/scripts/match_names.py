@@ -10,7 +10,8 @@ copied through unchanged, so check_points.py finds every table in one folder.
 outputs/clean-locations): each value that is not a reference name, how many rows hold it, and a draft target for
 a person to confirm. It writes no table and no log.
 Without --check the config must hold "confirmed": true. The run writes <out>/<table>.csv with <col>__clean and
-<col>__flag beside each name column, and its rows in logs/changes.csv and logs/issues.csv.
+<col>__flag beside each name column, and its rows in logs/changes.csv and logs/issues.csv (--logs names
+another folder for the two logs; default logs).
 A name is changed only when it is a key of the mapping. A suggestion is never applied from here.
 Exit 0 done, 1 done with blockers found, 2 could not run.
 """
@@ -25,6 +26,14 @@ SKILL = "clean-locations"
 MISSING = {"", "na", "n/a", "nan", "null", "none", "unknown", "-", "--", "?"}
 CHANGES = ["when", "skill", "table", "_row", "column", "old", "new", "rule"]
 ISSUES = ["when", "skill", "table", "_row", "column", "issue", "severity", "suggestion", "status"]
+
+
+def dictionary_personal(config):
+    """Columns the shared dictionary marks personal (dictionary.json beside the config, as schema-map writes it)."""
+    dic = pathlib.Path(config).parent / "dictionary.json" if config else pathlib.Path("config/dictionary.json")
+    try: tables = json.loads(dic.read_text(encoding="utf-8")).get("tables", {}) if dic.is_file() else {}
+    except ValueError as e: stop(f"{dic} is not readable ({e})")
+    return {c.get("name") for t in tables.values() for c in t.get("columns", []) if c.get("personal") is True}
 
 
 def stop(msg):
@@ -74,7 +83,9 @@ def merge_log(path, cols, rows, key, table, part):
         if prev: r.update({k: prev[k] for k in ("when", "status") if k in prev})
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=cols, lineterminator="\n"); w.writeheader(); w.writerows([r for r in old if not mine(r)] + rows)
+        w = csv.DictWriter(f, fieldnames=cols, lineterminator="\n")
+        w.writeheader()
+        w.writerows([r for r in old if not mine(r)] + rows)
 
 
 def main():
@@ -109,7 +120,7 @@ def one(a, cfg, src, out):
     table, now = src.stem, dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     specs = ((cfg.get("tables") or {}).get(table) or {}).get("names") or stop(f"the config lists no name columns for table '{table}'")
     if "_row" not in df.columns: df.insert(0, "_row", [f"{table}:{i}" for i in range(2, len(df) + 2)])
-    personal = set(cfg.get("personal", []))
+    personal = set(cfg.get("personal", [])) | dictionary_personal(a.config)
     mask = lambda c, v: "[changed]" if c in personal else v
     changes, issues, drafts, blockers = [], [], [], 0
     for spec in specs:

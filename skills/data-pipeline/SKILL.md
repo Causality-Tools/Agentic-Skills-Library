@@ -15,25 +15,25 @@ Answers: **which skill runs next on this dataset, and is the data ready to use?*
 
 - A dataset must go from files as received to tables that are safe to analyse, and on to results.
 - A run stopped and must resume, or someone asks what has been done and what is left.
-- Not for one step on its own: use that skill directly. This skill holds no cleaning or analysis method.
+- Not for one step on its own: use that skill. This skill holds no cleaning or analysis method.
 
 ## Needs
 
 - The input files, and ideally a signed brief from `analysis-brief`: the questions decide which stages matter.
 - The stage skills installed. A missing one is reported, never improvised.
-- Python 3.10+, standard library, for the run record.
+- Python 3.10+, standard library.
 - A person to confirm the plan (`config/data-pipeline.json`) and to approve every gate.
 
 ## Steps
 
 1. **Look for an earlier run.** `python scripts/run_state.py --out . --check` prints every planned stage, its
-   state and what comes next, or says there is no plan yet. If a run exists, show it and ask whether to continue
+   state and what comes next, or that there is no plan yet. If a run exists, show it and ask whether to continue
    or start again. To start again the person moves the old folders away; never delete them.
 2. **Agree the plan in one message.** Draft `config/data-pipeline.json` with `"confirmed": false`: the stages in
    the order below, `"gate": true` where marked, and `"skip": "<reason>"` for each stage left out. Read
-   [references/stages.md](references/stages.md) for every skill's place and its skip rule. Ask the pace:
-   **gate by gate** (default), or **one sitting**, where you run every check-only pass and draft every config
-   first, and the person reviews them together before anything is changed. A person sets `"confirmed": true`.
+   [references/stages.md](references/stages.md) for every skill's place, its skip rule and the two paces. Ask
+   the pace: **gate by gate** (default) or **one sitting**. A person sets `"confirmed": true`; a yes in words
+   is recorded with their words by `data-project-layout`'s `scripts/record_confirmation.py`, never inferred.
 3. **Run each stage in order.**
    1. Say in one line which stage starts. Read that skill's `SKILL.md` now and follow it as written, with its
       own check-only pass, questions and stop rules. Do not do its work any other way.
@@ -42,18 +42,21 @@ Answers: **which skill runs next on this dataset, and is the data ready to use?*
    3. Check what it handed back: new files only, in its own folder; every `_row` that went in comes out or is in
       its side file of removed rows; rows in minus rows removed equals rows out.
    4. Record it: `python scripts/run_state.py --out . --stage <skill> --status done --in <folder it wrote>`.
-   5. **At a gate, stop.** Say what to review: the files, the counts, the open questions. The person approves in
-      their own terminal with `python scripts/run_state.py --out . --approve <skill> --by "<name>"`. Never run
-      that command and never type its confirmation.
+   5. **At a gate, stop and ask.** Say what to review: the files, the counts, the open questions. Ask for a yes
+      or a no. When the person approves in words, record what they said: `python scripts/run_state.py --out .
+      --approve <skill> --by "<their name>" --words "<their reply, word for word>"`. Never reword it. A reply
+      that is unclear, conditional or about something else is not an approval: ask again. Silence never is.
+      Read [references/run-record.md](references/run-record.md) first.
    6. If a stage fails or stops, record `--status failed --note "<why>"` and stop. No later stage runs on
       half-finished data. After 3 failed attempts at one stage, report and wait.
 4. **After the profile gate, revise the plan** if the findings call for it: add or skip stages, with reasons, and
    have the plan confirmed again.
-5. **Promote.** `data-validate` is read-only, so the copy is made here: when it says ready and its gate is
-   approved, copy the tables it judged (the folder it was given) to `data/ready/`. Not before, and nothing else.
-6. **Close.** `run_state.py --check` must exit 0: inputs unchanged, no stage out of date, nothing failed. Write
-   `outputs/data-pipeline/summary.md` from [assets/summary-template.md](assets/summary-template.md), taking every
-   number from the logs and stage outputs, not from memory.
+5. **Promote.** `data-validate` is read-only, so the copy is made here: `python scripts/run_state.py --out .
+   --promote <the folder it judged>` copies the tables to `data/ready/` and fingerprints them. It refuses unless
+   the verdict is ready, the gate approved and each table the one judged. Nothing else goes there.
+6. **Close.** `run_state.py --check` must exit 0: inputs and `data/ready/` unchanged, no stage out of date or
+   failed. Write `outputs/data-pipeline/summary.md` from [assets/summary-template.md](assets/summary-template.md),
+   every number from the logs and stage outputs, not from memory.
 7. **Go on to the analysis stages** the brief asks for, recording and gating them the same way.
 
 ## The order, and why
@@ -80,15 +83,16 @@ Answers: **which skill runs next on this dataset, and is the data ready to use?*
 ## Outputs
 
 - `config/data-pipeline.json`: `confirmed`, `pace`, `stages` (each `skill`, optional `gate`, optional `skip`).
-- `logs/run.json`: `plan` and `stages` (each `skill, status, outputs, note, when`, and for a gate `approved_by,
-  approved_on`). `status` is `done`, `awaiting approval`, `approved`, `skipped` or `failed`.
+- `logs/run.json`: `plan`, `stages` (each `skill, status, outputs, note, when`; an approval adds `approved_by,
+  approved_on, approved_words, approved_how`) and `ready` (fingerprints of `data/ready/`). `status` is `done`,
+  `awaiting approval`, `approved`, `skipped` or `failed`.
 - `data/ready/<table>.csv`: the validated tables, copied at step 5.
 - `outputs/data-pipeline/summary.md`: the readiness summary.
 
 ## Rules
 
-- A gate is a person's decision. Never approve, never edit `logs/run.json` by hand, never weaken a stage's rules
-  or a check to get past one.
+- A gate is a person's decision. Record only an approval the person gave, in their words and under their name;
+  never infer one. Never edit `logs/run.json` by hand or weaken a stage's rules or a check to get past a gate.
 - Never skip silently. A skipped stage has a reason, and its findings stay open in the summary.
 - Never skip `data-intake` or `data-validate`; never skip `protect-personal-data` when a personal column exists
   and anything will be shared; never skip `disclosure-check` before figures about people are published.
@@ -97,8 +101,8 @@ Answers: **which skill runs next on this dataset, and is the data ready to use?*
 
 ## Stop and ask
 
-- `run_state.py --check` exits 1: an input changed, a recorded output changed (an approval no longer holds), a
-  stage failed, or a stage is older than one before it.
+- `run_state.py --check` exits 1: an input changed, a recorded output or a table in `data/ready/` changed (an
+  approval no longer holds), a stage failed, or an earlier stage's files changed after a later one was recorded.
 - Rows in minus rows removed differs from rows out by even 1 row at any stage.
 - A stage's own stop rule fires. Pass it on in its words; do not answer it for the person.
 - A stage skill is not installed, or the plan needs a stage the confirmed config does not list.

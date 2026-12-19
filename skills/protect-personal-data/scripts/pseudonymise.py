@@ -9,7 +9,7 @@ scan free text, or keep.
 classified: no table is copied through unseen.
 --check applies the plan in memory and prints counts. It writes nothing and creates no key. Without --check the
 config must hold "confirmed": true; the run writes <out>/<table>.csv and its rows in logs/changes.csv and
-logs/issues.csv. Pseudonyms are HMAC-SHA-256 with a key kept in private/ (made on first use, never printed).
+logs/issues.csv (--logs names another folder for the two logs; default logs). Pseudonyms are HMAC-SHA-256 with a key kept in private/ (made on first use, never printed).
 The same key gives the same codes in every table and every run. Run leak_scan.py afterwards: this script does
 not prove its own output. Exit 0 done, 1 done with blockers found, 2 could not run.
 """
@@ -88,7 +88,9 @@ def merge_log(path, cols, rows, key, table):
         if prev: r.update({k: prev[k] for k in ("when", "status") if k in prev})
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=cols, lineterminator="\n"); w.writeheader(); w.writerows([r for r in old if not mine(r)] + rows)
+        w = csv.DictWriter(f, fieldnames=cols, lineterminator="\n")
+        w.writeheader()
+        w.writerows([r for r in old if not mine(r)] + rows)
 
 
 def main():

@@ -102,7 +102,8 @@ These add to section 4.
 - **A skill that changes data has a check-only pass** that applies the same rules and reports what would change.
 - **Rules live in `config/<skill>.json`.** A script that changes data, or that applies a rule a person must agree
   before the numbers are seen (a measure, a comparison, a rating rule), refuses to run unless the config has
-  `"confirmed": true`. Claude never sets that flag itself.
+  `"confirmed": true`. Claude sets that flag only on a person's words, with
+  `data-project-layout/scripts/record_confirmation.py`, which records beside it who said it, when, and the words.
 - **Everything is logged, and removals can be undone.** Every changed cell goes in `logs/changes.csv`; removed
   rows go to a side file, never the bin. No silent filling of missing values: a filled cell is marked.
 - **Every number can be traced** to a table, a rule and a count of rows. State the denominator.
@@ -134,11 +135,13 @@ private/             keys and lookups; never committed, never published
   duplicates, protection, validation, then analysis, review and publishing. A skill run alone says in `## Needs`
   what must have happened first.
 - **`data/ready/`** holds only tables that `data-validate` judged ready and a person accepted. `data-validate`
-  itself is read-only: the copy is made by `data-pipeline` at that gate, or by Claude when the person asks.
-- **Config.** One file per skill, `config/<skill>.json`, with `"confirmed"` and, where the skill writes cell
-  values to a log or report, a `"personal"` list of column names whose values must never appear there. Three files are shared and
-  keep their own names: `config/dictionary.json` (written by `schema-map`; read by `data-validate`,
-  `export-dataset` and others), `config/measures.json` (`summarise-data`) and `config/analysis-brief.md`.
+  itself is read-only: the copy is made by `data-pipeline` (`run_state.py --promote`) at that gate, which
+  fingerprints each table so a later change is seen.
+- **Config.** One file per skill, `config/<skill>.json`, with `"confirmed"` and, where the skill writes cell values
+  to a log or report, a `"personal"` list of column names whose values must never appear there; a column marked
+  personal in `config/dictionary.json` counts as listed. Three files are shared and keep their own names:
+  `config/dictionary.json` (written by `schema-map`; read by `data-validate`, `export-dataset` and others),
+  `config/measures.json` (`summarise-data`) and `config/analysis-brief.md`.
 - **Marker columns.** `<col>__clean` holds a cleaned value, `<col>__flag` says what was wrong with the raw one,
   `<col>__filled` marks a value filled from other rows. A later skill reads `<col>__clean` where there is one.
 - **`logs/changes.csv`**: `when,skill,table,_row,column,old,new,rule`. For a personal column, `old` and `new` are

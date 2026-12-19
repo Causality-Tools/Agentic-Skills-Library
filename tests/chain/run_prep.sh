@@ -14,8 +14,13 @@ IN="$W/received"
 
 draft() { py -c 'import json,sys; c=json.load(open(sys.argv[1], encoding="utf-8")); c["confirmed"]=False
 json.dump(c, open(sys.argv[2], "w", encoding="utf-8"), indent=1, ensure_ascii=False)' "$C/$1" "config/$1"; }   # what Claude drafts
-confirm() { cp "$C/$1" "config/$1"; }                           # the test plays the person
+confirm() { cp "$C/$1" "config/$1"; }                           # the test plays the person, setting the flag in the file
+RC="$SK/data-project-layout/scripts/record_confirmation.py"
+said_yes() {                                                    # the test plays the person, saying yes in words to the draft
+  run 0 "config $1 confirmed, the person's words recorded" py "$RC" --config "config/$1" --by "$WHO" --words "$2" --on "$TODAY"; }
 state() { py "$SK/data-pipeline/scripts/run_state.py" --out . "$@"; }
+approve() {                                                     # the test plays the person: asked, they said yes in these words
+  run 0 "gate $1 approved, the person's words recorded" state --approve "$1" --by "$WHO" --words "$2" --on "$TODAY"; }
 
 stage data-project-layout
 run 0 "pipeline: earlier run?" state --check
@@ -42,18 +47,25 @@ confirm data-profile.json
 run 0 "profile, personal list confirmed" py "$PR" --in data/work/data-intake --out outputs/data-profile --config config/data-profile.json
 printf '# Profile summary\n\nFive tables; counts only. The ranked findings are in findings.csv.\n' > outputs/data-profile/summary.md
 run 0 "record profile (a gate)" state --stage data-profile --status done --in outputs/data-profile
-run 2 "approval without a terminal is refused" state --approve data-profile --by test
 run 2 "next stage blocked by the gate" state --stage schema-map --status done
-cp "$C/data-pipeline.nogates.json" config/data-pipeline.json    # the person re-plans without gates: a test cannot approve
-decide "the test plan has no gates: an approval needs a person at a terminal"
-run 0 "record profile (no gate)" state --stage data-profile --status done --in outputs/data-profile
+run 2 "approval with no words and no terminal is refused" state --approve data-profile --by "$WHO"
+run 2 "approval with empty words is refused" state --approve data-profile --by "$WHO" --words "  "
+run 2 "approval with no name is refused" state --approve data-profile --by "" --words "Yes, approved."
+run 2 "still blocked: nothing was approved" state --stage schema-map --status done
+approve data-profile "Yes, I have read the findings and the personal columns. Approved, go on to the structure."
+run 0 "recording the approved stage again changes nothing" state --stage data-profile --status done --in outputs/data-profile
 end_stage
 
 stage schema-map
 SM="$SK/schema-map/scripts/apply_schema_map.py"
-cp "$C/dictionary.json" config/dictionary.json; draft schema-map.json
+py -c 'import json,sys; d=json.load(open(sys.argv[1], encoding="utf-8"))
+for c in d["tables"]["requests"]["columns"]: c["personal"] = c["personal"] and c["name"] not in ("opened_on", "closed_on")
+json.dump(d, open("config/dictionary.json", "w", encoding="utf-8"), indent=1)' "$C/dictionary.json"   # a first draft that lost two personal marks in the rename
+draft schema-map.json
+run 1 "schema-map check: two columns confirmed personal at the profile are not personal in the dictionary (a blocker)" py "$SM" --in data/work/data-intake --out data/work/schema-map --check
+cp "$C/dictionary.json" config/dictionary.json                  # the person decides: opened_on and closed_on are personal
 run 0 "schema-map check" py "$SM" --in data/work/data-intake --out data/work/schema-map --check
-confirm schema-map.json
+said_yes schema-map.json "Yes, that mapping and dictionary are right. Apply it."
 decide "the workbook's two sheets are an earlier partial copy and are left out; events.group becomes team"
 run 0 "schema-map apply" py "$SM" --in data/work/data-intake --out data/work/schema-map
 run 0 "record schema-map" state --stage schema-map --status done --in data/work/schema-map
@@ -66,6 +78,7 @@ run 1 "model check (a repeated key is a blocker)" py "$DM" --in data/work/schema
 confirm data-model.json
 run 1 "model test (a repeated key is a blocker)" py "$DM" --in data/work/schema-map --out outputs/data-model
 run 0 "record data-model" state --stage data-model --status done --in outputs/data-model --note "key repeats: to find-duplicates"
+approve data-model "Names, types and keys are right. The repeated key goes to find-duplicates. Approved."
 end_stage
 
 stage clean-dates
@@ -74,7 +87,10 @@ run 0 "dates audit, no config" py "$CD" --in data/work/schema-map --out data/wor
 draft clean-dates.json
 run 0 "dates check with config" py "$CD" --in data/work/schema-map --out data/work/clean-dates --config config/clean-dates.json --check
 run 2 "dates repair refused unconfirmed" py "$CD" --in data/work/schema-map --out data/work/clean-dates --config config/clean-dates.json
-confirm clean-dates.json
+run 2 "a yes with empty words is refused" py "$RC" --config config/clean-dates.json --by "$WHO" --words "" --on "$TODAY"
+run 2 "a yes with no name is refused" py "$RC" --config config/clean-dates.json --by " " --words "Yes." --on "$TODAY"
+run 2 "dates repair still refused: nothing was confirmed" py "$CD" --in data/work/schema-map --out data/work/clean-dates --config config/clean-dates.json
+said_yes clean-dates.json "Yes. The window, the pairs and the serials are right, go ahead with the repair."
 run 0 "dates repair" py "$CD" --in data/work/schema-map --out data/work/clean-dates --config config/clean-dates.json
 decide "request dates lie in 2026-01-01 to $ASOF; slashes are day first, dashes month first, as the columns prove; serials are dates"
 run 0 "record clean-dates" state --stage clean-dates --status done --in data/work/clean-dates
@@ -91,7 +107,7 @@ json.dump(c, open("config/clean-values.json", "w", encoding="utf-8"), indent=1, 
 run 1 "values first look (limits passed, as expected)" py "$CV" --in data/work/clean-dates --out data/work/clean-values --check
 draft clean-values.json
 run 0 "values check with mappings" py "$CV" --in data/work/clean-dates --out data/work/clean-values --check
-confirm clean-values.json
+said_yes clean-values.json "Agreed, those mappings and units are right. Apply them."
 run 0 "values apply" py "$CV" --in data/work/clean-dates --out data/work/clean-values
 run 0 "record clean-values" state --stage clean-values --status done --in data/work/clean-values
 end_stage
@@ -103,7 +119,8 @@ c["tables"]["requests"]["names"][0]["mapping"]={}; c["tables"]["sites"]["points"
 json.dump(c, open("config/clean-locations.json", "w", encoding="utf-8"), indent=1)' "$C/clean-locations.json"                  # the first draft: no mapping, no repair
 run 0 "names check" py "$MN" --in data/work/clean-values --out data/work/clean-locations/names --config config/clean-locations.json --check
 run 0 "points check" py "$CP" --in data/work/clean-values --out data/work/clean-locations --config config/clean-locations.json --check
-confirm clean-locations.json
+draft clean-locations.json                                      # the person's answers written in: the mapping, and the swap may be repaired
+said_yes clean-locations.json "Yes to the five spellings, and repair the swap that is proved."
 run 0 "names apply" py "$MN" --in data/work/clean-values --out data/work/clean-locations/names --config config/clean-locations.json
 run 0 "points apply" py "$CP" --in data/work/clean-locations/names --out data/work/clean-locations --config config/clean-locations.json
 decide "sites.csv is the official list of site names; 5 spellings mapped; the proved swap of one site's coordinates is repaired"
@@ -114,9 +131,10 @@ stage find-duplicates
 FD="$SK/find-duplicates/scripts/find_duplicates.py"
 draft find-duplicates.json
 run 0 "duplicates look" py "$FD" --in data/work/clean-locations --out data/work/find-duplicates --check
-confirm find-duplicates.json
+said_yes find-duplicates.json "The key and the entity fields are right. Yes, remove the exact copies."
 run 0 "duplicates apply" py "$FD" --in data/work/clean-locations --out data/work/find-duplicates
 run 0 "record find-duplicates" state --stage find-duplicates --status done --in data/work/find-duplicates
+approve find-duplicates "I have read the changes and the removed rows. Approved."
 end_stage
 STAGE=data-model
 run 1 "model test again on the cleaned tables (6 keys still repeat)" py "$DM" --in data/work/find-duplicates --out outputs/data-model/after
@@ -126,14 +144,20 @@ stage protect-personal-data
 PS="$SK/protect-personal-data/scripts/pseudonymise.py"; LS="$SK/protect-personal-data/scripts/leak_scan.py"
 draft protect-personal-data.json
 run 0 "protect check" py "$PS" --in data/work/find-duplicates --out data/work/protect-personal-data --config config/protect-personal-data.json --check
-confirm protect-personal-data.json
+said_yes protect-personal-data.json "Yes, that is how each column is to be treated."
 run 0 "protect apply" py "$PS" --in data/work/find-duplicates --out data/work/protect-personal-data --config config/protect-personal-data.json
 decide "names pseudonymised, contacts dropped, request dates to months, notes scanned; small groups accepted for use inside the team"
 run 0 "leak scan after protection" py "$LS" --in data/work/protect-personal-data outputs logs --source data/work/find-duplicates --config config/protect-personal-data.json --out logs
 mkdir -p "$W/nothing"                                           # an empty folder: a scan of nothing must not pass as clean
 run 2 "leak scan of nothing is refused" py "$LS" --in "$W/nothing" --source data/work/find-duplicates --config config/protect-personal-data.json --out "$W/nothing-out"
 cp "$W/last.out" "$W/leak-scan-of-nothing.out"
+mkdir -p "$W/planted-leak"                                      # a real leak: a dropped column is back, with its values
+py -c 'import csv, sys; rows = list(csv.DictReader(open(sys.argv[1], encoding="utf-8")))
+w = csv.writer(open(sys.argv[2], "w", newline="", encoding="utf-8")); w.writerow(["_row", "category"])
+w.writerows([r["_row"], r["category"]] for r in rows)' data/work/find-duplicates/requests.csv "$W/planted-leak/built-from-unprotected.csv"
+run 1 "leak scan of a planted leak is a hit" py "$LS" --in "$W/planted-leak" --source data/work/find-duplicates --config config/protect-personal-data.json --out "$W/planted-leak-out"
 run 0 "record protect" state --stage protect-personal-data --status done --in data/work/protect-personal-data
+approve protect-personal-data "The treatment of each column is as agreed and the scan is clean. Approved."
 end_stage
 
 stage data-validate
@@ -147,9 +171,12 @@ py "$H/person_accepts.py" . "$TODAY" "$WHO"                     # the person acc
 STAGE=person; end_stage; STAGE=data-validate                    # a person changes status cells and nothing else
 run 0 "validate again (accepted)" py "$DV" --in data/work/protect-personal-data --out outputs/data-validate
 run 0 "record data-validate" state --stage data-validate --status done --in outputs/data-validate
-end_stage
-cp data/work/protect-personal-data/*.csv data/ready/            # the person accepted the verdict: the pipeline promotes
+run 2 "promotion before the gate is approved is refused" state --promote data/work/protect-personal-data
+approve data-validate "Ready, with the six repeated identifiers accepted. Approved for analysis inside the team."
+run 2 "promotion of tables that were not the ones judged is refused" state --promote data/work/find-duplicates
+run 0 "promote: copy to data/ready and fingerprint" state --promote data/work/protect-personal-data
 decide "data-validate says ready; tables copied to data/ready"
+end_stage
 
 stage export-dataset
 EX="$SK/export-dataset/scripts/export_dataset.py"

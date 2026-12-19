@@ -33,7 +33,8 @@ Answers: **which dates can be trusted, which were rewritten, and which need a pe
 2. **Read the audit, column by column:** each way of writing found and its count; what serials would read as;
    the range; and, for each numeric way of writing such as `n/n/yyyy`, how many rows prove day first (a first
    number above 12) and how many prove month first. The order is settled per column and per way of writing, from
-   those rows only. It needs 3 proving rows and none against. A row is never judged on its own.
+   those rows only. It needs 3 proving rows and none against. A row is never judged on its own. The
+   `column_order` line counts the dates that rest on that order alone: say the number.
 3. **Draft `config/clean-dates.json`** from [assets/clean-dates.json](assets/clean-dates.json): per table, the
    columns, the window, the pairs. Leave `order` as `auto` wherever the audit proved it. Read
    [references/date-rules.md](references/date-rules.md) for the config keys, the flags and the pairs that have no fixed order.
@@ -41,7 +42,10 @@ Answers: **which dates can be trusted, which were rewritten, and which need a pe
    or no; the order for any column marked "order not proved" or with both orders proved.
 5. **Check again with the config**: add `--config config/clean-dates.json --check`. Read
    `outputs/clean-dates/<table>.dates-check.csv`: every cell that would be rewritten, blanked or flagged. Give the
-   person the counts by flag. They set `"confirmed": true`. Claude never sets it.
+   person the counts by flag. They set `"confirmed": true`.
+   A yes given in words is recorded, never inferred: `data-project-layout`'s `scripts/record_confirmation.py
+   --config config/clean-dates.json --by "<name>" --words "<their exact words>"` sets the flag and writes
+   `confirmed_by`, `confirmed_on` and `confirmed_words` beside it.
 6. **Repair.** The same command without `--check`.
 7. **Report** counts only: cells per flag, issues by kind, blockers, and how many more cells are blank in
    `__clean` than in the raw column. Add the window, the orders and who confirmed them to `logs/decisions.md`.
@@ -54,7 +58,8 @@ Answers: **which dates can be trusted, which were rewritten, and which need a pe
   | Flag | `__clean` holds | Meaning |
   |---|---|---|
   | blank | the date | already ISO and passed every check |
-  | `reformatted`, `serial` | the date | same day, read with certainty, rewritten |
+  | `reformatted`, `serial` | the date | same day, read with certainty from the cell itself, rewritten |
+  | `column_order` | the date | day and month could be either way in this cell alone; read by its column's order |
   | `missing` | blank | empty or a placeholder such as `N/A` |
   | `unreadable` | blank | not a date that exists (`31/02/2026`, `soon`) |
   | `ambiguous` | blank | day and month could be either way and the column gives no proof |
@@ -63,8 +68,10 @@ Answers: **which dates can be trusted, which were rewritten, and which need a pe
 
 - Given a folder, every table the config does not name is copied to `data/work/clean-dates/` unchanged, so the
   next stage finds every table there.
-- `outputs/clean-dates/<table>.dates-check.csv` (check only): `_row, column, raw, would_be, flag`.
-- `logs/changes.csv`: one row for each cell where `__clean` differs from raw; `rule` is the flag.
+- `outputs/clean-dates/<table>.dates-check.csv` (check only): `_row, column, raw, would_be, flag, read_as`.
+- `logs/changes.csv`: one row for each cell where `__clean` differs from raw; `rule` is the flag as read. An
+  `out_of_order` cell keeps that flag in the table; `rule` and `read_as` still say `column_order`, so every date
+  that rests on a column's order can be found.
 - `logs/issues.csv`: one row per `unreadable`, `ambiguous`, `outside_window` cell and per out-of-order pair
   (major), per heaped day or spike (minor, `_row` is `*`), and per blocker.
 
@@ -75,7 +82,8 @@ Answers: **which dates can be trusted, which were rewritten, and which need a pe
 - Never swap or blank an out-of-order pair: nobody can tell which of the two is wrong. Flag both.
 - Never change the raw column, and never write inside `data/raw/`.
 - A heaped day or a spike is reported, never repaired.
-- For a column listed under `personal`, logs hold `[changed]`. Never put a person's dates in chat.
+- For a column listed under `personal`, or marked personal in `config/dictionary.json`, logs hold `[changed]`.
+  Never put a person's dates in chat.
 
 ## Stop and ask
 

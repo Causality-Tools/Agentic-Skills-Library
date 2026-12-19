@@ -162,10 +162,15 @@ def links(tables, cols):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--in", dest="src", required=True); ap.add_argument("--out", required=True); ap.add_argument("--config"); ap.add_argument("--check", action="store_true")
+    ap.add_argument("--in", dest="src", required=True)
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--config")
+    ap.add_argument("--check", action="store_true")
     a = ap.parse_args()
     src, out = Path(a.src).resolve(), Path(a.out).resolve()
-    if "/data/raw/" in out.as_posix() + "/": print("could not run: --out must not be inside data/raw/", file=sys.stderr); sys.exit(2)
+    if "/data/raw/" in out.as_posix() + "/":
+        print("could not run: --out must not be inside data/raw/", file=sys.stderr)
+        sys.exit(2)
     files = sorted(src.glob("*.csv")) if src.is_dir() else [src] if src.is_file() else []
     if not files: print(f"could not run: no CSV table at {src}", file=sys.stderr); sys.exit(2)
     cfg = dict(missing_words=MISSING, personal=[], not_personal=[]) | (json.loads(Path(a.config).read_text(encoding="utf-8")) if a.config else {})

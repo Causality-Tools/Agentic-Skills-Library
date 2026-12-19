@@ -8,7 +8,8 @@
 and every other table is copied through unchanged, so the stage folder ends with every table in it.
 --check prints counts and writes <reports>/<table>.points-check.csv (every point that would be flagged; --reports
 defaults to outputs/clean-locations). It writes no table and no log. Without --check the config must hold "confirmed": true. The run writes <out>/<table>.csv with
-<lat>__clean, <lon>__clean and point__flag, and its rows in logs/changes.csv and logs/issues.csv.
+<lat>__clean, <lon>__clean and point__flag, and its rows in logs/changes.csv and logs/issues.csv (--logs names
+another folder for the two logs; default logs).
 No point is moved. A swapped pair is repaired only if the config says so and the swap is proved by the area.
 Geometry is standard library only: ray casting on longitude and latitude. Limits: references/location-checks.md.
 Exit 0 done, 1 done with blockers found, 2 could not run.
@@ -24,6 +25,14 @@ SKILL = "clean-locations"
 MISSING = {"", "na", "n/a", "nan", "null", "none", "unknown", "-", "--", "?"}
 CHANGES = ["when", "skill", "table", "_row", "column", "old", "new", "rule"]
 ISSUES = ["when", "skill", "table", "_row", "column", "issue", "severity", "suggestion", "status"]
+
+
+def dictionary_personal(config):
+    """Columns the shared dictionary marks personal (dictionary.json beside the config, as schema-map writes it)."""
+    dic = pathlib.Path(config).parent / "dictionary.json" if config else pathlib.Path("config/dictionary.json")
+    try: tables = json.loads(dic.read_text(encoding="utf-8")).get("tables", {}) if dic.is_file() else {}
+    except ValueError as e: stop(f"{dic} is not readable ({e})")
+    return {c.get("name") for t in tables.values() for c in t.get("columns", []) if c.get("personal") is True}
 
 
 def stop(msg):
@@ -125,7 +134,9 @@ def merge_log(path, cols, rows, key, table, part):
         if prev: r.update({k: prev[k] for k in ("when", "status") if k in prev})
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=cols, lineterminator="\n"); w.writeheader(); w.writerows([r for r in old if not mine(r)] + rows)
+        w = csv.DictWriter(f, fieldnames=cols, lineterminator="\n")
+        w.writeheader()
+        w.writerows([r for r in old if not mine(r)] + rows)
 
 
 def main():
@@ -165,7 +176,7 @@ def one(a, cfg, src, out):
     if "_row" not in df.columns: df.insert(0, "_row", [f"{table}:{i}" for i in range(2, len(df) + 2)])
     df = df.drop(columns=[x for x in (lat_c + "__clean", lon_c + "__clean", "point__flag") if x in df.columns])   # a re-run replaces its own
     areas = load_areas(pts["boundaries"]["file"], pts["boundaries"]["property"]) if pts.get("boundaries") else None
-    personal = set(cfg.get("personal", []))
+    personal = set(cfg.get("personal", [])) | dictionary_personal(a.config)
     mask = lambda c, v: "[changed]" if c in personal else v
     area_of = lambda i: df[area_c + "__clean"].iloc[i] if area_c + "__clean" in df.columns else df[area_c].iloc[i].strip()
     res, changes, issues, review, blockers = [], [], [], [], 0

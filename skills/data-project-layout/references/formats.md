@@ -111,20 +111,46 @@ Written when an input is first seen (by `data-intake`, or by this skill's script
   can be later. `inferred` lists the parameters nobody stated.
 - `plan` is the confirmed list of stages, in order (`data-pipeline` writes it).
 - `status` is one of `done`, `awaiting approval`, `approved`, `skipped`, `failed`. A stage with no entry is pending.
-  `skipped` and `failed` carry a reason in `note`. `approved` carries `approved_by` and `approved_on`, and is
-  set only by a person.
+  `skipped` and `failed` carry a reason in `note`. `approved` carries `approved_by`, `approved_on`,
+  `approved_words` and `approved_how`: it is a person's decision, recorded in their own words or made at their
+  own terminal, never inferred. `seq` and `changed` are the helper's own counts, which tell it when a later
+  stage is out of date.
 - `outputs` maps each file the stage wrote to its SHA-256 at the time. If a file no longer matches, the stage
   is out of date, and an approval of it no longer holds.
+- `ready`, once tables are promoted: the folder they came `from`, `when`, and `tables`, each file of
+  `data/ready/` with its SHA-256. `data-pipeline` writes it; both checks compare it.
 
 ## config/<skill>.json
 
 Rules a skill needs, drafted by Claude and confirmed by a person: one file per skill, named after it. Every file
-has `"confirmed": false` until a person changes it to `true`. A script that writes data refuses to run without
+has `"confirmed": false` until a person makes it `true`. A script that writes data refuses to run without
 it. Rules only: never data values about people.
 
+### A yes given in words
+
+`"confirmed": true` is a person's decision. They set it in the file themselves, or they say yes in words and
+Claude records exactly that, for any skill's config, with this skill's script:
+
+```
+python scripts/record_confirmation.py --config config/<skill>.json --by "<name>" --words "<their exact words>" [--on YYYY-MM-DD]
+```
+
+It sets the flag, writes beside it `confirmed_by`, `confirmed_on` (the day they said it, today unless `--on`),
+`confirmed_words` (word for word) and `confirmed_how`, adds a line to `logs/decisions.md`, and changes nothing
+else in the file. It refuses an empty name or empty words and then confirms nothing. `--check` writes nothing.
+
+- Show the config, or the check made with it, first. Ask one plain question. Record only a reply that says yes
+  to this config as it now stands, with no condition. An unclear reply, a yes to something else and no reply
+  are not a yes: ask again. If you do not know the person's name, ask.
+- Never write, tidy, translate or shorten the words. If the config changes after the yes, set
+  `"confirmed": false`, show it and ask again.
+- It records `confirmed` and nothing else: never `personal_ok`, never an issue's `accepted`. A gate of a run is
+  recorded by `data-pipeline`'s helper, by the same rules and with the same four fields named `approved_`.
+
 - **`"personal"`**: where the skill touches rows, a list of column names whose values must never reach a log or
-  a report. Their `old` and `new` are logged as `[changed]`. Give every cleaning skill the same list, and add a
-  column to it when `protect-personal-data` later drops it or makes it coarser.
+  a report. Their `old` and `new` are logged as `[changed]`. Columns marked personal in
+  `config/dictionary.json` are added by the cleaning skills, so mark them there once; without a dictionary,
+  give every cleaning skill the same list. Include a column `protect-personal-data` will drop or make coarser.
 - **Three shared files keep their own names**: `config/dictionary.json` (written by `schema-map`; read by
   `data-validate`, `export-dataset` and others), `config/measures.json` (`summarise-data`) and
   `config/analysis-brief.md`.

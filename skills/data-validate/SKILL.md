@@ -23,7 +23,9 @@ Not for: exploring data nobody has described (`data-profile`); changing anything
 ## Needs
 
 - Tables as CSV in one folder: the latest stage under `data/work/` (after `protect-personal-data`, its folder;
-  the reference says how to record what it dropped). A column with a `<col>__clean` version is checked on that.
+  the reference says how to record what it dropped, and how to declare a date it made coarser under
+  `coarsened` so that it is still checked to the month or year). A column with a `<col>__clean` version is
+  checked on that.
 - `config/dictionary.json` from `schema-map`. Without one, write it first.
 - `config/data-model.json` if there is one: each key becomes a `unique` rule, each link an `in_table` rule
   (unless the dictionary's `allowed` already names that parent column).
@@ -48,6 +50,9 @@ Not for: exploring data nobody has described (`data-profile`); changing anything
    This writes the reports but not the log. Close every gap. Look hard at any rule failing on more than half
    its rows: the rule is probably wrong, not the data.
 5. **Confirm.** Show the rules and the dry-run counts. The person sets `"confirmed": true`.
+   A yes given in words is recorded, never inferred: `data-project-layout`'s `scripts/record_confirmation.py
+   --config config/data-validate.json --by "<name>" --words "<their exact words>"` sets the flag and writes
+   `confirmed_by`, `confirmed_on` and `confirmed_words` beside it.
 6. **Run** the same command without `--check`.
 7. **Report** from `validation.json` and `checks.csv`, never from memory: the verdict and its reasons; open
    findings by severity and table; rows with any finding out of rows checked; the passing checks, apart; what
@@ -65,8 +70,10 @@ Not for: exploring data nobody has described (`data-profile`); changing anything
 - `outputs/data-validate/validation.json`: `verdict` (`ready` or `not ready`), `reasons`, `decided_by` (the rule
   in words), check counts, open findings by severity, findings accepted, rows with open findings per table,
   each input's row count and SHA-256, and `inputs_unchanged`.
-- `logs/issues.csv`: one line per failing row, by `_row`, with severity and the skill that fixes it. Passing
-  checks never go here and never count as findings.
+- `logs/issues.csv`: one line per failing row, by `_row`, with severity and the skill that fixes it. A repeated
+  key is one line with its counts: `find-duplicates` owns the list of rows (its `--check`, with those columns
+  as the key). Passing checks never go here and
+  never count as findings.
 
 ## Rules
 
@@ -79,7 +86,7 @@ Not for: exploring data nobody has described (`data-profile`); changing anything
 - Findings name rows by `_row` and never carry values.
 - A plausible exception is not an error. If a rule has known exceptions, give it a lower severity and say so in
   its `why`, or do not write it.
-- Never set `"confirmed": true` or `accepted` yourself.
+- Never set `"confirmed": true` on your own judgement: only the person's edit, or their yes recorded in their words. Never set `accepted` yourself.
 
 ## Stop and ask
 

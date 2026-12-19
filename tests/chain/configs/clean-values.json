@@ -10,12 +10,7 @@
   "-",
   "?"
  ],
- "personal": [
-  "requester_name",
-  "requester_email",
-  "phone",
-  "notes"
- ],
+ "personal": [],
  "stop": {
   "unresolved_pct": 5,
   "to_blank_pct": 20,

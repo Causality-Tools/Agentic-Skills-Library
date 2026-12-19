@@ -39,7 +39,8 @@ and comparing. With a secret key that attack needs the key.
 | `email_shape` | anything shaped like `name@domain.tld` | the same |
 | `phone_shape` | an international number (`+` or `00`, then 8 to 18 digits and separators), a national number starting with 0 (9 to 14 digits), or a 3-3-4 number. Dates and times are ignored | the same |
 | extra patterns | regular expressions a person adds under `leak_scan.extra_patterns`, such as a national identity number format | the same |
-| `dropped_column` | a column header with the name of a dropped column | file and column |
+| `dropped_column` | under a column header that has the name of a dropped column, each cell holding a value that column held and its table keeps in no other column | file, column, count, first 5 row keys |
+| `same_name_as_dropped` | a note, never a hit: a header has the name of a dropped column and none of its values are under it (another table's own `category`, or the kept clean values under the old name) | file and column, 0 hits |
 | `key` | the pseudonym key itself | file |
 
 It reads CSV, TSV, Parquet and Excel files cell by cell, and text formats (Markdown, JSON, HTML, scripts, logs)
@@ -62,7 +63,7 @@ columns: they are not outputs, and they must not be shared.
 | `value` or shape hits in a log or a report | a script or a person quoted a value | rewrite the line with a count or a row key |
 | `removed_value` in `logs/` | an earlier cleaning step logged old and new values of a column that is now classed as identifying | list the column under `personal` in that step's config and run the step again: its log lines become `[changed]` |
 | `removed_value` in an output table | exact dates or places where the plan says months or regions; or a generalised value that equals an original | rebuild from `data/work/protect-personal-data/`. If a person agrees the column is safe, `ignore_columns` |
-| `dropped_column` | an output built from the unprotected table | rebuild it from `data/work/protect-personal-data/` |
+| `dropped_column` | an output built from the unprotected table: the dropped column is there with its values | rebuild it from `data/work/protect-personal-data/` |
 | `not_scanned` | an image, a PDF, a slide deck | a person opens it. If it is clean, list its path under `leak_scan.checked_by_eye` |
 | `key` | the key was copied or printed | remove it, then treat the key as leaked |
 
@@ -78,6 +79,7 @@ prints how many of each were used, so a reader of the result sees them.
   recognisable shape, initials.
 - Values shorter than 4 characters. The summary line says how many were left out.
 - Text inside images, and anything in a file type it does not read.
+- A dropped column's name in a workbook, which is read without a header row. Its values are still searched for.
 - Identification without an identifier: "the only engineer at the smallest site". That is what the small-groups
   count and `disclosure-check` are for.
 

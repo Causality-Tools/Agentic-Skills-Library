@@ -9,7 +9,9 @@ Every column gets every check that applies to its type, or a recorded reason, or
   all columns: present, required, placeholder     integer, number, date, datetime, boolean: type
   category: allowed     integer, number, date, datetime: range     id: pattern     each table: unique
 Rules in the config supply range, pattern and unique, and add order, when_then, in_table and rows.
-A column with a <col>__clean version is checked on that version. checks.csv lists every check, passing
+A column with a <col>__clean version is checked on that version. A date that protect-personal-data made coarser is
+declared under "coarsened" in the config and is then checked as a month or a year, with its limits and its order
+compared period with period. checks.csv lists every check, passing
 ones included; logs/issues.csv gets the failing rows only. --check writes the reports but no log.
 Exit 0 ready, 1 not ready, 2 could not run.
 """
@@ -32,9 +34,10 @@ SEVERITY = {"present": "blocker", "unique": "blocker", "rows": "blocker", "requi
             "pattern": "minor", "placeholder": "minor"}
 SHAPE = {"integer": r"[+-]?\d+", "number": r"[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?", "boolean": r"(?i)true|false",
          "date": r"\d{4}-\d{2}-\d{2}", "datetime": r"\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:?\d{2})?"}
+PERIOD = {"month": (r"\d{4}-\d{2}", "%Y-%m", "M", "YYYY-MM"), "year": (r"\d{4}", "%Y", "Y", "YYYY")}   # a date made coarser, as declared
 NEEDS_RULE = {"range": ["integer", "number", "date", "datetime"], "pattern": ["id"]}
 FIX = {"type": "clean-values or clean-dates", "allowed": "clean-values", "placeholder": "clean-values",
-       "unique": "find-duplicates", "in_table": "clean-values or data-model", "order": "clean-dates"}
+       "unique": "find-duplicates: its --check with these columns as the key lists the rows (outputs/find-duplicates/review.csv)", "in_table": "clean-values or data-model", "order": "clean-dates"}
 
 
 def stop(msg):
@@ -66,8 +69,11 @@ def merge_log(path, rows, tables, write):
     return new
 
 
-def parsed(s, typ):
-    """Values as numbers or dates for comparing; missing where the text is not a real one."""
+def parsed(s, typ, grain=None):
+    """Values as numbers or dates for comparing; missing where the text is not a real one. A date made coarser
+    (grain month or year) is read as the first day of its period."""
+    if grain:
+        return pd.to_datetime(s.where(s.str.fullmatch(PERIOD[grain][0])), errors="coerce", format=PERIOD[grain][1])
     if typ not in ("date", "datetime"):
         return pd.to_numeric(s.where(s.str.fullmatch(SHAPE["number"])), errors="coerce")
     return pd.to_datetime(s.where(s.str.fullmatch(SHAPE[typ])), errors="coerce", format="ISO8601", utc=typ == "datetime")
@@ -79,15 +85,28 @@ class Run:
         self.missing = [str(m).strip().casefold() for m in cfg.get("missing", MISSING)]
         self.sev = {**SEVERITY, **cfg.get("severity", {})}
         self.rules, self.skips, self.limit = cfg.get("rules", []), cfg.get("skip", []), int(cfg.get("list_limit", 1000))
+        self.coarse = {(c["table"], c["column"]): c for c in cfg.get("coarsened", [])}   # a dictionary date that now stands as a month or a year
+        for c in self.coarse.values():
+            if c.get("to") not in PERIOD or not c.get("as"):
+                stop(f'coarsened {c.get("table")}.{c.get("column")}: give "as" (the column that holds it now) and "to": "month" or "year"')
 
     def best(self, t, c):
         """The cleaned version of a column where there is one, trimmed."""
         df = self.data[t]
+        if (t, c) in self.coarse:
+            return df[self.coarse[t, c]["as"]].str.strip()
         return (df[c + "__clean"] if c + "__clean" in df.columns else df[c]).str.strip()
 
     def has(self, t, c):
-        """A column is there under its own name or as its cleaned version (a later stage may drop the raw one)."""
+        """A column is there under its own name, as its cleaned version (a later stage may drop the raw one),
+        or as the coarser column the config declares for it."""
+        if (t, c) in self.coarse:
+            return self.coarse[t, c]["as"] in self.data[t].columns
         return c in self.data[t].columns or c + "__clean" in self.data[t].columns
+
+    def grain(self, t, c):
+        """month or year for a date the config declares as made coarser; otherwise nothing."""
+        return self.coarse[t, c]["to"] if (t, c) in self.coarse else None
 
     def reason(self, t, column, check):
         """The recorded reason for leaving this check out, or nothing."""
@@ -105,13 +124,17 @@ class Run:
     def type_of(self, t, c):
         return next((x.get("type", "text") for x in self.dic.get(t, {}).get("columns", []) if x.get("name") == c), "text")
 
-    def record(self, t, column, check, expected, checked, bad, rule=None, note="", issue=""):
-        """One line in checks.csv. bad is the failing _row values, or 0 or 1 for a check of the table as a whole."""
+    def record(self, t, column, check, expected, checked, bad, rule=None, note="", issue="", one_line=False):
+        """One line in checks.csv. bad is the failing _row values, or 0 or 1 for a check of the table as a whole.
+        one_line: the finding is one line of the log, with its counts; another skill owns the list of rows."""
         rows = [""] * bad if isinstance(bad, int) else list(bad)
         severity = (rule or {}).get("severity") or self.sev.get(check, "major")
         self.checks.append(dict(table=t, column=column, check=check, rule=(rule or {}).get("id", ""), expected=expected, rows_checked=checked,
                                 rows_failed=len(rows), result="fail" if rows else "pass", severity=severity if rows else "", note=note))
         text = issue or f"{check}: expected {expected}"
+        if one_line:
+            self.issues += [dict(table=t, _row="", column=column, issue=text, severity=severity, suggestion=FIX.get(check, ""))] if rows else []
+            return
         self.issues += [dict(table=t, _row=r, column=column, issue=text, severity=severity, suggestion=FIX.get(check, "")) for r in rows[:self.limit]]
         if len(rows) > self.limit:
             self.issues.append(dict(table=t, _row="", column=column, issue=f"{text}: {len(rows) - self.limit} more rows not listed", severity=severity))
@@ -130,14 +153,18 @@ class Run:
         if not self.has(t, n):
             return self.record(t, n, "present", "column present", 0, 1, {"severity": self.sev["present"] if c.get("required") else "major"},
                                issue="column in the dictionary was not found")
-        s, rows = self.best(t, n), df["_row"]
+        s, rows, grain = self.best(t, n), df["_row"], self.grain(t, n)
         empty = self.blank(s)
         v = s[~empty]
-        self.record(t, n, "present", "column present", len(df), 0, note="checked on " + (n + "__clean" if n + "__clean" in df.columns else n))
+        self.record(t, n, "present", "column present", len(df), 0, note=f"checked on {self.coarse[t, n]['as']}, to the {grain}" if grain
+                    else "checked on " + (n + "__clean" if n + "__clean" in df.columns else n))
         self.record(t, n, "required", "no blank" if c.get("required") else "optional", len(df), rows[empty] if c.get("required") else [],
                     note=f"{int(empty.sum())} blank or placeholder ({100 * empty.mean():.1f}%)" if len(df) else "", issue="required value is blank")
         self.record(t, n, "placeholder", "no placeholder text", len(df), rows[empty & (s != "")], issue="placeholder text stands for a missing value")
-        if typ in SHAPE:
+        if grain:
+            ok = parsed(v, typ, grain).notna()
+            self.record(t, n, "type", f"{typ}, as a {grain}", len(v), rows[ok[~ok].index], issue=f"not a valid {grain} ({PERIOD[grain][3]})")
+        elif typ in SHAPE:
             ok = v.str.fullmatch(SHAPE[typ]) & (parsed(v, typ).notna() if typ != "boolean" else True)
             self.record(t, n, "type", typ, len(v), rows[ok[~ok].index], issue=f"not a valid {typ}" + (" (YYYY-MM-DD)" if typ == "date" else ""))
         if typ == "category":
@@ -152,15 +179,17 @@ class Run:
         mine = [r for r in self.rules if r.get("table") == t and r.get("column") == n]
         for r in [r for r in mine if r.get("check") == "range"]:
             lo, hi = [self.cfg.get("as_of") if r.get(k) == "as_of" else r.get(k) for k in ("min", "max")]
-            x = parsed(v, typ)
+            x = parsed(v, typ, grain)
             cast = (lambda b: pd.Timestamp(b, tz="UTC" if typ == "datetime" else None)) if typ in ("date", "datetime") else float
+            if grain:                                           # compare period with period: the limits are made coarser too
+                cast = lambda b: pd.Timestamp(str(b)).to_period(PERIOD[grain][2]).to_timestamp()
             try:
                 bad = x.notna() & ((x < cast(lo) if lo is not None else False) | (x > cast(hi) if hi is not None else False))
             except (ValueError, TypeError):
                 stop(f"rule {r.get('id', '')}: min or max is not a valid {typ} (is as_of set in the config?)")
             want = f"{lo} to {hi}" if None not in (lo, hi) else f"at least {lo}" if hi is None else f"at most {hi}"
-            self.record(t, n, "range", want, int(x.notna().sum()), rows[bad[bad].index], r,
-                        f"{int(x.isna().sum())} not checked: not a valid {typ}" if x.isna().any() else "", f"outside the agreed range ({want})")
+            note = "; ".join(([f"checked to the {grain}"] if grain else []) + ([f"{int(x.isna().sum())} not checked: not a valid {grain or typ}"] if x.isna().any() else []))
+            self.record(t, n, "range", want, int(x.notna().sum()), rows[bad[bad].index], r, note, f"outside the agreed range ({want})")
         for r in [r for r in mine if r.get("check") == "pattern" and "regex" in r]:
             self.record(t, n, "pattern", r["regex"], len(v), rows[v[~v.str.fullmatch(r["regex"])].index], r, issue="does not match the agreed pattern")
         for check, types in NEEDS_RULE.items():
@@ -189,13 +218,21 @@ class Run:
             return self.record(t, " ".join(need), check, "columns present", 0, 1, {"id": rid, "severity": "blocker"}, issue=f"rule {rid} names a column that was not found")
         if check == "unique":
             key, full = self.key(t, need)
-            self.record(t, "+".join(need), check, "1 row per value", int(full.sum()), rows[full & key.duplicated(keep=False)], r, issue="value is on more than one row")
+            again = full & key.duplicated(keep=False)        # one line with the counts: find-duplicates owns the list of rows
+            self.record(t, "+".join(need), check, "1 row per value", int(full.sum()), rows[again], r, one_line=True,
+                        note=f"{key[again].nunique()} values repeated, on {int(again.sum())} rows" if again.any() else "",
+                        issue=f"key is not unique: {key[again].nunique()} values are on {int(again.sum())} rows")
         elif check == "order":
             typ = self.type_of(t, r["earlier"])
-            x, y = parsed(self.best(t, r["earlier"]), typ), parsed(self.best(t, r["later"]), typ)
-            both, bad = x.notna() & y.notna(), (x >= y) if r.get("strict") else (x > y)
+            grains = [self.grain(t, r[k]) for k in ("earlier", "later")]
+            x, y = (parsed(self.best(t, r[k]), typ, g) for k, g in zip(("earlier", "later"), grains))
+            coarse = "year" if "year" in grains else "month" if "month" in grains else None
+            if coarse:                                          # both sides to the coarser period; inside one period the order cannot be seen
+                x, y = (d.dt.tz_localize(None).dt.to_period(PERIOD[coarse][2]).dt.to_timestamp() for d in (x, y))
+            both, bad = x.notna() & y.notna(), (x >= y) if r.get("strict") and not coarse else (x > y)
             self.record(t, f"{r['earlier']} {r['later']}", check, f"{r['earlier']} {'before' if r.get('strict') else 'not after'} {r['later']}", int(both.sum()),
-                        rows[both & bad], r, f"{int((~both).sum())} not checked: a value is blank or not valid", f"{r['earlier']} is after {r['later']}")
+                        rows[both & bad], r, f"{int((~both).sum())} not checked: a value is blank or not valid"
+                        + (f"; checked to the {coarse}: an order inside one {coarse} is not seen" if coarse else ""), f"{r['earlier']} is after {r['later']}")
         elif check == "when_then":
             when, then = self.test(t, r["when"]), self.test(t, r["then"])
             self.record(t, f"{r['when']['column']} {r['then']['column']}", check, r.get("why", "the rule holds"), int(when.sum()), rows[when & ~then], r,
@@ -221,7 +258,8 @@ class Run:
                 self.record(t, "*", "present", "table present", 0, 1, issue="table in the dictionary was not found")
             else:
                 cols = self.dic[t].get("columns", [])
-                extra = [c for c in self.data[t].columns if not c.startswith("_") and "__" not in c and c not in [x["name"] for x in cols]
+                known = [x["name"] for x in cols] + [v["as"] for (table, _), v in self.coarse.items() if table == t]
+                extra = [c for c in self.data[t].columns if not c.startswith("_") and "__" not in c and c not in known
                          and not self.reason(t, c, "documented")]
                 self.record(t, "*", "documented", "every column in the dictionary", len(self.data[t].columns), int(bool(extra)), note=" ".join(extra),
                             issue="columns not in the dictionary: " + " ".join(extra))

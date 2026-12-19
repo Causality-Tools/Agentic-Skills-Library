@@ -18,7 +18,7 @@ and a table with neither is copied through unchanged.
 | `tables.<table>.points` | `lat`, `lon`, optional `area` (the column naming each row's area), optional `boundaries` (`file`, `property`) |
 | `edge_tolerance_m` | a point this close to its claimed area, in metres, is `near_edge`, not `outside_area`. Default 0 |
 | `repair_swapped` | `true` lets the script write the swapped pair into `__clean` when the swap is proved |
-| `personal` | columns that are about a person or will later be removed or made coarser by `protect-personal-data`. Their values are written `[changed]` in the logs and both check files. To draft a mapping for such a column, read its distinct values in the table itself |
+| `personal` | columns that are about a person or will later be removed or made coarser by `protect-personal-data`. Columns marked personal in `config/dictionary.json` (beside this config) are added. Their values are written `[changed]` in the logs and both check files. To draft a mapping for such a column, read its distinct values in the table itself |
 
 ## Names
 

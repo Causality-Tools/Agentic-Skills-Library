@@ -16,7 +16,7 @@ Read this when drafting `config/dictionary.json` and `config/schema-map.json`.
 | `unit` | The unit of a number (`GBP`, `kg`, `minutes`, `count`), or empty. One unit per column. |
 | `allowed` | For a `category`: the list of values, or `"<table>.<column>"` when the values are another table's. Otherwise `[]`. |
 | `required` | `true` when a blank makes the row unusable. A person decides. |
-| `personal` | `true` when the column can identify or describe a person: names, contacts, addresses, identifiers of people, free text. A person decides; when unsure, `true`. |
+| `personal` | `true` when the column can identify or describe a person: names, contacts, addresses, identifiers of people, free text. A person decides; when unsure, `true`. A source column confirmed personal at the profile (`config/data-profile.json`, or the file named under `profile` in the mapping) must be `true` here under its new name, or the script reports a blocker: the cleaning skills, `export-dataset` and others read the mark from this file. |
 | `description` | One plain sentence a newcomer could act on. Say whose date, whose place, which amount. |
 
 The script refuses a dictionary whose columns lack a valid name, a type, or true-or-false answers for `required`

@@ -19,7 +19,7 @@
      "unit": "",
      "allowed": [],
      "required": true,
-     "personal": false,
+     "personal": true,
      "description": "Day the request was opened."
     },
     {
@@ -28,7 +28,7 @@
      "unit": "",
      "allowed": [],
      "required": false,
-     "personal": false,
+     "personal": true,
      "description": "Day the request was closed; blank while it is open."
     },
     {

@@ -27,6 +27,9 @@ reader for that one shape, show the person, and add its result as a new column b
    because mixed writing usually means mixed sources and each source has its own habit.
 2. In a group, a row with a first number above 12 proves day first. A second number above 12 proves month first.
 3. Three or more proving rows one way and none the other way settle the group. Every row in it is read that way.
+   A row that proves itself, or whose day equals its month, is flagged `reformatted`. A row that could be read
+   either way alone (`05/03/2026`) is flagged `column_order`: its date is only as sure as the column's order.
+   The audit counts them per column. If the order is later found wrong, these are the cells to read again.
 4. Otherwise the order is not proved. Rows that prove themselves (`25/03/2026`) and rows where day equals month
    are still read. The rest are `ambiguous` and blank in `__clean`.
 5. A person who knows the source can state the order in the config. A row that cannot be a date under the stated
@@ -94,7 +97,7 @@ Both are minor issues with `_row` set to `*`. Nothing is changed.
 | `window` | `min` and `max`, ISO dates. Either can be left out |
 | `pairs` | lists of two columns: the earlier, then the later |
 | `serials` | `true` to read five-digit numbers as spreadsheet serials |
-| `personal` | column names: date columns about a person (a date of birth, or any date `protect-personal-data` will not keep as it is). Their values are written `[changed]` in logs and the check file |
+| `personal` | column names: date columns about a person (a date of birth, or any date `protect-personal-data` will not keep as it is). Their values are written `[changed]` in logs and the check file. Columns marked personal in `config/dictionary.json` (beside this config) are added, under the names `schema-map` gave them |
 | `max_unreadable_pct` | share of a column's filled values that may be unreadable or ambiguous before it is a blocker. Default 5 |
 
 ## After the repair

@@ -11,11 +11,11 @@ sites tables, the analysis chain on the events table. Exit 0 only if every line 
 import argparse, csv, json, pathlib, re, sys
 
 SHARE_TOLERANCE = 0.02      # "near": a failure share within 2 percentage points of the planted one
-# One known seam fault, let through and shown in every verdict until it is mended in skills/. leak_scan.py counts the
-# NAME of any dropped column as a hit when it is a column header of any file. The preparation plan drops
-# requests.category (classed safe: category__clean is kept), and durations writes duration_audit.csv with a header
-# that is also called `category`. No value leaks. Any other hit of the scan still fails the run. Once mended: None.
-KNOWN = {"where": "category", "check": "dropped_column", "file_ends": "duration_audit.csv"}
+# A known seam fault is let through and shown in every verdict until it is mended in skills/: {"where": <column>,
+# "check": <the scan's check>, "file_ends": <file name>}. None now. The one there was (leak_scan.py counted the bare
+# NAME of a dropped column as a hit) is mended: such a header is a note of the scan, shown below and not a hit.
+KNOWN = None
+NOTE = "same_name_as_dropped"   # a line of leak-scan.csv that is a note: a header shares a dropped column's name, no value
 
 ap = argparse.ArgumentParser()
 ap.add_argument("mode", choices=["prep", "analysis"]); ap.add_argument("project")
@@ -68,13 +68,22 @@ if a.mode == "prep":
     dates = None if issues is None else [r for r in issues if r["skill"] == "clean-dates" and r["table"] == "requests"]
     check("requests closed before they were opened", count(dates, lambda r: r["issue"].startswith("out_of_order")), t["closed_before_opened"])
     check("impossible dates left unreadable", count(dates, lambda r: r["issue"].startswith("unreadable")), t["impossible_dates"])
+    # every date that could be read either way alone and was read by its column's order, recounted here from the raw cells
+    before, after = table("data/work/schema-map/requests.csv"), table("data/work/clean-dates/requests.csv")
+    either = lambda v: (m := re.fullmatch(r"(\d{1,2})([-/.])(\d{1,2})\2\d{4}", v.strip())) and m[1] != m[3] and int(m[1]) <= 12 and int(m[3]) <= 12
+    rest = None if None in (before, after) else sum(bool(either(b[c]) and a[c + "__clean"]) for b, a in zip(before, after) for c in ("opened_on", "closed_on"))
+    check("dates that rest on their column's day-month order, each under rule column_order in logs/changes.csv",
+          count(changes, lambda r: r["skill"] == "clean-dates" and r["rule"] == "column_order"), rest)
     check("placeholders made blank", count(changes, lambda r: r["skill"] == "clean-values" and "placeholder" in r["rule"].split("+")), t["placeholders"])
     flag = lambda v: None if sites is None else ",".join(sorted(r["site_id"] for r in sites if r.get("point__flag") == v))
     check("site with swapped coordinates", flag("swapped"), truth["sites"]["swapped"])
     check("site with a coordinate out of range", flag("out_of_range"), truth["sites"]["out_of_range"])
     scan = table("logs/leak-scan.csv")
-    check("leak scan: files scanned with a hit, or not scanned", count(scan, lambda r: r["where"] != "(file)" or r["check"] != "scanned"), 0)
-    check("leak scan: files scanned", None if scan is None else len(scan), "more than 0", ok=bool(scan))
+    check("leak scan: hits, and files not scanned", count(scan, lambda r: r["check"] != NOTE and (r["where"] != "(file)" or r["check"] != "scanned")), 0)
+    check("leak scan: files scanned", count(scan, lambda r: r["where"] == "(file)"), "more than 0", ok=bool(scan))
+    planted = table("../planted-leak-out/leak-scan.csv")
+    code = next((e[3] for e in exits if e[1].startswith("leak scan of a planted leak")), None)
+    check("leak scan of a planted leak (a dropped column back with its values)", f"exit {code}, {count(planted, lambda r: r['check'] == 'dropped_column')} place(s)", "exit 1, 1 place(s)")
     said = (W / "leak-scan-of-nothing.out").read_text(encoding="utf-8") if (W / "leak-scan-of-nothing.out").is_file() else ""
     code = next((e[3] for e in exits if e[1].startswith("leak scan of nothing")), None)
     check("leak scan of an empty folder", f"exit {code}, {'says LEAK SCAN FAILED' if 'LEAK SCAN FAILED' in said else 'does not say LEAK SCAN FAILED'}", "exit 2, says LEAK SCAN FAILED")
@@ -101,12 +110,13 @@ else:
     lag = json.loads((P / "outputs/reporting-lag/method.json").read_text(encoding="utf-8")) if (P / "outputs/reporting-lag/method.json").is_file() else {}
     if a.joined:
         scan = table("logs/leak-scan.csv")
-        hits = None if scan is None else [r for r in scan if r["where"] != "(file)"]
+        hits = None if scan is None else [r for r in scan if r["where"] != "(file)" and r["check"] != NOTE]
         known = [r for r in hits or [] if KNOWN and r["where"] == KNOWN["where"] and r["check"] == KNOWN["check"] and r["file"].endswith(KNOWN["file_ends"])]
         check("leak scan of data/ready, outputs, logs and the wiki page: files scanned", count(scan, lambda r: r["where"] == "(file)"), "more than 0", ok=bool(scan))
         check("leak scan: files it could not scan", count(scan, lambda r: r["check"] == "not_scanned"), 0)
-        check("leak scan: hits, the known seam fault apart", None if hits is None else len(hits) - len(known), 0)
+        check("leak scan: hits" + (", the known seam fault apart" if KNOWN else ""), None if hits is None else len(hits) - len(known), 0)
         let_through = len(known)
+        out.append(f"  note  headers that share a dropped column's name and hold none of its values: {count(scan, lambda r: r['check'] == NOTE)}. Shown, not judged.")
         if known: out.append(f"  KNOWN SEAM FAULT, shown and not judged: the scan exits 1 on {len(known)} file(s) named {KNOWN['file_ends']}, whose header "
                              f"`{KNOWN['where']}` is also the name of a column the preparation dropped. No value is involved.")
     out.append(f"  note  mean lag in whole days: found {lag.get('mean_lag_days_settled')}; planted {t['mean_lag_days']} before each lag was cut to whole days, "

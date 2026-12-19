@@ -36,7 +36,8 @@ Columns whose names start with `_` (the row key and other bookkeeping) are never
 
 **Tier 1, exact copy.** Compared as stored: every column except `_`-prefixed and ignored ones, raw and `__clean`
 alike, character for character. Requires a filled key. The first row in file order is kept; later copies go to
-`_removed/`.
+`_removed/`. The kept row and its copies are listed in `review.csv` as `exact-copy`, so that the list holds
+every row that shares a key; they are removals in `logs/changes.csv`, not issues.
 
 - Identical rows with a blank key are listed as `identical-no-key` and stay. Two identical rows without a key
   may be two real things.

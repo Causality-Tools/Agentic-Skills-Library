@@ -12,6 +12,9 @@
     {"id": "requests-cost", "table": "requests", "check": "range", "column": "cost", "min": 0, "max": 1000, "why": "No request has cost more than 1,000."},
     {"id": "requests-satisfaction", "table": "requests", "check": "range", "column": "satisfaction", "min": 1, "max": 5, "why": "The score runs from 1 to 5."},
     {"id": "requests-rows", "table": "requests", "check": "rows", "min": 1},
+    {"id": "requests-opened", "table": "requests", "check": "range", "column": "opened_on", "min": "2026-01-01", "max": "as_of"},
+    {"id": "requests-closed", "table": "requests", "check": "range", "column": "closed_on", "min": "2026-01-01", "max": "as_of"},
+    {"id": "requests-closed-after", "table": "requests", "check": "order", "earlier": "opened_on", "later": "closed_on", "why": "A request cannot close before it opens."},
     {"id": "sites-key", "table": "sites", "check": "unique", "columns": ["site_id"]},
     {"id": "sites-name", "table": "sites", "check": "unique", "columns": ["site_name"]},
     {"id": "sites-id-shape", "table": "sites", "check": "pattern", "column": "site_id", "regex": "S\\d{2}"},
@@ -28,11 +31,11 @@
     {"id": "events-finished-after", "table": "events", "check": "order", "earlier": "occurred_on", "later": "finished_on", "why": "An event cannot finish before it happens."},
     {"id": "events-pending-open", "table": "events", "check": "when_then", "when": {"column": "outcome", "in": ["pending"]}, "then": {"column": "finished_on", "blank": true}, "why": "A pending event has no finishing day."}
   ],
+  "coarsened": [
+    {"table": "requests", "column": "opened_on", "as": "opened_month", "to": "month"},
+    {"table": "requests", "column": "closed_on", "as": "closed_month", "to": "month"}
+  ],
   "skip": [
-    {"table": "requests", "column": "opened_on", "check": "*", "reason": "Made coarser by protect-personal-data: opened_month holds the month."},
-    {"table": "requests", "column": "closed_on", "check": "*", "reason": "Made coarser by protect-personal-data: closed_month holds the month."},
-    {"table": "requests", "column": "opened_month", "check": "documented", "reason": "Month of opened_on, made by protect-personal-data."},
-    {"table": "requests", "column": "closed_month", "check": "documented", "reason": "Month of closed_on, made by protect-personal-data."},
     {"table": "requests", "column": "requester_email", "check": "*", "reason": "Dropped by protect-personal-data."},
     {"table": "requests", "column": "phone", "check": "*", "reason": "Dropped by protect-personal-data."}
   ]

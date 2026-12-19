@@ -12,9 +12,12 @@
 
 It searches every file for (1) each value of every column classed direct or pseudonymised, as whole words
 anywhere, (2) each value of every other dropped or generalised column that is not classed safe, as a whole table
-cell, (3) email and phone shapes and any extra patterns in the config, (4) a dropped column's name as a column
-header, (5) the pseudonym key. It reports counts, places and row keys, never the values. A file it cannot read as text or as a table is
-a blocker until a person has looked at it and listed it under leak_scan.checked_by_eye in the config.
+cell, (3) email and phone shapes and any extra patterns in the config, (4) under a column header that has the name
+of a dropped column, the values that column held and its table keeps nowhere else, (5) the pseudonym key.
+A header that only shares a dropped column's name, with none of its values under it, is written as a note
+(same_name_as_dropped) and is not a hit. It reports counts, places and row keys, never the values. A file it cannot
+read as text or as a table is a blocker until a person has looked at it and listed it under
+leak_scan.checked_by_eye in the config.
 --check prints the result and writes no report. Exit 0 nothing found, 1 something found or not scanned, 2 could not run.
 """
 import argparse, json, pathlib, re, sys, unicodedata
@@ -31,6 +34,7 @@ PHONE = re.compile(r"(?<![\w.])(?:(?:\+|00)[1-9][\d ().-]{6,16}\d"          # in
                    r"|0\d{2,5}[ -]?\d{3,4}[ -]?\d{3,4}"                        # national, leading 0
                    r"|\(?\d{3}\)?[ .-]\d{3}[ .-]\d{4})(?!\w)")                 # 3-3-4
 NUMBER = re.compile(r"[-+]?[\d.,]+")                                         # a bare number cannot be told from a coincidence
+NOTE = "same_name_as_dropped"                                              # a line of the report that is not a hit
 STAMP = re.compile(r"\d{4}-\d{2}-\d{2}(?:[T ]\d{2}:\d{2}(?::\d{2})?)?")      # dates and times are not phone numbers
 
 
@@ -45,31 +49,38 @@ def norm(v):
 
 def main():
     ap = argparse.ArgumentParser(description="Search files for personal values that should be gone.")
-    ap.add_argument("--in", dest="scan", nargs="+", required=True); ap.add_argument("--source", nargs="+", required=True)
-    ap.add_argument("--config", required=True); ap.add_argument("--out", required=True); ap.add_argument("--check", action="store_true")
+    ap.add_argument("--in", dest="scan", nargs="+", required=True)
+    ap.add_argument("--source", nargs="+", required=True)
+    ap.add_argument("--config", required=True)
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--check", action="store_true")
     a = ap.parse_args()
     try: cfg = json.loads(pathlib.Path(a.config).read_text(encoding="utf-8"))
     except (OSError, ValueError) as e: stop(f"config not readable ({e})")
     opt = cfg.get("leak_scan") or {}
     min_len, ignore, by_eye = int(opt.get("min_length", 4)), set(opt.get("ignore_columns", [])), set(opt.get("checked_by_eye", []))
-    values, cells, kept, dropped, short, own = set(), set(), set(), set(), 0, {}
+    values, cells, kept, short, own = set(), set(), set(), 0, {}
+    dropped = {}                                           # dropped column name -> its values that its table keeps nowhere else
     sources = [f for s in map(pathlib.Path, a.source) for f in (sorted(s.glob("*.csv")) if s.is_dir() else [s])]
     if not sources: stop("LEAK SCAN FAILED: no table under --source, so there is nothing to search for")
     for p in sources:                                      # collect what must not appear anywhere
         plan = (cfg.get("tables") or {}).get(p.stem)
         if not p.is_file() or plan is None: stop(f"{p} is not a file, or the config has no entry for table '{p.stem}'")
         df = pd.read_csv(p, dtype=str, keep_default_na=False)
-        gone, stay = set(), set()                          # this table's own removed and kept values
+        gone, stay, left = set(), set(), {}                # this table's own removed and kept values, and each dropped column's
         for c, spec in plan.items():
             if c not in df.columns: stop(f"column {c} of the config is not in {p}")
             act, cls, vals = spec.get("action"), spec.get("class"), {norm(v) for v in df[c]} - {""}
-            if act == "drop": dropped.add(c)
+            if act == "drop": left[c] = vals
             if cls == "direct" or act == "pseudonymise":   # identifying alone: searched for anywhere, as whole words
                 short += sum(len(v) < min_len for v in vals); values |= {v for v in vals if len(v) >= min_len}
             elif act == "keep": stay |= vals
             elif cls != "safe" and act in ("drop", "generalise"):   # removed or made coarser: searched for as whole cells
                 gone |= {v for v in vals if len(v) >= min_len and not NUMBER.fullmatch(v)}
-        cells |= gone; kept |= stay; own[p.stem] = gone - stay
+        cells |= gone
+        kept |= stay
+        own[p.stem] = gone - stay
+        for c, vals in left.items(): dropped.setdefault(c, set()).update(vals - stay)
     cells -= kept | values                                 # a value the plan also keeps in another column is allowed
     own = {t: v - values for t, v in own.items()}          # but not in a line that is about the table it was removed from
     checks = {"email_shape": EMAIL, "phone_shape": PHONE}
@@ -113,10 +124,13 @@ def main():
                     df = df.fillna("")
                     about = [own.get(t) for t in df["table"]] if "table" in df.columns else [own.get(f.stem)] * len(df)   # a log line names its table
                     for c in df.columns:
-                        if c in dropped: rows.append((f"{sheet}{c}", "dropped_column", 1, ""))
-                        if c in ignore: continue
-                        per = [hits(v, cell=True, pool=pool) if v else {} for v, pool in zip(df[c].astype(str), about)]
-                        for n in [*checks, "removed_value"]:
+                        skip = c in ignore                  # a person's decision covers the value and shape checks, not a dropped column
+                        per = [hits(v, cell=True, pool=pool) if v and not skip else {} for v, pool in zip(df[c].astype(str), about)]
+                        if c in dropped:                    # the name alone proves nothing: are the dropped column's values under it?
+                            for h, v in zip(per, df[c].astype(str)):
+                                if norm(v) in dropped[c]: h["dropped_column"] = 1
+                            if not any("dropped_column" in h for h in per): rows.append((f"{sheet}{c}", NOTE, 0, ""))
+                        for n in [*checks, "removed_value", "dropped_column"]:
                             at = [i for i, h in enumerate(per) if n in h]
                             if not at: continue
                             keys = df["_row"].iloc[at[:5]] if "_row" in df.columns else [f"line {i + 2}" for i in at[:5]]
@@ -136,12 +150,13 @@ def main():
         if "/data/raw/" in out.resolve().as_posix() + "/": stop("--out is inside data/raw/, which is never written to")
         out.mkdir(parents=True, exist_ok=True)
         pd.DataFrame(report, columns=["file", "where", "check", "hits", "rows"]).to_csv(out / "leak-scan.csv", index=False)
+    notes = sum(r["check"] == NOTE for r in report)
     for r in report:
         if r["where"] != "(file)" or r["check"] == "not_scanned":
             print(f"  {r['file']}: {r['where']} {r['check']} {r['hits'] or ''} {r['rows']}".rstrip())
     print(f"searched for {len(values)} identifying values anywhere ({short} shorter than {min_len} characters left out), "
           f"{len(cells)} removed values as whole cells, {len(checks) - ('value' in checks)} patterns, "
-          f"{len(dropped)} dropped column names")
+          f"{len(dropped)} dropped column names ({notes} header(s) share a name only: noted, not counted)")
     print(("LEAK SCAN CLEAN: " if not found and not unread else "LEAK SCAN FAILED: ")
           + f"{len(files)} files, {found} hits, {unread} files not scanned, {skipped} skipped in private/ and data/raw/, "
           + f"{sum(r['check'] == 'checked_by_eye' for r in report)} checked by eye, {len(ignore)} columns ignored")

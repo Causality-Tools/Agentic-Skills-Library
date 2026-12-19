@@ -169,7 +169,8 @@ def main():
         cfg = {"confirmed": False, "params": dict(PARAMS, as_of=min(dates) if len(dates) == 1 else None, inferred=["as_of"] if len(dates) == 1 else []),
                "inputs": [v[0] for v in found.values()]}
         if not a.check:
-            cpath.parent.mkdir(parents=True, exist_ok=True); cpath.write_text(json.dumps(cfg, indent=1) + "\n", encoding="utf-8")
+            cpath.parent.mkdir(parents=True, exist_ok=True)
+            cpath.write_text(json.dumps(cfg, indent=1) + "\n", encoding="utf-8")
     else:
         cfg = json.loads(cpath.read_text(encoding="utf-8"))
         if cfg.get("confirmed") is not True and not a.check: stop(f'{cpath} is not confirmed. A person sets "confirmed": true; Claude never does.')

@@ -35,7 +35,7 @@ L += ["", "## Decisions and caveats", ""] + [l for l in (p / "logs/decisions.md"
 L += ["", "## Before the data is used, a person should", "",
       "1. settle the 6 request identifiers that are each on two rows with different values (`outputs/find-duplicates/review.csv`);",
       "2. check the rows whose closing day is before the opening day, and the opening days that could not be read (`logs/issues.csv`, skill `clean-dates`).",
-      "", "## Not checked", "", "Request dates after protection (months only); totals against any figure from the sender (none was given).", "",
+      "", "## Not checked", "", "Request dates after protection are checked to the month only (an order inside one month is not seen); totals against any figure from the sender (none was given).", "",
       "## Where things are", "", "- Ready tables: `data/ready/`", "- Dictionary and model: `config/dictionary.json`, `config/data-model.json`",
       "- Logs: `logs/changes.csv`, `logs/issues.csv`, `logs/decisions.md`, `logs/run.json`, `logs/inputs.json`", "- Keys: `private/` (never shared)", ""]
 (p / "outputs/data-pipeline").mkdir(parents=True, exist_ok=True)

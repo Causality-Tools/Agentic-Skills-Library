@@ -39,7 +39,9 @@ Not for: tidying or converting values (`clean-values`, `clean-dates`, `clean-loc
    target column: `name`, `type`, `unit`, `allowed`, `required`, `personal`, `description`. Read
    [references/naming-and-types.md](references/naming-and-types.md) for the naming rule, the eight types and what
    each field means. If a dictionary already exists, start from it and compare it with the data both ways:
-   described but absent, present but not described.
+   described but absent, present but not described. Mark `personal` every column whose source column is on the
+   confirmed list in `config/data-profile.json`: later skills read the mark from here, under the new names, and
+   the script blocks if one was lost in the rename.
 3. **Draft the mapping.** Copy `assets/schema-map.template.json` to `config/schema-map.json`. For each target
    table name its source table, then target column to source column. Every source column gets one of three
    fates: mapped, kept (carried through unchanged, outside the dictionary), or dropped with a reason.
@@ -53,7 +55,9 @@ Not for: tidying or converting values (`clean-values`, `clean-dates`, `clean-loc
    that already look like the declared type: a low figure means the wrong source column, or values that need
    cleaning. Say which.
 7. **Confirm.** Show the person the column map and the dictionary. They set `"confirmed": true` in
-   `config/schema-map.json`.
+   `config/schema-map.json`. A yes given in words is recorded, never inferred: `data-project-layout`'s `scripts/record_confirmation.py
+   --config config/schema-map.json --by "<name>" --words "<their exact words>"` sets the flag and writes
+   `confirmed_by`, `confirmed_on` and `confirmed_words` beside it.
 8. **Apply.** Run the same command without `--check`. It stops, writing no table, while any blocker remains.
 9. **Report** the counts printed, the issues left open, and which skill takes each.
 
@@ -79,7 +83,7 @@ Not for: tidying or converting values (`clean-values`, `clean-dates`, `clean-loc
   loosen `required` to make messy data fit.
 - `personal` is a person's decision. When unsure, propose `true`.
 - Never print or store values from personal columns. Configs and reports hold column names and counts only.
-- Never set `"confirmed": true` yourself.
+- Never set `"confirmed": true` on your own judgement: only the person's edit, or their yes recorded in their words.
 
 ## Stop and ask
 

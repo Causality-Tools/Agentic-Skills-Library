@@ -38,7 +38,9 @@ Answers: **what exactly have we been given, and can work start on it safely?**
      are kept and fingerprinted, and no table is made;
    - `as_of`, the day the data was taken (no event can be later), and `day_first` if the sender knows it;
    - row counts the sender stated (`expect_rows`), and what the data may be used for and shared as.
-   A person then sets `"confirmed": true`. Claude never sets it.
+   A person then sets `"confirmed": true`. A yes given in words is recorded, never inferred: `data-project-layout`'s `scripts/record_confirmation.py
+   --config config/data-intake.json --by "<name>" --words "<their exact words>"` sets the flag and writes
+   `confirmed_by`, `confirmed_on` and `confirmed_words` beside it.
 4. **Take the files in.** The same command again. It copies each file byte for byte into `data/raw/` (never over an
    existing file), writes one CSV per table to `data/work/data-intake/`, and records fingerprints and parameters.
 5. **Look at the shape, not the values.** For each table check the column count and names, then count the filled

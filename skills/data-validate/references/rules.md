@@ -33,7 +33,7 @@ Every rule has `id`, `table`, `check`; `severity` and `why` are optional but `wh
 |---|---|---|
 | `range` | `column`, `min`, `max` (either may be left out) | A valid number or date lies outside. `"as_of"` stands for the extract date |
 | `pattern` | `column`, `regex` | A filled value does not match the whole pattern |
-| `unique` | `columns` | The same filled value (or combination) is on more than one row |
+| `unique` | `columns` | The same filled value (or combination) is on more than one row. One line in the log, with the counts; `find-duplicates` lists the rows when the table and these columns are the key in its config (`--check` removes nothing) |
 | `order` | `earlier`, `later`, optional `strict` | `earlier` is after `later` (or equal, with `strict`). Works on dates and numbers |
 | `when_then` | `when`, `then` | A row meets `when` and not `then` |
 | `in_table` | `columns`, `ref`, `ref_columns` | A filled value has no matching row in the other table |
@@ -72,6 +72,20 @@ skip with `"check": "*"` (or `"present"`) and the reason; a column it made under
 with `"check": "documented"`. A raw column dropped while its `<col>__clean` stays needs nothing: the column
 counts as present and is checked on the cleaned version. Remove any `order` or `when_then` rule that names a
 column no longer there.
+
+A date made coarser is not skipped: declare it, and it is still validated, as far as a month or a year can be.
+
+```json
+"coarsened": [{"table": "orders", "column": "ordered_on", "as": "ordered_month", "to": "month"}]
+```
+
+`column` is the dictionary's date column, `as` the column that holds it now, `to` is `month` (`YYYY-MM`) or
+`year` (`YYYY`). Its checks then run on `as`: present, required, placeholder, type (a real month or year),
+`range` (the limits are made coarser too, so a month is outside only if the whole month is) and `order` (both
+sides taken to the coarser period; `strict` is not applied). The notes say "checked to the month". What cannot
+be seen any more is said, not hidden: an order inside one period, and a day outside the limits inside a month
+that straddles one. If those matter, run this skill with `--check` on the tables before protection as well,
+into `outputs/data-validate/before-protection/`, and quote both.
 
 ## 4. Severity
 

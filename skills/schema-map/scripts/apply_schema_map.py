@@ -4,7 +4,9 @@
   python scripts/apply_schema_map.py --in data/work/data-intake --out data/work/schema-map \
       --config config/schema-map.json [--check] [--logs logs]
 
-It renames, selects and orders columns. It never changes a value, a type or a row: values are cleaned by the
+It renames, selects and orders columns. A source column that a person confirmed as personal at the profile
+(config/data-profile.json, or the path under "profile" in the config) must be marked personal in the dictionary
+under its new name: if not, that is a blocker, so the mark reaches every later skill through the dictionary. It never changes a value, a type or a row: values are cleaned by the
 cleaning skills and tested by data-validate. Tables go to --out; column-map.csv and dictionary.csv go to
 --reports (default outputs/schema-map). --check writes the two reports only: no table, no log. A real run needs "confirmed": true in the config and stops, writing nothing, if any blocker
 is found (for example a source column nobody has decided about). Exit 0 done, 1 blockers found, 2 could not run.
@@ -122,6 +124,11 @@ def main():
         issues.append(dict(table=table, _row="", column=column, issue=issue, severity=severity, suggestion=suggestion))
 
     check_dictionary(dic, note)
+    profile = Path(cfg.get("profile", "config/data-profile.json"))   # the personal list a person confirmed at the profile, by source names
+    marked = load_json(profile, "profile config") if profile.is_file() else {}
+    agreed = marked.get("confirmed") is True
+    personal, cleared = (set(marked.get(k, [])) if agreed else set() for k in ("personal", "not_personal"))
+    was_personal = lambda table, column: bool({column, f"{table}.{column}"} & personal) and not {column, f"{table}.{column}"} & cleared
     for target, m in cfg.get("tables", {}).items():
         spec, src = dic.get(target), source.get(m.get("source", target))
         if spec is None or src is None:
@@ -152,6 +159,9 @@ def main():
                 elif len(filled) and isinstance(c.get("allowed"), list) and c["allowed"]:
                     fit = round(100 * filled.isin([str(v) for v in c["allowed"]]).mean(), 1)
                 row(s, n, "mapped", c, fit)
+                if was_personal(m.get("source", target), s) and c.get("personal") is not True:   # the mark must survive the rename
+                    note(target, n, f"source column '{s}' was confirmed personal at the profile, but the dictionary says this column is not",
+                         "blocker", 'a person decides: "personal": true in the dictionary, or not_personal in config/data-profile.json')
                 if s != n:
                     renames.append(dict(table=target, _row="", column=n, old=s, new=n, rule="rename"))
         for n in cols:
@@ -163,6 +173,9 @@ def main():
             if s in keep and s not in new.columns:
                 new[s] = src[s]
                 row(s, s, "kept", why="carried through unchanged; not in the dictionary")
+                if was_personal(m.get("source", target), s):
+                    note(target, s, "kept column was confirmed personal at the profile and has no dictionary entry to say so", "major",
+                         "add it to the dictionary as personal, or list it under personal in every later config")
             elif s in drop:
                 row(s, "", "dropped", why=str(drop[s]))
             else:
@@ -198,6 +211,8 @@ def main():
     print(f"mode: {'check (reports only)' if a.check else 'apply'}; tables mapped: {len(made)}; tables written: {written}; source tables not used: {len(unused)}")
     print(f"columns: mapped {count('mapped')} (renamed {len(renames)}), kept {count('kept')}, dropped {count('dropped')}, "
           f"absent {count('absent')}, undecided {count('undecided')}")
+    print("personal columns of the profile: " + (f"{len(personal)} confirmed, compared with the dictionary through the mapping" if agreed
+                                                  else f"not compared ({'no confirmed list' if profile.is_file() else 'no file'} at {profile})"))
     print(f"issues: blocker {blockers}, major {sum(i['severity'] == 'major' for i in issues)}, minor {sum(i['severity'] == 'minor' for i in issues)}")
     sys.exit(1 if blockers else 0)
 

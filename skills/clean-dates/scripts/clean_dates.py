@@ -10,8 +10,8 @@ every table in one folder.
 --check prints the audit and writes <reports>/<table>.dates-check.csv (every cell that would be changed or
 flagged; --reports defaults to outputs/clean-dates). It writes no table and no log, and needs no confirmed config.
 Without --check the config must hold "confirmed": true; the run writes <out>/<table>.csv (each date column
-followed by <col>__clean and <col>__flag) and its rows in logs/changes.csv and logs/issues.csv. Run it from the
-project folder. Exit 0 done, 1 done with blockers found, 2 could not run. Rules: references/date-rules.md.
+followed by <col>__clean and <col>__flag) and its rows in logs/changes.csv and logs/issues.csv (--logs names
+another folder for the two logs; default logs). Run it from the project folder. Exit 0 done, 1 done with blockers found, 2 could not run. Rules: references/date-rules.md.
 """
 import argparse, csv, datetime as dt, json, pathlib, re, shutil, statistics, sys
 
@@ -31,6 +31,14 @@ ISSUES = ["when", "skill", "table", "_row", "column", "issue", "severity", "sugg
 
 def stop(msg):
     print(f"clean-dates could not run: {msg}"); sys.exit(2)
+
+
+def dictionary_personal(config):
+    """Columns the shared dictionary marks personal (dictionary.json beside the config, as schema-map writes it)."""
+    dic = pathlib.Path(config).parent / "dictionary.json" if config else pathlib.Path("config/dictionary.json")
+    try: tables = json.loads(dic.read_text(encoding="utf-8")).get("tables", {}) if dic.is_file() else {}
+    except ValueError as e: stop(f"{dic} is not readable ({e})")
+    return {c.get("name") for t in tables.values() for c in t.get("columns", []) if c.get("personal") is True}
 
 
 def mk(y, m, d):
@@ -67,7 +75,8 @@ def read_cell(raw, orders, serials):
     order = "dmy" if a == b else orders.get(sh) or ("dmy" if a > 12 >= b else "mdy" if b > 12 >= a else None)
     if order is None: return None, ("unreadable" if a > 12 and b > 12 else "ambiguous"), None
     d, alt = (mk(y, b, a), mk(y, a, b)) if order == "dmy" else (mk(y, a, b), mk(y, b, a))
-    return d, ("reformatted" if d else "unreadable"), (alt if a != b else None)
+    alone = a == b or a > 12 or b > 12                       # the cell says its own order; otherwise only its column does
+    return d, (("reformatted" if alone else "column_order") if d else "unreadable"), (alt if a != b else None)
 
 
 def merge_log(path, cols, rows, key, table):
@@ -80,7 +89,9 @@ def merge_log(path, cols, rows, key, table):
         if prev: r.update({k: prev[k] for k in ("when", "status") if k in prev})
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=cols, lineterminator="\n"); w.writeheader(); w.writerows([r for r in old if not mine(r)] + rows)
+        w = csv.DictWriter(f, fieldnames=cols, lineterminator="\n")
+        w.writeheader()
+        w.writerows([r for r in old if not mine(r)] + rows)
 
 
 def settle_orders(shapes, stated):
@@ -129,7 +140,9 @@ def cell_advice(flag, raw, other, lo, hi):
 def main():
     ap = argparse.ArgumentParser(description="Audit and repair date columns.")
     ap.add_argument("--in", dest="src", required=True); ap.add_argument("--out", required=True)
-    ap.add_argument("--config"); ap.add_argument("--check", action="store_true"); ap.add_argument("--logs", default="logs")
+    ap.add_argument("--config")
+    ap.add_argument("--check", action="store_true")
+    ap.add_argument("--logs", default="logs")
     ap.add_argument("--reports", default="outputs/clean-dates")
     a = ap.parse_args()
     src, out = pathlib.Path(a.src), pathlib.Path(a.out)
@@ -171,9 +184,9 @@ def one(a, cfg, src, out, alone):
     absent = [c for c in list(cols) + [c for p in cfg.get("pairs", []) for c in p] if c not in df.columns]
     if (absent or not cols) and not alone and table not in (cfg.get("tables") or {}): return None
     if absent or not cols: stop(f"date columns not in table {table}: {absent}" if absent else "no date columns found")
-    serials, personal = cfg.get("serials", True), set(cfg.get("personal", []))
+    serials, personal = cfg.get("serials", True), set(cfg.get("personal", [])) | dictionary_personal(a.config)
     mask = lambda c, v: "[changed]" if c in personal else v
-    cells, changes, issues = {}, [], []
+    cells, read_as, changes, issues = {}, {}, [], []
 
     def issue(row, col, what, severity, suggestion):
         issues.append(dict(when=now, skill=SKILL, table=table, _row=row, column=col, issue=what, severity=severity,
@@ -198,6 +211,7 @@ def one(a, cfg, src, out, alone):
             if flag in ("unreadable", "ambiguous", "outside_window"): issue(row, c, flag, "major", cell_advice(flag, raw, alt, lo, hi))
         cells[c] = got
         flags, ok = [f for _, f, _ in got], [d for d, _, _ in got if d]
+        read_as[c] = flags                                   # as read, before a pair can replace a flag with out_of_order
         n, bad = len(flags) - flags.count("missing"), flags.count("unreadable") + flags.count("ambiguous")
         if n and 100 * bad / n > cfg.get("max_unreadable_pct", 5):
             issue("*", c, f"unreadable_share: {bad} of {n} filled values cannot be read", "blocker", "find the cause before using this column")
@@ -210,6 +224,8 @@ def one(a, cfg, src, out, alone):
                                           for s, k in sorted(count.items(), key=lambda x: -x[1]) if s != "missing"))
         print(f"  result: {len(ok)} readable, " + ", ".join(f"{flags.count(k)} {k}" for k in ("unreadable", "ambiguous", "outside_window"))
               + (f"; range {min(ok)} to {max(ok)}" if ok else ""))
+        if any(s.startswith("n") for s, _ in shapes):
+            print(f"  column_order: {flags.count('column_order')} of the readable dates could be read either way alone and rest on the column's day-month order")
     for first, later in cfg.get("pairs", []):
         both = wrong = 0
         for i, row in enumerate(df["_row"]):
@@ -225,12 +241,12 @@ def one(a, cfg, src, out, alone):
         print(f"pair {first} then {later}: {wrong} of {both} rows with both dates are out of order")
     iso = lambda c, i: cells[c][i][0].isoformat() if cells[c][i][0] else ""
     if a.check:
-        rows = [dict(_row=r, column=c, raw=mask(c, df[c].iloc[i]), would_be=mask(c, iso(c, i)), flag=cells[c][i][1])
+        rows = [dict(_row=r, column=c, raw=mask(c, df[c].iloc[i]), would_be=mask(c, iso(c, i)), flag=cells[c][i][1], read_as=read_as[c][i])
                 for i, r in enumerate(df["_row"]) for c in cols if cells[c][i][1] and (cells[c][i][1] != "missing" or df[c].iloc[i])]
         rep = pathlib.Path(a.reports)
         if "/data/raw/" in rep.resolve().as_posix() + "/": stop("--reports is inside data/raw/, which is never written to")
         rep.mkdir(parents=True, exist_ok=True)
-        pd.DataFrame(rows, columns=["_row", "column", "raw", "would_be", "flag"]).to_csv(rep / f"{table}.dates-check.csv", index=False)
+        pd.DataFrame(rows, columns=["_row", "column", "raw", "would_be", "flag", "read_as"]).to_csv(rep / f"{table}.dates-check.csv", index=False)
     else:
         out.mkdir(parents=True, exist_ok=True)
         for c in cols:
@@ -242,8 +258,9 @@ def one(a, cfg, src, out, alone):
         merge_log(pathlib.Path(a.logs) / "issues.csv", ISSUES, issues, ("_row", "column", "issue"), table)
     by, blockers = {}, sum(r["severity"] == "blocker" for r in issues)
     for r in issues: by[r["issue"].split(":")[0]] = by.get(r["issue"].split(":")[0], 0) + 1
+    rest = sum(f.count("column_order") for f in read_as.values())
     print(("CHECK ONLY, nothing changed: " if a.check else "DONE: ")
-          + f"{len(changes)} cells {'would differ' if a.check else 'differ'} from raw in __clean; "
+          + f"{len(changes)} cells {'would differ' if a.check else 'differ'} from raw in __clean, {rest} of them read by their column's day-month order; "
           + f"{len(issues)} issues ({', '.join(f'{k} {v}' for k, v in sorted(by.items())) or 'none'}); {blockers} blockers")
     return 1 if blockers else 0
 

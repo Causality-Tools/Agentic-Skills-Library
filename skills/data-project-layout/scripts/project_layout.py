@@ -5,11 +5,12 @@
 
 --out    the project folder (created if missing)
 --in     where the inputs are, inside the project (default: <out>/data/raw)
---check  change nothing: say what is missing, and whether inputs and recorded stage outputs are unchanged
+--check  change nothing: say what is missing, and whether inputs, recorded stage outputs and the tables promoted
+         to data/ready/ are unchanged
 
 It creates what is missing and never changes, moves or deletes a file that is already there. An input that
 is already recorded is compared with its record, never re-recorded. Running it twice gives the same result.
-Exit 0 done, 1 done with blockers (an input or a recorded output changed or is gone), 2 could not run.
+Exit 0 done, 1 done with blockers (an input, a recorded output or a promoted table changed or is gone), 2 could not run.
 """
 import argparse, csv, hashlib, io, json, os, sys, zipfile
 from datetime import datetime, timezone
@@ -80,7 +81,9 @@ def describe(path):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--out", required=True); ap.add_argument("--in", dest="src"); ap.add_argument("--check", action="store_true")
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--in", dest="src")
+    ap.add_argument("--check", action="store_true")
     a = ap.parse_args()
     out = Path(a.out).resolve()
     src = Path(a.src).resolve() if a.src else out / "data/raw"
@@ -124,23 +127,27 @@ def main():
 
     # 3. stage outputs recorded in logs/run.json: unchanged since the stage was recorded?
     rpath, moved, checked = out / "logs/run.json", [], 0
-    for st in (json.loads(rpath.read_text(encoding="utf-8")).get("stages", []) if rpath.is_file() else []):
+    run = json.loads(rpath.read_text(encoding="utf-8")) if rpath.is_file() else {}
+    for st in run.get("stages", []):
         for p, digest in (st.get("outputs") or {}).items():
             checked += 1
             if not (out / p).is_file() or sha256(out / p) != digest: moved.append(f"{st.get('skill')}: {p}" + (" (its approval no longer holds)" if st.get("status") == "approved" else ""))
+    ready = (run.get("ready") or {}).get("tables") or {}    # the tables data-pipeline promoted to data/ready/, as fingerprinted then
+    stale = [p for p, digest in ready.items() if not (out / p).is_file() or sha256(out / p) != digest]
 
     # 4. what sits outside the layout
     stray = sorted(p.name for p in out.iterdir() if not p.name.startswith(".") and p.name.lower() not in KNOWN) if out.is_dir() else []
     synced = any(s in out.as_posix().lower() for s in SYNCED)
 
     for label, items in (("missing", missing if a.check else []), ("input changed since it was recorded", changed), ("input recorded but gone", gone),
-                         ("stage output changed or gone", moved), ("outside the layout", stray)):
+                         ("stage output changed or gone", moved), ("promoted table changed or gone", stale), ("outside the layout", stray)):
         for x in items: print(f"{label}: {x}")
     if synced: print("warning: the project is inside a folder that syncs to a cloud service; copies of the data leave this machine")
-    blockers = len(changed) + len(gone) + len(moved)
+    blockers = len(changed) + len(gone) + len(moved) + len(stale)
     print(f"\nlayout: {len(missing)} item(s) {'missing' if a.check else 'created'}")
     print(f"inputs: {len(found)} file(s) in {rel(src) if src != out else '.'}, {len(new)} {'not yet recorded' if a.check else 'newly recorded'}, {len(changed)} changed, {len(gone)} gone")
     print(f"stage outputs: {checked} checked, {len(moved)} changed or gone")
+    print(f"ready tables: {len(ready)} fingerprinted, {len(stale)} changed or gone")
     print(f"outside the layout: {len(stray)} top-level item(s)")
     print(f"blockers: {blockers}" + (" (check only, nothing written)" if a.check else ""))
     sys.exit(1 if blockers else 0)
