@@ -202,6 +202,7 @@ TRUTH = {
     },
     "worked": {
         "about": "worked/ is the bid folder after the four skills were followed once (without received/, which run_checks.py rebuilds from buyer/). Its decisions are test stand-ins, not approvals.",
+        "attachment_still_blank": "FT1 attaches the buyer's workbook unchanged, so it has two blockers: its open gap and an attachment not filled in.",
         "matrix_rows": 22,
         "rows_with_a_blocker_at_the_deadline": ["PF1", "PF2", "PF3", "PF4", "Q2", "Q3", "Q4", "Q5", "P1", "FT1", "CS2", "R-03", "T-01", "T-02"],
         "rows_with_no_finding": ["Q1", "R-01", "R-02", "R-04", "R-05", "T-04"],
