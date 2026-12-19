@@ -35,7 +35,7 @@ metadata:
 - `metadata.category` is exactly one of: Plan & organise, Explore & profile, Structure & model, Validate, Clean,
   Protect privacy, Analyse, Review & assure, Report & publish, Delivery,
   Docs & diagrams, Bids & proposals, Marketing, Research & discovery, Governance & risk, Operate & support,
-  Authoring skills.
+  Business analysis & reporting, Authoring skills.
 - `metadata.origin`, in double quotes, names the source skills, or says "New in this library". No
   person's name.
 

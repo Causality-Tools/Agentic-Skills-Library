@@ -53,6 +53,7 @@ metadata:
   - `Research & discovery`
   - `Governance & risk`
   - `Operate & support`
+  - `Business analysis & reporting`
   - `Authoring skills`
 <!-- categories:end -->
 
@@ -192,6 +193,12 @@ evidence/                the approved answer library, shared by every bid: one f
 
 - **Marketing pages** carry only claims that are in the claims register, a wiki page named `Claims-and-Proof`
   (`id`, claim, proof, source, approved by, date).
+- **A client report** is a Markdown draft copied from its skill's template, a source tag on every line, then a
+  Word document built from it by `plain-report`. The template fixes the headings, their order, the columns and
+  the word budgets; a draft never changes them. A client copy cites only sources whose audience is `client`:
+  nothing from an internal meeting or note without the project manager's named yes. The work is shown by facts
+  (who, what, when, how many), never by praise. Every request the client makes stays in the running log until
+  it is closed. Claude drafts; the project manager sends.
 - **Where the rest lives.** Each area has one folder in the project folder, outside any public repository or wiki.
   Each skill's Outputs gives its files and columns.
 
@@ -206,6 +213,8 @@ evidence/                the approved answer library, shared by every bid: one f
 | `operations/` | `incidents/<yyyy-mm-dd-name>/`, `runbooks/<task>.md`, `roles.txt`, `support/` with one folder per batch | incident-review, runbook, support-triage |
 | `bids/` | beside each bid: `outcomes.csv`, `reasons.csv`, `win-rates.csv`; in a bid, `win-loss.md` and `pricing/` | win-loss-review, pricing-notes |
 | `launches/<release>/`, `stories/<customer>/`, `marketing/` | an announcement, a customer story, the content calendar | launch-announcement, case-study, content-calendar |
+| `project/` | people, the running log (actions, decisions, asks), meetings with their transcripts and follow-ups, weekly updates, timebox reviews | meeting-follow-up, weekly-update, timebox-review, plain-report |
+| `analysis/` | business context and objectives, stakeholders and engagement, the requirements list, models, the business case, workshops, business analysis reports | business-context, stakeholder-analysis, requirements-list, business-modelling, business-case, facilitated-workshop, ba-report |
 
 - **Habits every area shares.** Material as received goes in a `received/` folder with a `received.csv` of
   fingerprints (`file,bytes,sha256,recorded_on`) and is never changed. Each area keeps a `decisions.md`: dated

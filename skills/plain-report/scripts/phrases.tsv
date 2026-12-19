@@ -1,0 +1,156 @@
+# Phrases a report to a client never uses. One a line: kind, where (all = prose and table cells; prose = prose
+# only), the pattern (a regular expression, matched as whole words, any case), and what to write instead.
+# Kinds: ai (a habit of machine-written text), filler (says nothing), reproach (reads as a telling-off),
+# praise (praise of ourselves: give the fact instead), hedge, intensifier, jargon.
+# A project adds its own in style.json ("avoid"); this file is the same in every project.
+ai	all	delv(e|es|ed|ing)	look at, check
+ai	all	tapestry	say what the parts are
+ai	all	testament to	say what it shows
+ai	all	multi-?faceted	say what the parts are
+ai	all	holistic(ally)?	whole, end to end
+ai	all	synerg(y|ies|istic)	say what each gains
+ai	all	seamless(ly)?	without a break, or leave out
+ai	all	robust(ly|ness)?	say what it withstands
+ai	all	leverag(e|es|ed|ing)	use
+ai	all	utili[sz](e|es|ed|ing|ation)	use
+ai	all	pivotal	say what depends on it
+ai	all	paramount	say what depends on it
+ai	all	crucial	say what depends on it
+ai	all	vital	say what depends on it
+ai	all	comprehensive	say what it covers
+ai	all	meticulous(ly)?	leave out
+ai	all	intricate	say what makes it hard
+ai	all	nuanced?	say what the difference is
+ai	all	navigat(e|es|ing) (the |these |this )?(complex|challeng|landscape|uncertain)\w*	say what was done
+ai	all	landscape	the market, the systems, the rules: name it
+ai	all	realm	area
+ai	all	embark(s|ed|ing)?	start
+ai	all	foster(s|ed|ing)?	build, help
+ai	all	bolster(s|ed|ing)?	strengthen, add to
+ai	all	underscor(e|es|ed|ing)	show
+ai	all	showcas(e|es|ed|ing)	show
+ai	all	streamlin(e|es|ed|ing)	say what was cut
+ai	all	empower(s|ed|ing|ment)?	let, allow
+ai	all	elevat(e|es|ing)	raise
+ai	all	unlock(s|ed|ing)?	allow, open
+ai	all	harness(es|ed|ing)?	use
+ai	all	game[- ]chang(er|ers|ing)	say what changes
+ai	all	cutting[- ]edge	new, or leave out
+ai	all	state[- ]of[- ]the[- ]art	current, or leave out
+ai	all	best[- ]in[- ]class	give the comparison and its source
+ai	all	world[- ]class	give the comparison and its source
+ai	all	transformative	say what changes
+ai	all	ever[- ](evolving|changing)	leave out
+ai	all	fast[- ]paced	leave out
+ai	all	in today's	leave out
+ai	all	plays? (a|an) (key|crucial|vital|pivotal|important|central) role	say what it does
+ai	all	(it is|it's) (important|worth) (to note|noting)	say it
+ai	all	worth noting	say it
+ai	all	notably	leave out
+ai	all	importantly	leave out
+ai	all	moreover	leave out, or start a new sentence
+ai	all	furthermore	leave out, or start a new sentence
+ai	all	additionally	also, or leave out
+ai	all	in conclusion	leave out
+ai	all	in summary	leave out
+ai	all	to summari[sz]e	leave out
+ai	all	ultimately	leave out
+ai	all	essentially	leave out
+ai	all	arguably	say it or leave it out
+ai	all	boast(s|ed|ing)?	has
+ai	all	(a )?myriad( of)?	give the number
+ai	all	plethora	give the number
+ai	all	commendable	give the fact
+ai	all	invaluable	say what it gave
+ai	all	noteworthy	leave out
+ai	all	rest assured	say what will happen and when
+ai	all	not only	say both plainly
+ai	all	not (just|merely|simply)\b.{1,80}?\bbut	say both plainly
+ai	all	(let's )?dive (into|deep)|deep[- ]dive	look at, review
+ai	all	unpack(s|ed|ing)?	explain
+ai	all	key takeaways?	what we found
+ai	all	it goes without saying	leave out
+ai	all	needless to say	leave out
+ai	all	whether (you're|you are)	leave out
+ai	all	this (ensures|highlights|underscores|demonstrates|reflects|showcases)	say what follows from what
+ai	all	serves? as (a|an|the)	is
+ai	all	stands? as (a|an|the)	is
+filler	all	i hope (this|you)	leave out
+filler	all	hope (you are|you're|this finds)	leave out
+filler	all	trust (you are|you're|this finds)	leave out
+filler	all	(i am|i'm|we are|we're) writing to	leave out
+filler	all	please find (attached|enclosed|below)	Attached:
+filler	all	let me know if	leave out
+filler	all	(please )?(do not|don't) hesitate	leave out
+filler	all	feel free to	leave out
+filler	all	happy to (help|discuss|answer|clarify|support)	leave out
+filler	all	hope (this|that) helps	leave out
+filler	all	looking forward to	leave out
+filler	all	thank you for your (patience|understanding|time)	thank someone for something specific, by name
+filler	all	in order to	to
+filler	all	at this (point|moment) in time	now
+filler	all	(going|moving) forward	from now on, or leave out
+filler	all	with (regard|respect) to	about
+filler	all	in terms of	leave out
+filler	all	a (number|range|variety) of	give the number
+filler	all	due to the fact that	because
+filler	all	the fact that	that
+filler	all	for your (information|reference|convenience)	leave out
+filler	all	(we|i) (just )?wanted to	leave out
+filler	all	kindly	please
+filler	all	successfully	leave out: done is done
+reproach	all	as per (my|our)	leave out
+reproach	all	per (my|our) (last|previous)	leave out
+reproach	all	as (previously )?(mentioned|discussed|stated|agreed|explained|noted|requested)	give the date it was agreed, or leave out
+reproach	all	(just )?to clarify|for clarity|to be clear	say it
+reproach	all	(friendly|gentle|quick) reminder|reminder that	say what is needed, by whom and when
+reproach	all	with (all )?due respect	leave out
+reproach	all	as you (know|are aware|will recall|may recall)	leave out
+reproach	all	you (may have )?(missed|overlooked|forgot|failed)	say what is still needed
+reproach	all	(still )?(waiting|awaiting) (for|on) (you|your)	say what is needed and by when
+reproach	all	unfortunately	give the fact and what happens next
+reproach	all	(apologi[sz]e|sorry) for (the|any) (delay|inconvenience)	give the new date
+reproach	all	obviously|clearly|of course	leave out
+praise	all	excellent|outstanding|fantastic|amazing|incredible|exceptional|superb|brilliant|stellar|impressive	give the fact that earns it
+praise	all	(great|good|significant|strong|tremendous|solid|substantial|steady) progress	give the number: done, of how many
+praise	all	great (work|job|news|success)	give the fact
+praise	all	hard[- ]?work(ing)?|work(ed|ing|s)? (really |very |so |extremely )?hard|tireless(ly)?	give what was done, by whom, by when
+praise	all	dedicat(ed|ion)	give what was done
+praise	all	passionate|proactive(ly)?	give what was done before it was asked
+praise	all	(we are|we're|we were|i am|i'm) (delighted|thrilled|excited|pleased|proud|happy) to	leave out
+praise	all	delighted|thrilled|exciting|excited	leave out
+praise	all	pleased to (report|confirm|share|announce|say)	leave out
+praise	all	proud	leave out
+praise	all	key (milestone|achievement)	name the milestone
+hedge	all	(we|i) (believe|feel|think)	say it, with its source
+hedge	all	hopefully	give the date and what it depends on
+hedge	all	(may|might|could) potentially|potentially	may, or say what it depends on
+hedge	all	somewhat|fairly|relatively	leave out, or give the number
+hedge	all	it (seems|appears) that	say it, with its source
+hedge	all	to (some|a certain) (extent|degree)	say how far
+hedge	all	in (some|many) (cases|ways)	say which
+hedge	all	perhaps	say it or ask it
+hedge	all	should hopefully|should be able to	will, by a date, or what it depends on
+intensifier	prose	very|really|extremely|highly|incredibly|truly|absolutely|totally|definitely|certainly|literally|basically|actually|hugely|massively|deeply	leave out: the fact carries the weight
+intensifier	prose	just	leave out
+intensifier	prose	quite	leave out
+jargon	all	reach(es|ed|ing)? out	contact, ask
+jargon	all	touch(ed|ing)? base	talk, meet
+jargon	all	circle back	come back to
+jargon	all	loop(ed|ing)? (in|you in)	include, copy in
+jargon	all	bandwidth	time, people
+jargon	all	low[- ]hanging fruit	quick, cheap changes: name them
+jargon	all	move the needle	say what changes
+jargon	all	paradigm	way, model
+jargon	all	value[- ]add(ed)?	say the value
+jargon	all	win[- ]win	say what each side gains
+jargon	all	learnings	lessons
+jargon	all	the ask	the request
+jargon	all	socialis(e|ed|ing)|socializ(e|ed|ing)	share
+jargon	all	operationali[sz](e|ed|ing)	put into use
+jargon	all	actionable	say the action
+jargon	all	impactful	say the effect
+jargon	all	cadence	how often
+jargon	all	north star	aim
+jargon	all	alignment|aligned on	agreement, agreed
+jargon	all	action items?	actions
