@@ -8,7 +8,8 @@ know the bidder, do not fill gaps kindly, and must be able to justify each score
 1. Read the question as the buyer wrote it in `received/`, with any guidance on what a good answer shows.
 2. List its parts before reading the answer. Do not read the drafter's plan first.
 3. Read the answer once, as a stranger. For each part: found, weak (mentioned without how or proof) or missing.
-4. Take the buyer's bands from the top down and stop at the first whose words are all true of the answer.
+4. Take the buyer's bands from the top down and stop at the first whose words are all true of the answer. If
+   none is, take the one that fits best and name the words that are not true.
    Quote those words. If the scale talks of "evidence", only marked, usable proof counts.
 5. Write the reason in one or two sentences an evaluator could say aloud.
 6. Write what is missing for the next band as a fact ("no response times are given"), never as new text.

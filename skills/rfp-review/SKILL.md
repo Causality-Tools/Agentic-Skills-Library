@@ -31,21 +31,24 @@ proof (`answer-library`); reviewing a data analysis, a report of findings or a m
 
 ## Steps
 
-1. **Fix what is under review.** Number the round `<n>`, one more than the last report in `review/`. Note the
-   rows covered and the date. Copy `assets/review-report.md` to `review/review-<n>.md` and fill it as you go.
+1. **Fix what is under review.** Number the round `<n>`, one more than the last round in `review/` or
+   `decisions.md`. Note the rows covered and the date. Copy `assets/review-report.md` to `review/review-<n>.md` and
+   fill it as you go.
 2. **Run the mechanical check.**
-   `python scripts/check_answers.py --in bids/<bid> --on <deadline date> --names <file> --out bids/<bid>/review`.
+   `python3 -I <skill folder>/scripts/check_answers.py --in bids/<bid> --on <deadline> --names <file> --out bids/<bid>/review`.
    Every line it prints is a finding. It cannot count pages, open attachments or judge an answer.
-3. **Go back to the buyer's documents**, not the team's summary of them. Read the evaluation rules and the
-   scale in `received/`. Compare the matrix with the source for every pass-fail row and for 5 other rows or
-   20%, whichever is more: the text, the limit, the weight, mandatory or not. Look for a requirement with no row.
-4. **Mandatory and pass-fail rows first.** Each is answered. Its statement is `comply`, `partly` or `do-not`,
-   and is true to its proof: a "comply" whose proof covers only part of the requirement is a finding. List
-   every `partly` and `do-not` for the signer, with what the buyer's rules say follows.
+3. **Go back to the buyer's documents**, not the team's summary of them. Read the evaluation rules and the scale in
+   `received/`. Compare the matrix with the source for every pass-fail row and for 5 other rows or 20% of all rows,
+   whichever is more: the text, the limit, the weight, mandatory or not. Look for a requirement with no row, such
+   as a terms clause with a deliverable or a time limit: a row accepting all terms does not cover it.
+4. **Mandatory and pass-fail rows first.** Each is answered. Its statement is `comply`, `partly` or `do-not`, and
+   is true to its proof: a "comply" whose proof covers only part of the requirement, or only a promise, is a
+   finding. List every `partly` and `do-not` for the signer, with what the buyer's rules say follows.
 5. **Score each scored answer as the evaluator would**, on the buyer's published scale. List the parts of the
-   question. Mark each part found, weak or missing in the answer. Give the band whose words fit, quote those
-   words, and say why. Say what is missing for the next band: an observation, not a rewrite. Write
-   `review/scores-<n>.csv` and the weighted total with its arithmetic.
+   question. Mark each part found, weak or missing in the answer. Give the band whose words fit, quote those words,
+   and say why. If no band's words are all true, give the one that fits best and name the words that do not. When a
+   pass-fail row fails, still score, labelled as scores if it is put right. Say what is missing for the next band:
+   an observation, not a rewrite. Write `review/scores-<n>.csv` and the weighted total with its arithmetic.
 6. **Check every claim.** For each marker open the item or the supplied document. The sentence says no more than
    the item: the same figure, period, scope and unit, within its limits on use. A sentence that states a fact
    with no marker is a finding. A customer is named only as its item allows.
@@ -53,7 +56,8 @@ proof (`answer-library`); reviewing a data analysis, a report of findings or a m
    or between an answer and a form, the pricing notes or the terms being accepted. Read rows that overlap side
    by side. Check each win theme in `decisions.md` is used in the same words, and that the words are the buyer's.
 8. **Check the pack**: each attachment opens, is the type and name the buyer asked for, and is within its page
-   limit by eye. Forms are complete, and signed by a person. Nothing the buyer said not to send is included.
+   limit by eye. A buyer's form sent back unchanged is not filled in. Forms are complete, and signed by a person.
+   Nothing the buyer said not to send is included.
 9. **Fill the submission checklist** from the buyer's submission rules and rule-out conditions, each with its
    `ref`: done, not done, or for a person. Include the deadline in the team's time zone and who will upload.
 10. **Give the verdict**: `ready`, `ready with caveats` (listed; they go to the signer) or `not ready` (what
@@ -91,7 +95,7 @@ All in `bids/<bid>/review/`.
 ## Stop and ask
 
 - The reviewer drafted the answers.
-- The script reports more than 10 blockers: report them and let the owners rework before scoring.
+- The script reports more than 10 blockers: report them, and score only if the owner asks for scores anyway.
 - The buyer published no scale or criteria: ask whether to review for completeness and proof only.
 - 1 or more sampled rows of the matrix disagree with the buyer's documents: intake must be redone first.
 - Fewer than 2 working days remain: review mandatory rows and the pack first, and say what was not reviewed.

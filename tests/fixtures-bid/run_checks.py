@@ -129,7 +129,8 @@ def answers(work):
     root, bid = project(work, "answers-worked")
     want = TRUTH["worked"]["rows_with_a_blocker_at_the_deadline"]
     case("answers as worked: every gap and risk is a blocker", ANSWERS, args + ["--out", f"{BID}/review"], root, 1, unchanged=[f"{BID}/received", "evidence", f"{BID}/answers"],
-         has=[f"blocker: {i}: " for i in want] + ["E-008 review_by 2027-01-31", "blocker: R-03: mandatory, and the answer does not comply", f"blockers: {len(want)}, major: 1"],
+         has=[f"blocker: {i}: " for i in want] + ["E-008 review_by 2027-01-31", "blocker: R-03: mandatory, and the answer does not comply",
+              "blocker: FT1: an attachment is the buyer's own file, unchanged", f"blockers: {len(want) + 1}, major: 1"],
          lacks=[f"blocker: {i}: " for i in TRUTH["worked"]["rows_with_no_finding"]])
     root, bid = project(work, "answers-clean", clean=True)
     case("answers, clean rows only: nothing found", ANSWERS, args, root, 0, has=["blockers: 0, major: 0, notes: 0", "names searched for: 0"], unchanged=[BID, "evidence"])

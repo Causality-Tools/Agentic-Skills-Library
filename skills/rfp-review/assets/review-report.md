@@ -12,7 +12,7 @@ Proof judged at the submission deadline: <ISO time with offset>. A draft until s
 | | Count |
 |---|---|
 | Rows in the matrix (not withdrawn) | |
-| Mandatory rows answered and compliant, with proof | <n of n> |
+| Mandatory rows answered and compliant, with proof, ready to send (signed, in the format asked) | <n of n> |
 | Pass-fail rows at `comply` with proof | <n of n> |
 | Blockers / major / notes from the script | |
 | Findings from reading: blocker / major / minor | |

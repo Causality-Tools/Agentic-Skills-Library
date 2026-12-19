@@ -140,6 +140,7 @@
  },
  "worked": {
   "about": "worked/ is the bid folder after the four skills were followed once (without received/, which run_checks.py rebuilds from buyer/). Its decisions are test stand-ins, not approvals.",
+  "attachment_still_blank": "FT1 attaches the buyer's workbook unchanged, so it has two blockers: its open gap and an attachment not filled in.",
   "matrix_rows": 22,
   "rows_with_a_blocker_at_the_deadline": [
    "PF1",

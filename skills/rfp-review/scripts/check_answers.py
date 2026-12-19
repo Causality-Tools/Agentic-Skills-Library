@@ -14,7 +14,8 @@ the words or characters under "## Answer" are within the limit (markers such as 
 and tables are); a requirement or pass-fail row states comply, partly or do-not; every [E-...] marker is an item
 that exists, is approved, names its approver and is inside its review date; every [S-...] marker is in
 supplied/index.csv; the matrix's evidence column matches the markers; a paragraph with a figure has a marker;
-no placeholder text or listed name is left in; each file under attach is there; a declaration or form is signed.
+no placeholder text or listed name is left in; each file under attach is there and is not a buyer's file
+unchanged; a declaration or form is signed.
 It also checks received/ against received.csv and lists answer files that have no row.
 It cannot count pages, read an attachment or judge an answer: those are the reviewer's.
 Standard library only. Exit 0 no blockers, 1 blockers found, 2 could not run. Running twice gives the same result.
@@ -95,6 +96,8 @@ def main():
         path = library / item.get("file", "")
         if not path.is_file() or not parts(path)[0].get("approved_by"): add("blocker", row_id, "cites evidence with no approver recorded", m)
 
+    received = bid / "received"
+    blank = {sha256(p) for p in received.rglob("*") if p.is_file()} if received.is_dir() else set()
     answered = 0
     for r in rows:
         i, must = r["id"], r["mandatory"] in ("yes", "pass-fail")
@@ -103,6 +106,7 @@ def main():
         attach = [x.strip() for x in head.get("attach", "").split(";") if x.strip()]
         for x in attach:
             if not (bid / x).is_file() or (bid / x).stat().st_size == 0: add("blocker", i, "an attachment is not there or is empty", x)
+            elif sha256(bid / x) in blank: add("blocker", i, "an attachment is the buyer's own file, unchanged: not filled in", x)
         waiting = {"open": "not drafted yet", "gap": "a gap is still open"}.get(r["status"], "")
         if not answer and not attach:
             add("blocker" if must else "major", i, "no answer" if path.is_file() else "no answer file", waiting); continue
