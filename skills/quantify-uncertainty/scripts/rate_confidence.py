@@ -12,13 +12,14 @@ a table that differ from "columns" (and "reason": the column that states why a f
 thresholds stay the same for every table. Rate each table into its own folder: --out outputs/quantify-uncertainty/<name>.
 
 --check validates the config and the table and prints the rule in words; it rates nothing and needs no confirmation.
-The full run refuses unless the config has "confirmed": true. Writes confidence.csv (the input rows plus half_width,
-rating, reason), confidence_rule.md and commands.json (the arguments that made them).
+The full run refuses unless the config has "confirmed": true, and refuses a confirmed_by that is a test or stand-in.
+Writes confidence.csv (the input rows plus half_width, rating, reason), confidence_rule.md and commands.json (the
+arguments that made them).
 Stop rule (SKILL.md, Stop and ask): mostly-low, when more than half the rated figures rate Low. Fired, it ends the run with
 its name on the first line, unless a person listed it under "accept" in the config.
 Exit 0 done, 1 stopped by a rule (nothing written), 2 could not run.
 """
-import argparse, contextlib, io, json, os, pathlib, shlex, sys
+import argparse, contextlib, io, json, os, pathlib, re, shlex, sys
 
 try:
     import numpy as np, pandas as pd
@@ -113,6 +114,9 @@ def main():
         sys.exit(0)
     if cfg.get("confirmed") is not True:
         print('the rule is not confirmed: a person sets "confirmed": true in the config before any figure is rated. Use --check to see the rule.')
+        sys.exit(2)
+    if re.search(r"(?<![\w-])(stand-in|test)(?![\w-])", str(cfg.get("confirmed_by") or ""), re.I):
+        print(f"the rule was confirmed by '{cfg['confirmed_by']}': a test or stand-in is never a person's yes. Nothing was rated.")
         sys.exit(2)
     est, lo, hi = (pd.to_numeric(df[col[k]], errors="coerce") for k in ("estimate", "lower", "upper"))
     half = (hi - lo) / 2; rel = cfg["width_scale"] == "relative"

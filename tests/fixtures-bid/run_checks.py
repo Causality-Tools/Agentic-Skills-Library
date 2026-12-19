@@ -147,6 +147,8 @@ def answers(work):
         "a vague compliance statement": (put("R-02", r"^compliance: comply", "compliance: noted"), "R-02: no clear compliance statement", []),
         "a figure with no marker": (put("Q1", r"^### Timetable", "### Timetable\n\nWe have completed 40 projects of this kind."), "Q1: a paragraph holds a figure and no evidence marker", []),
         "another buyer's name": (lambda r, b: (sub(b / "answers/R-01.md", r"Comply\. ", "Comply. As agreed with Otherplace Water Board. "), (r / "names.txt").write_text("Otherplace Water Board\n")), "R-01: a listed name is in the answer", ["--names", "names.txt"]),
+        "a declaration signed by a stand-in": (lambda r, b: (rewrite(b / "matrix.csv", lambda rows: [x.update(kind="declaration") for x in rows if x["id"] == "R-01"]), sub(b / "answers/R-01.md", r"^signed_by:.*$", "signed_by: TEST STAND-IN")), "R-01: signed by a test or stand-in", []),
+        "evidence approved by a stand-in": (lambda r, b: sub(next((r / "evidence").glob("E-002-*.md")), r"^approved_by:.*$", "approved_by: Test stand-in"), "Q1: cites evidence approved by a test or stand-in", []),
         "a buyer's document changed": (lambda r, b: (b / "received/terms-and-conditions.md").write_text("changed"), "received: a buyer's document changed or is gone", []),
     }
     for name, (damage, expect, extra) in breaks.items():

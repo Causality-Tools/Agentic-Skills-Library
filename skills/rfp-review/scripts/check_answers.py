@@ -12,10 +12,10 @@ It reads only. For each row of matrix.csv that is not withdrawn it checks answer
 the row is not still open or a gap;
 the words or characters under "## Answer" are within the limit (markers such as [E-004] are not counted, headings
 and tables are); a requirement or pass-fail row states comply, partly or do-not; every [E-...] marker is an item
-that exists, is approved, names its approver and is inside its review date; every [S-...] marker is in
+that exists, is approved, names its approver (never a test or stand-in) and is inside its review date; every [S-...] marker is in
 supplied/index.csv; the matrix's evidence column matches the markers; a paragraph with a figure has a marker;
 no placeholder text or listed name is left in; each file under attach is there and is not a buyer's file
-unchanged; a declaration or form is signed.
+unchanged; a declaration or form is signed, and not by a test or stand-in.
 It also checks received/ against received.csv and lists answer files that have no row.
 It cannot count pages, read an attachment or judge an answer: those are the reviewer's.
 Standard library only. Exit 0 no blockers, 1 blockers found, 2 could not run. Running twice gives the same result.
@@ -25,6 +25,7 @@ from pathlib import Path
 
 COLUMNS = ["id", "section", "ref", "text", "kind", "mandatory", "weight", "limit", "owner", "status", "answer_file", "evidence", "notes"]
 MARKER = re.compile(r"\[([ES]-[0-9]+)\]")
+STANDIN = re.compile(r"(?<![\w-])(stand-in|test)(?![\w-])", re.I)   # a test or stand-in is never a person's yes
 PLACEHOLDER = re.compile(r"\bTBC\b|\bTBD\b|\bTODO\b|\bXX+\b|\?\?\?|\{\{|lorem ipsum|to be confirmed|\[insert[^\]]*\]|\[[^\]]*\b(?:name|date|client|customer|buyer|number)\b[^\]]*\]|<[^<>\n]{1,40}>", re.I)
 COMPLIANCE = ["comply", "partly", "do-not"]
 NEEDS_FILE, NEEDS_SIGNATURE = ("attachment", "form", "pricing"), ("declaration", "form")
@@ -94,7 +95,9 @@ def main():
         except ValueError: late = True
         if late: add("blocker", row_id, f"cites evidence past its review date at {on.isoformat()}", f"{m} review_by {item['review_by'] or 'blank'}")
         path = library / item.get("file", "")
-        if not path.is_file() or not parts(path)[0].get("approved_by"): add("blocker", row_id, "cites evidence with no approver recorded", m)
+        who = parts(path)[0].get("approved_by", "") if path.is_file() else ""
+        if not who: add("blocker", row_id, "cites evidence with no approver recorded", m)
+        elif STANDIN.search(who): add("blocker", row_id, "cites evidence approved by a test or stand-in, never a real approval", f"{m} {who}")
 
     received = bid / "received"
     blank = {sha256(p) for p in received.rglob("*") if p.is_file()} if received.is_dir() else set()
@@ -138,6 +141,7 @@ def main():
         for n in names:
             if n.lower() in plain.lower(): add("blocker", i, "a listed name is in the answer", n)
         if r["kind"] in NEEDS_SIGNATURE and not head.get("signed_by"): add("blocker", i, "awaits a person's signature")
+        elif r["kind"] in NEEDS_SIGNATURE and STANDIN.search(head["signed_by"]): add("blocker", i, "signed by a test or stand-in, never a real signature", head["signed_by"])
     known = {r["id"] for r in table(bid / "matrix.csv", COLUMNS)}
     for p in sorted((bid / "answers").glob("*.md")) if (bid / "answers").is_dir() else []:
         if p.stem not in known: add("major", p.stem, "an answer file with no row in the matrix")
