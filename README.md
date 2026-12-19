@@ -1,15 +1,23 @@
 # Agentic Skills Library
 
-Forty-six general-purpose skills for Claude Code, in fourteen categories, grouped here in six:
+Sixty-two general-purpose skills for Claude Code, in seventeen categories, grouped here in nine:
 
 - **Data** (30): from a request, through intake, cleaning and modelling, to analysis, review and a published result,
   written for any tabular data (orders, tickets, sensors, sites, staff).
+- **Delivery** (3): shaping requirements into backlog stories, taking a story from agreed to built, and release
+  notes from what shipped.
 - **Docs & diagrams** (6): setting up a living wiki for a workspace, keeping it true, auditing it, recording
   decisions, and drawing diagrams as editable files.
-- **Bids & proposals** (4): taking in a request for proposal, keeping a library of approved answers and proof,
-  answering, and reviewing before submission.
-- **Marketing** (3): a marketing wiki whose every claim has proof, positioning and messages, and customer stories.
-- **Delivery** (1): taking a backlog story from agreed to built.
+- **Bids & proposals** (6): taking in a request for proposal, keeping a library of approved answers and proof,
+  answering, reviewing before submission, the cost notes behind a price, and learning from a win or a loss.
+- **Marketing** (5): a marketing wiki whose every claim has proof, positioning and messages, customer stories,
+  release announcements and a content calendar.
+- **Research & discovery** (4): interviews and what they found, desk research from published sources, a sourced
+  comparison with named alternatives, and requirements traced to the evidence behind them.
+- **Governance & risk** (3): a risk register on a confirmed scale, checking a document or process against a policy,
+  and a privacy impact assessment.
+- **Operate & support** (3): an incident review with a sourced timeline and no blame, runbooks tried before they are
+  trusted, and sorting a batch of support tickets.
 - **Authoring skills** (2): writing a skill to the house rules, and grading one.
 
 Each skill is a folder holding a `SKILL.md`, and often scripts, reference notes and templates.
@@ -34,6 +42,10 @@ Every skill keeps the same house rules ([CONVENTIONS.md](CONVENTIONS.md)); for d
 
 A project's data flows down the catalogue below, and `data-pipeline` runs the stages in order with a gate a person
 approves between them. Each skill also works alone and names the skill to use next.
+
+The other areas keep the same habits: material is kept as it was received, with its fingerprints; every yes is
+recorded with the person's name, the day and their words, never a role alone or a test stand-in; and names the work
+does not need on its face stay in a private folder.
 
 ## Use it
 
@@ -130,6 +142,8 @@ else is installed, and no script contacts anything.
 
 | Skill | Answers | Scripts |
 | --- | --- | --- |
+| [`backlog-shaping`](skills/backlog-shaping/SKILL.md) | What exactly will the team build, in stories small enough to finish and clear enough to test, and does every requirement have one? |  |
+| [`release-notes`](skills/release-notes/SKILL.md) | What changed in this version for the people who use it, what must they do about it, and can every line be shown? |  |
 | [`story-delivery`](skills/story-delivery/SKILL.md) | What is the next story, and how do I take it from agreed to built, checked, recorded and committed? |  |
 
 ### Docs & diagrams
@@ -148,17 +162,46 @@ else is installed, and no script contacts anything.
 | Skill | Answers | Scripts |
 | --- | --- | --- |
 | [`answer-library`](skills/answer-library/SKILL.md) | What can we truthfully say about ourselves, where is the proof, and who approved it? | 1 |
+| [`pricing-notes`](skills/pricing-notes/SKILL.md) | What will this bid cost us to deliver as written, on what assumptions, and does the pricing say the same as the answers? | 1 |
 | [`rfp-answer`](skills/rfp-answer/SKILL.md) | What do we say to each question, in the buyer's terms, that we can prove? |  |
 | [`rfp-intake`](skills/rfp-intake/SKILL.md) | What exactly is the buyer asking for, by when, how will it be scored, and should we bid? | 1 |
 | [`rfp-review`](skills/rfp-review/SKILL.md) | If the buyer scored this today, what would it get, and is it safe to submit? | 1 |
+| [`win-loss-review`](skills/win-loss-review/SKILL.md) | Why did we win or lose, by what proof, and what do we keep or change next time? | 1 |
 
 ### Marketing
 
 | Skill | Answers | Scripts |
 | --- | --- | --- |
 | [`case-study`](skills/case-study/SKILL.md) | What happened for this customer, what proves it, and what have they agreed we may say? |  |
+| [`content-calendar`](skills/content-calendar/SKILL.md) | What do we publish, for whom, carrying which message, on which day, and is it on track? | 1 |
+| [`launch-announcement`](skills/launch-announcement/SKILL.md) | What do we tell this audience about this release, on each channel, that we can prove and may say? | 1 |
 | [`marketing-wiki`](skills/marketing-wiki/SKILL.md) | What may we say about this product, to whom, and what proves each thing we say? | 1 |
 | [`positioning-messaging`](skills/positioning-messaging/SKILL.md) | For whom is this product the obvious choice, against what, and what do we say that we can prove? |  |
+
+### Research & discovery
+
+| Skill | Answers | Scripts |
+| --- | --- | --- |
+| [`competitor-scan`](skills/competitor-scan/SKILL.md) | On the things that matter to the buyer, where does each named alternative stand today, what proves it, and what does that mean for us? | 1 |
+| [`desk-research`](skills/desk-research/SKILL.md) | What do the sources we can open say about this question, how far can we trust it, and what do they not say? | 1 |
+| [`requirements-discovery`](skills/requirements-discovery/SKILL.md) | What do the people we serve need, what must be true to meet it, what is that based on, and which matters most? | 1 |
+| [`user-interviews`](skills/user-interviews/SKILL.md) | What did the people we spoke to actually do and say, how many of them, and what does that let us claim? | 1 |
+
+### Governance & risk
+
+| Skill | Answers | Scripts |
+| --- | --- | --- |
+| [`policy-check`](skills/policy-check/SKILL.md) | Clause by clause, does this follow the policy, what shows it, and what is missing? | 1 |
+| [`privacy-impact`](skills/privacy-impact/SKILL.md) | What personal data does this use, what could it do to the people it is about, and what is still open before someone signs? | 1 |
+| [`risk-register`](skills/risk-register/SKILL.md) | What could go wrong, how bad would it be, who is watching it, and what is being done? | 1 |
+
+### Operate & support
+
+| Skill | Answers | Scripts |
+| --- | --- | --- |
+| [`incident-review`](skills/incident-review/SKILL.md) | What happened, to whom and for how long, how did the system let it happen, and what will we change? | 1 |
+| [`runbook`](skills/runbook/SKILL.md) | Can someone who has never done this task do it safely from this page, and stop at the right moment? | 1 |
+| [`support-triage`](skills/support-triage/SKILL.md) | What is in this queue, how bad is each ticket, who owns it, and what needs a person now? | 1 |
 
 ### Authoring skills
 
