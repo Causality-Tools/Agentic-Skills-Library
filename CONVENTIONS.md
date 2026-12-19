@@ -156,7 +156,7 @@ private/             keys and lookups; never committed, never published
 
 ## 6. Skills that write documents
 
-Wikis, diagrams, bids and marketing. These add to section 4.
+Wikis, diagrams, bids, marketing, research, governance, delivery and operations. These add to section 4.
 
 - **Sources and claims.** A document skill keeps a register of what it relied on: each claim, where it came from,
   who approved it and when. A claim about what a product does is checked against the product's own code or pages.
@@ -173,7 +173,7 @@ Wikis, diagrams, bids and marketing. These add to section 4.
 
 ```
 bids/<bid>/received/     the buyer's documents exactly as received; never changed
-bids/<bid>/received.csv  each received file's fingerprint (file,sha256,bytes,received_on)
+bids/<bid>/received.csv  each received file's fingerprint (file,bytes,sha256,recorded_on)
 bids/<bid>/intake.md     what came, dates, how to submit, how it is evaluated, what would rule the bid out
 bids/<bid>/matrix.csv    one row per requirement or question: id,section,ref,text,kind,mandatory,weight,limit,owner,status,answer_file,evidence,notes
 bids/<bid>/supplied/     documents written for this bid by their owners, ids S-01, S-02, with index.csv
@@ -191,6 +191,27 @@ evidence/                the approved answer library, shared by every bid: one f
 
 - **Marketing pages** carry only claims that are in the claims register, a wiki page named `Claims-and-Proof`
   (`id`, claim, proof, source, approved by, date).
+- **Where the rest lives.** Each area has one folder in the project folder, outside any public repository or wiki.
+  Each skill's Outputs gives its files and columns.
+
+| Folder | What | Skills |
+|---|---|---|
+| `research/<study>/` | one study by one method: plan, findings, decisions; interviews add a guide, participants and quotes, desk research its sources | user-interviews, desk-research |
+| `research/competitors/<scan>/` | the alternatives, agreed criteria, sources and the comparison | competitor-scan |
+| `research/requirements/<topic>/` | evidence, needs and requirements: the traceability table | requirements-discovery |
+| `shaping/<name>/` | requirements, the proposal and decisions, before stories enter the backlog | backlog-shaping |
+| `release-notes/<version>/` | sources, the draft and decisions; the approved entry goes where the project keeps its notes | release-notes |
+| `governance/` | the risk register and its scale; `policy-checks/<check>/`; `privacy-impact/<system>/`; `decisions.md` | risk-register, policy-check, privacy-impact |
+| `operations/` | `incidents/<yyyy-mm-dd-name>/`, `runbooks/<task>.md`, `roles.txt`, `support/` with one folder per batch | incident-review, runbook, support-triage |
+| `bids/` | beside each bid: `outcomes.csv`, `reasons.csv`, `win-rates.csv`; in a bid, `win-loss.md` and `pricing/` | win-loss-review, pricing-notes |
+| `launches/<release>/`, `stories/<customer>/`, `marketing/` | an announcement, a customer story, the content calendar | launch-announcement, case-study, content-calendar |
+
+- **Habits every area shares.** Material as received goes in a `received/` folder with a `received.csv` of
+  fingerprints (`file,bytes,sha256,recorded_on`) and is never changed. Each area keeps a `decisions.md`: dated
+  approvals, sign-offs and withdrawals, with who gave them and in what words. Names of people the work does not
+  need on its face (interviewees, rosters, trial records, customers who may not be named) go in `private/`. Nothing
+  in a register is deleted: it is closed, and a changed rating has a history line with its reason. Drafts carry
+  source and claim ids; the copy a person publishes has them taken out.
 
 ## 7. Scripts
 
@@ -207,7 +228,7 @@ data in front of it, to the same output contract.
 - Exit 0 done, 1 done with blockers found or stopped by a rule, 2 could not run. A rule that stops a run prints
   `STOP <rule>: <why>` as its first line and writes nothing; a person who wants to go on adds the rule's name to
   `"accept"` in the skill's config. The last lines printed are a short summary: counts only.
-- Refuses to write inside `data/raw/` or a bid's `received/`. Running twice gives the same result.
+- Refuses to write inside `data/raw/` or any `received/` folder. Running twice gives the same result.
 - Short and readable: aim for under 250 lines. No network, no shell calls. Tested on invented material before it is
   added (for data, `tests/fixtures/`).
 
