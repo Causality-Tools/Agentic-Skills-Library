@@ -5,8 +5,14 @@ Prints one line per problem and a count; exit 1 if any skill fails.
 import pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-CATEGORIES = ["Plan & organise", "Explore & profile", "Structure & model", "Validate", "Clean", "Protect privacy",
-              "Analyse", "Review & assure", "Report & publish", "Delivery", "Authoring skills"]
+def categories():
+    """The one home of the category list: the marked block in CONVENTIONS.md."""
+    t = (ROOT / "CONVENTIONS.md").read_text(encoding="utf-8")
+    block = t[t.index("<!-- categories:start -->"):t.index("<!-- categories:end -->")]
+    return re.findall(r"^\s*- `([^`]+)`", block, re.M)
+
+
+CATEGORIES = categories()
 SECTIONS = ["## When to use", "## Needs", "## Steps", "## Outputs", "## Rules", "## Stop and ask", "## Next"]
 # Field words from the sources that a general-purpose skill must not carry (origin lines are exempt).
 FIELD = r"\b(outbreak|epidemi\w*|linelist|line list|pathogen|infect\w*|vaccin\w*|sitrep|case fatality|cfr|serosurvey|incubation|go\.data|hackathon|scenario [ab])\b"
@@ -75,6 +81,15 @@ def main():
         bad = check(d)
         failed += bool(bad)
         print(f"{'FAIL' if bad else 'ok  '} {d.name}" + "".join(f"\n       - {b}" for b in bad))
+    if not sys.argv[1:]:
+        for rel in ("skills/skill-author/references/house-rules.md", "skills/skill-author/assets/SKILL-template.md",
+                    "skills/skill-review/scripts/check_skill.py"):
+            f = ROOT / rel
+            t = re.sub(r"\s+", " ", f.read_text(encoding="utf-8")) if f.is_file() else ""
+            missing = [c for c in CATEGORIES if c not in t]
+            if missing:
+                failed += 1
+                print(f"FAIL {rel}\n       - its copy of the category list lacks: {', '.join(missing)}")
     print(f"{len(skills)} skills, {failed} FAIL")
     sys.exit(1 if failed else 0)
 

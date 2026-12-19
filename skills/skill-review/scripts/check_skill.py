@@ -17,7 +17,8 @@ import argparse, csv, json, pathlib, re, sys
 
 DEFAULTS = {
     "categories": ["Plan & organise", "Explore & profile", "Structure & model", "Validate", "Clean",
-                   "Protect privacy", "Analyse", "Review & assure", "Report & publish", "Delivery", "Authoring skills"],
+                   "Protect privacy", "Analyse", "Review & assure", "Report & publish", "Delivery",
+                   "Docs & diagrams", "Bids & proposals", "Marketing", "Authoring skills"],
     "sections": ["## When to use", "## Needs", "## Steps", "## Outputs", "## Rules", "## Stop and ask", "## Next"],
     "forbid": [], "known": [],
     "max_skill_bytes": 8192, "max_reference_bytes": 10240, "max_description": 600,

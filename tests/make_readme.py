@@ -11,10 +11,14 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-ORDER = [
-    "Plan & organise", "Explore & profile", "Structure & model", "Validate", "Clean", "Protect privacy",
-    "Analyse", "Review & assure", "Report & publish", "Delivery", "Authoring skills",
-]
+def order() -> list[str]:
+    """The category list, from its one home in CONVENTIONS.md."""
+    t = (ROOT / "CONVENTIONS.md").read_text(encoding="utf-8")
+    block = t[t.index("<!-- categories:start -->"):t.index("<!-- categories:end -->")]
+    return re.findall(r"^\s*- `([^`]+)`", block, re.M)
+
+
+ORDER = order()
 START, END = "<!-- catalogue:start -->", "<!-- catalogue:end -->"
 
 
