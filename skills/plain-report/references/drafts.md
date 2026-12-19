@@ -72,5 +72,12 @@ project/log/                actions.csv, decisions.csv, asks.csv
 project/received/           transcripts, exports and documents as received, with received.csv; never changed
 project/meetings/<date-name>/   transcript.csv, the follow-up draft, sources.csv, the .docx
 project/updates/<date>/     the weekly update: draft, sources.csv, facts.csv, the .docx
-analysis/                   the business analysis skills' work and reports
+project/timeboxes/<name>/   a timebox's plan, exports and review
+analysis/context/           objectives and the business context
+analysis/stakeholders/      stakeholders, contacts, responsibilities, the engagement plan
+analysis/requirements/      the requirements list, its baselines and changes
+analysis/models/<name>/     processes now and to be, their gaps
+analysis/business-case/     options, costs, benefits, the appraisal
+analysis/workshops/<date-name>/   a workshop's plan and record
+analysis/reports/<date>/    the business analysis report
 ```

@@ -13,9 +13,11 @@ Rules (BLOCKER unless marked note):
   untagged  a paragraph, list item or table row with no tag ("None" lines need none)
   unknown   a tag that names no source, or a transcript line past the transcript's end
   audience  a client document that cites an internal source
-  number    a number in the line that is not in the cited sources (transcripts are not compared: note)
+  number    a number not in the cited sources; a note only when a transcript is cited too (transcripts are
+            not compared)
   log-row   a row whose Ref is a log id but whose owner, due date or status differs from the log
-  name      a name in an Owner, Agreed by, Decided by, Asked by, Who or Our owner column not in people.csv
+  name      a name in an Owner, Agreed by, Decided by, Asked by, Accepted by, Who or Our owner column not in
+            people.csv
 Exit 0 no blockers, 1 blockers, 2 could not run. The last line gives counts.
 """
 import argparse, csv, pathlib, re, sys
@@ -26,7 +28,7 @@ MON = r"(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(
 DATES = re.compile(r"\b\d{1,2}(?:st|nd|rd|th)?(?:\s*(?:to|-|–)\s*\d{1,2}(?:st|nd|rd|th)?)?\s+" + MON + r"(?:\s+\d{4})?\b|\b"
                    + MON + r"\s+\d{4}\b|\b\d{4}-\d{2}-\d{2}\b|\b\d{1,2}:\d{2}\b")
 NUM = re.compile(r"(?<![\w.-])\d+(?:[.,]\d+)*%?")
-NAMECOLS = {"owner", "agreed by", "decided by", "asked by", "who", "our owner", "responsible", "accountable"}
+NAMECOLS = {"owner", "agreed by", "decided by", "asked by", "accepted by", "who", "our owner", "responsible", "accountable"}
 LOGFILES = (("actions.csv", "ACT"), ("decisions.csv", "DEC"), ("asks.csv", "ASK"))
 MONTHS = {m: i for i, m in enumerate("jan feb mar apr may jun jul aug sep oct nov dec".split(), 1)}
 
@@ -116,10 +118,11 @@ def main():
                     n, last = transcripts[p], int(m.group(3) or m.group(2))
                     if n is not None and not 1 <= int(m.group(2)) <= last <= n:
                         add("BLOCKER", "unknown", line, f"{t}: the transcript has lines 1 to {n}")
-        if cited and compare:
-            have = set().union(*(numbers(s["says"]) for s in cited))
-            missing = sorted(numbers(TAG.sub("", l)) - have)
-            if missing: add("BLOCKER", "number", line, f"{', '.join(missing)} not in {', '.join(tags)}")
+        others = [s for s in cited if s["kind"] != "meeting"]
+        if others:
+            missing = sorted(numbers(TAG.sub("", l)) - set().union(*(numbers(s["says"]) for s in others)))
+            if missing: add("BLOCKER" if compare else "note", "number", line, f"{', '.join(missing)} not in {', '.join(tags)}"
+                            + ("" if compare else ": read it against the meeting lines cited"))
         elif cited and numbers(TAG.sub("", l)):
             add("note", "number", line, "numbers from a meeting are not compared: read them against the lines cited")
         if kind == "row":
