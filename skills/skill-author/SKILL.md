@@ -28,21 +28,26 @@ never be reused, which belongs in the conversation.
 
 ## Steps
 
-1. **Interview first, in one message.** Ask: what is the task, and on what input? What does a good
-   result look like, and what does a bad one look like? How would someone ask for it, in their own
-   words (three ways)? What must never happen? What does a person have to decide or confirm? What
-   comes before and after? Do not write anything until these are answered.
+1. **Interview first, in one message.** Six questions: (a) what is the task, and on what input?
+   (b) what does a good result look like, and a bad one? (c) how would someone ask for it, in their
+   own words (three ways)? (d) what must never happen? (e) what does a person have to decide or
+   confirm? (f) what comes before and after? Write nothing until these are answered. Where a written
+   brief stands in for the person, take the answers from it and carry what it leaves open to step 9.
 2. **Look at the neighbours.** List the skills already in the folder with their descriptions. If one
    already does this job, improve that one. If one is close, write down the boundary in a sentence.
 3. **Name it, then describe it, before any body.** Name: lowercase words joined by hyphens, saying
    what it does (`clean-dates`), not who made it or for which project. Description: third person;
    what it does; `Use when ...` in the words from the interview; `Not for ... (use <skill>)` for
-   each close neighbour. Under 600 characters, one line, no colon followed by a space.
-4. **Test the description alone.** Write five requests that should fire it and three that should not
-   (one for each neighbour). Read only the descriptions in the folder and say which skill each
-   request would pick. Reword until all eight land. Show the person the name and description and
-   get a yes before going on.
-5. **Fill the template** `assets/SKILL-template.md`, section by section and in its order. Write what
+   each close neighbour. Under 600 characters, one line, no colon followed by a space. Where there
+   are more neighbours than fit, name the two or three closest here and the rest under "Not for".
+4. **Test the description alone.** Write five requests that should fire it, and one that should not
+   for each close neighbour, three at least. Read only the descriptions in the folder and say which
+   skill each request would pick. Reword until every one lands. Show the person the name and
+   description and get a yes before going on; with no person to ask, go on and mark both
+   "not yet approved" in step 9.
+5. **Fill the template**, section by section and in its order: `assets/SKILL-template.md` for a
+   skill that works on data, `assets/SKILL-template-document.md` for one that writes pages, diagrams,
+   answers or other documents. Write what
    to do, not what the skill "can" do. Steps look first and change second. Outputs name exact files
    and columns. Stop rules carry numbers. Take out every word, column name, place and example that
    belongs to one field or one dataset: keep the method and rename the idea.
@@ -60,7 +65,8 @@ never be reused, which belongs in the conversation.
    (`python <skill-review>/scripts/check_skill.py --in <skills folder> <name>`), or the project's own.
    Trim `SKILL.md` to 3 to 6 KB by moving detail into a reference.
 9. **Hand over.** Reply with the folder, the description, what was tested and how, what was left out
-   of the source and why, and what you are unsure of. The person decides whether it joins the library.
+   of the source and why, what the brief left open, whether a person approved the name and description,
+   and what you are unsure of. The person decides whether it joins the library.
 
 ## Outputs
 
@@ -79,8 +85,8 @@ When reshaping, the original skill is left where it was until the person removes
 
 ## Stop and ask
 
-- The interview leaves any of its 6 questions unanswered.
-- The description cannot be made to land all 8 test requests after 3 rewrites: the job is probably
+- The interview, or the brief standing in for it, leaves (a), (b) or (d) unanswered.
+- The description cannot be made to land every test request after 3 rewrites: the job is probably
   two skills, or one that exists already.
 - `SKILL.md` is still over 8 KB after moving detail out, or a script passes about 250 lines.
 - The only test data available is real.
