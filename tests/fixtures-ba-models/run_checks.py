@@ -129,7 +129,7 @@ def main():
     case(work, "stakeholders: an area with no responsible", lambda r: edit(r / rf, "Test access,Cy Sample,", "Test access,,"), STK, base, 1, ["no responsible"])
     case(work, "stakeholders: a judgement recorded by a stand-in", lambda r: edit(r / hf, "time (M-1:14),Ana Sample", "time (M-1:14),Stand-in Analyst"), STK, base, 1, ["'by' must be the name"])
     case(work, "stakeholders: a judgement recorded by 'test'", lambda r: edit(r / hf, "time (M-1:14),Ana Sample", "time (M-1:14),test"), STK, base, 1, ["'by' must be the name"])
-    case(work, "stakeholders: a judgement with no reason", lambda r: edit(r / hf, "said the new form would save her team time (M-1:14)", ""), STK, base, 1, ["no reason"])
+    case(work, "stakeholders: a judgement with no reason", lambda r: edit(r / hf, "said the new form would save their team time (M-1:14)", ""), STK, base, 1, ["no reason"])
     case(work, "stakeholders: a shorter timebox makes more overdue", None, STK, base + ["--timebox-days", "7"], 0, ["4 overdue", "overdue Fay Sample", "overdue Hal Sample"])
     case(work, "stakeholders: a group with no owner is a gap", lambda r: edit(r / sf, "Ivy Sample,Finance,", "Ivy Sample,Records,"), STK, base, 0,
          ["gap group 'Records' has no owner"], after=lambda r, o: [] if "legend_gap" in (r / ST / "owners.drawio").read_text() else ["owners picture lacks the no-owner key"])

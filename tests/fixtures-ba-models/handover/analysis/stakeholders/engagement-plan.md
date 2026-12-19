@@ -56,4 +56,4 @@ Each of the 4 stakeholder groups has a named owner on our side. 2 of 6 people ar
 
 | Who | For |
 |---|---|
-| Fay Sample | Brought 4 of her team to the claims workshop on 10 Dec {S-11} |
+| Fay Sample | Brought 4 of their team to the claims workshop on 10 Dec {S-11} |

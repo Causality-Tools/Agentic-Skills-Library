@@ -6,8 +6,9 @@ Front matter used: title (required), subtitle, date (YYYY-MM-DD), author, versio
 top and bottom of every page), page (a4 or letter; a4 unless set). Markdown read: '## ' and '### ' headings,
 paragraphs, '- ' and '1. ' lists, pipe tables, a picture ![caption](file.png or .jpg) on a line of its own
 (the caption is also its alt text), **bold**, *italic* and [text](https://link). Source tags {S-1} are taken
-out. A cell that says exactly Green, Amber or Red is shaded to match; the word stays. With --template the
-template's styles (fonts, colours, headings) are used; its headers, footers and logos are not.
+out. A cell that says exactly Green, Amber or Red (or On track, Met, At risk, Off track, Late) is shaded to match;
+the word stays. With --template the template's styles (fonts, colours, headings) are used; its headers, footers
+and logos are not.
 Running twice gives the same file, byte for byte.
 
 STOP leftover   the draft still holds a template marker, comment, TODO or <placeholder>: nothing is written.
@@ -21,6 +22,7 @@ TAG = re.compile(r"\s*\{[A-Z][A-Z0-9]*-[^{}]*\}")
 LEFT = re.compile(r"<!--|\bTODO\b|\bTBC\b|\bTBD\b|\[to supply\]|<[a-z][^<>\n]{0,40}>|\{[^{}]*\|[^{}]*\}|\(optional\)", re.I)
 INLINE = re.compile(r"\*\*(.+?)\*\*|\*(.+?)\*|\[([^\]]+)\]\((https?://[^)\s]+)\)")
 RAG = {"green": ("C6EFCE", "006100"), "amber": ("FFEB9C", "9C5700"), "red": ("FFC7CE", "9C0006")}
+RAG.update({"on track": RAG["green"], "met": RAG["green"], "at risk": RAG["amber"], "off track": RAG["red"], "late": RAG["red"]})
 W = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"'
 NS_DOC = (W + ' xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"'
           ' xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"')

@@ -1,7 +1,7 @@
 # Phrases a report to a client never uses. One a line: kind, where (all = prose and table cells; prose = prose
 # only), the pattern (a regular expression, matched as whole words, any case), and what to write instead.
 # Kinds: ai (a habit of machine-written text), filler (says nothing), reproach (reads as a telling-off),
-# praise (praise of ourselves: give the fact instead), hedge, intensifier, jargon.
+# praise (praise of ourselves: give the fact instead), hedge, intensifier, jargon, pronoun (a guessed he or she).
 # A project adds its own in style.json ("avoid"); this file is the same in every project.
 ai	all	delv(e|es|ed|ing)	look at, check
 ai	all	tapestry	say what the parts are
@@ -154,3 +154,4 @@ jargon	all	cadence	how often
 jargon	all	north star	aim
 jargon	all	alignment|aligned on	agreement, agreed
 jargon	all	action items?	actions
+pronoun	all	he|she|him|his|her|hers|himself|herself	the person's name, or they and their: never guess

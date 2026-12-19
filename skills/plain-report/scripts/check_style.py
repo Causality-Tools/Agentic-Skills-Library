@@ -15,7 +15,7 @@ Rules (BLOCKER unless marked note):
   columns     a table's columns differ from the template's, or a table where the template has none
   word        a cell outside its column's closed words
   budget      over a budget: prose words, a sentence, a cell, a table's rows, a list's items
-  phrase      a stock phrase (ai, filler, reproach, praise, hedge, intensifier, jargon) or one the project avoids
+  phrase      a stock phrase (ai, filler, reproach, praise, hedge, intensifier, jargon), a guessed he or she, or one the project avoids
   mark        a dash used as a pause, an emoji or tick, an exclamation mark, an ellipsis
   bold        bold inside a sentence (bold is only for a label that starts a line)
   open-close  an opening pleasantry or a closing offer

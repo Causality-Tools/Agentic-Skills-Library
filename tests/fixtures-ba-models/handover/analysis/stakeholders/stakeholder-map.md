@@ -27,7 +27,7 @@ Support is strongest in Operations and the sponsor office. Finance needs work fi
 
 | Name | Was | Now | Why |
 |---|---|---|---|
-| Fay Sample | Critic | Neutral | Said the new form would save her team time {STK-4, M-1:14} |
+| Fay Sample | Critic | Neutral | Said the new form would save their team time {STK-4, M-1:14} |
 
 ## Needs attention
 
