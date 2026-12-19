@@ -2,7 +2,7 @@
 name: <folder-name>
 description: <Third person. What it does, in one clause> - <what makes it safe or distinctive>. Use when <the words a request would use>. Not for <the nearby job> (use <sibling-skill>).
 metadata:
-  category: <one of - Plan & organise, Explore & profile, Structure & model, Validate, Clean, Protect privacy, Analyse, Review & assure, Report & publish, Delivery, Docs & diagrams, Bids & proposals, Marketing, Authoring skills>
+  category: <one of - Plan & organise, Explore & profile, Structure & model, Validate, Clean, Protect privacy, Analyse, Review & assure, Report & publish, Delivery, Docs & diagrams, Bids & proposals, Marketing, Research & discovery, Governance & risk, Operate & support, Authoring skills>
   version: "0.1"
   origin: "New in this library"
 ---

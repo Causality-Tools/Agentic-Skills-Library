@@ -50,6 +50,9 @@ metadata:
   - `Docs & diagrams`
   - `Bids & proposals`
   - `Marketing`
+  - `Research & discovery`
+  - `Governance & risk`
+  - `Operate & support`
   - `Authoring skills`
 <!-- categories:end -->
 
@@ -170,13 +173,21 @@ Wikis, diagrams, bids and marketing. These add to section 4.
 
 ```
 bids/<bid>/received/     the buyer's documents exactly as received; never changed
+bids/<bid>/received.csv  each received file's fingerprint (file,sha256,bytes,received_on)
+bids/<bid>/intake.md     what came, dates, how to submit, how it is evaluated, what would rule the bid out
 bids/<bid>/matrix.csv    one row per requirement or question: id,section,ref,text,kind,mandatory,weight,limit,owner,status,answer_file,evidence,notes
-bids/<bid>/answers/      one file per question, <id>.md
+bids/<bid>/supplied/     documents written for this bid by their owners, ids S-01, S-02, with index.csv
+bids/<bid>/answers/      one file per question, <id>.md; answers/files/ holds filled copies of the buyer's forms
 bids/<bid>/review/       review reports
 bids/<bid>/decisions.md  dated decisions and approvals, with who decided
 evidence/                the approved answer library, shared by every bid: one file per item, and index.csv
                          (id,title,kind,claim,source,owner,approved_on,review_by,status,file)
 ```
+
+- **Matrix values.** `mandatory` is `pass-fail`, `yes` or `no`. `limit` carries its unit (`300 words`, `2 pages`).
+  `evidence` lists item ids: at intake, the items that bear on the row; once drafted, the items the answer cites.
+- **An evidence item's file** opens with a header that holds what the index has no column for: its approver and,
+  for a customer's name, words or results, the permission with who gave it and when.
 
 - **Marketing pages** carry only claims that are in the claims register, a wiki page named `Claims-and-Proof`
   (`id`, claim, proof, source, approved by, date).
@@ -190,7 +201,8 @@ data in front of it, to the same output contract.
   If a package is missing the script says which, and exits 2.
 - `python scripts/<name>.py --in <path> --out <folder> [--config <file>] [--check]`, run from the skill's own
   folder or with the script's full path; data paths are relative to the project folder. `--check` writes a report
-  of what would change and changes no table and no log. A read-only script may leave out `--out`. An option that
+  of what would change and changes no table and no log. A read-only script may leave out `--out`. A checker
+  that is read-only by default names its one write instead (`--record`, `--mark-expired`). An option that
   changes a result is named in `SKILL.md` with how to choose it; the rest are listed in the script's first lines.
 - Exit 0 done, 1 done with blockers found or stopped by a rule, 2 could not run. A rule that stops a run prints
   `STOP <rule>: <why>` as its first line and writes nothing; a person who wants to go on adds the rule's name to

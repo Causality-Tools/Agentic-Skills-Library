@@ -49,7 +49,7 @@ def check(d):
     if "Use when" not in desc: bad.append("description has no 'Use when'")
     if len(desc) > 600: bad.append(f"description is {len(desc)} characters (limit 600)")
     if ": " in desc: bad.append("description has a colon followed by a space")
-    if fm.get("metadata.category") not in CATEGORIES: bad.append(f"category '{fm.get('metadata.category')}' is not one of the ten")
+    if fm.get("metadata.category") not in CATEGORIES: bad.append(f"category '{fm.get('metadata.category')}' is not one of the {len(CATEGORIES)} in CONVENTIONS")
     if not fm.get("metadata.origin"): bad.append("no metadata.origin")
     if not fm.get("metadata.version"): bad.append("no metadata.version")
     size = len(text.encode())
