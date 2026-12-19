@@ -1,0 +1,15 @@
+{
+  "columns": {"id": "<export column for the id>", "level": "<column for the item type>", "title": "<column>",
+              "parent": "<column>", "priority": "<column>", "state": "<column>", "effort": "<column>",
+              "objective": "<column holding O-1 style ids>", "acceptance": "<column>", "timebox": "<column, or delete>"},
+  "levels": {"<value for a requirement>": "requirement", "<value for an epic>": "epic", "<value for a story>": "story"},
+  "priorities": {"<value for Must>": "Must", "<value for Should>": "Should", "<value for Could>": "Could",
+                 "<value for Won't>": "Won't"},
+  "done_states": ["<state when built>"],
+  "accepted_states": ["<state when accepted>"],
+  "removed_states": ["<state when removed>"],
+  "confirmed": false,
+  "confirmed_by": "",
+  "confirmed_on": "",
+  "words": ""
+}
