@@ -1,0 +1,11 @@
+id,risk,action,owner,due,status,done_on
+M-001,R-001,Get finance sign-off for the renewal,Finance lead,2027-01-15,done,2027-01-14
+M-002,R-002,Ask the feed owner for the new format's date and a sample file,Technical lead,2027-02-28,open,
+M-003,R-003,Book the test environment for the two weeks before release,Delivery lead,2027-03-31,open,
+M-004,R-004,Pair a staff engineer with the contractor on the billing module,Technical lead,2027-04-15,open,
+M-005,R-005,Prepare the phase 2 funding paper for the board,Finance lead,2027-03-25,open,
+M-006,R-006,Ask the supplier to document the interface and give notice of changes,Supplier manager,2027-04-10,open,
+M-007,R-007,Confirm the old print service is switched off,Service manager,2027-01-10,done,2027-01-12
+M-008,R-009,Rehearse the migration on a full copy of the data,Technical lead,2027-04-20,open,
+M-009,I-001,Turn on log rotation and clear old logs,Service manager,2027-03-20,open,
+M-010,D-001,Agree a delivery date in writing with the platform team,Delivery lead,2027-04-01,open,

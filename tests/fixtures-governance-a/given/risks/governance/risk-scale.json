@@ -1,0 +1,29 @@
+{
+  "about": "Invented scale for testing. Confirmed by an invented person.",
+  "likelihood": {
+    "1": "Rare - less than 5% chance before the project ends",
+    "2": "Unlikely - 5 to 20%",
+    "3": "Possible - 20 to 50%",
+    "4": "Likely - 50 to 80%",
+    "5": "Almost certain - more than 80%, or it has happened"
+  },
+  "impact": {
+    "1": "Very low - a delay under 1 week, no effect on users",
+    "2": "Low - a delay of 1 to 2 weeks, or a few users affected for a day",
+    "3": "Medium - a delay of 2 to 4 weeks, or many users affected for a day",
+    "4": "High - a delay of 1 to 3 months, or a cost over 5% of budget",
+    "5": "Very high - a project objective missed, or a legal duty broken"
+  },
+  "score": "likelihood x impact",
+  "bands": [
+    {"name": "low", "from": 1, "to": 6, "review_days": 90},
+    {"name": "medium", "from": 7, "to": 14, "review_days": 30},
+    {"name": "high", "from": 15, "to": 25, "review_days": 14}
+  ],
+  "roles": ["Delivery lead", "Product owner", "Technical lead", "Supplier manager", "Finance lead", "Service manager"],
+  "register_owner": "Delivery lead",
+  "confirmed": true,
+  "confirmed_by": "A. Sample (Delivery lead)",
+  "confirmed_on": "2026-10-01",
+  "words": "Yes, use this 5 by 5 scale and these roles for the register."
+}

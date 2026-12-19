@@ -1,0 +1,17 @@
+when,risk,field,old,new,reason,by
+2026-10-05,R-001,score,,8,raised,Supplier manager
+2026-10-20,R-007,score,,6,raised,Service manager
+2026-11-02,R-002,score,,6,raised,Technical lead
+2026-12-01,R-004,score,,8,raised,Delivery lead
+2027-01-05,A-001,score,,6,raised,Product owner
+2027-01-10,R-002,likelihood,2,3,,Technical lead
+2027-01-10,R-002,score,6,9,,Technical lead
+2027-01-15,R-005,score,,8,raised,Finance lead
+2027-01-15,R-007,status,open,closed,passed: the old print service was switched off on 2027-01-12,Service manager
+2027-01-20,R-001,status,open,closed,passed: renewal signed 2027-01-20,Supplier manager
+2027-02-01,R-006,score,,12,raised,Supplier manager
+2027-02-01,D-001,score,,12,raised,Delivery lead
+2027-02-15,R-009,score,,9,raised,Technical lead
+2027-02-20,R-003,score,,9,raised,Delivery lead
+2027-03-01,R-008,score,,9,raised,Product owner
+2027-03-09,I-001,score,,10,raised,Service manager

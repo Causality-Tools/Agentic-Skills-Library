@@ -1,0 +1,29 @@
+{
+  "about": "The agreed scale for this register. Claude drafts the words; a person confirms. Replace every <...>.",
+  "likelihood": {
+    "1": "Rare - <less than 5% chance before the project ends>",
+    "2": "Unlikely - <5 to 20%>",
+    "3": "Possible - <20 to 50%>",
+    "4": "Likely - <50 to 80%>",
+    "5": "Almost certain - <more than 80%, or it has happened>"
+  },
+  "impact": {
+    "1": "Very low - <for example: a delay under 1 week, cost under 1% of budget, no effect on users>",
+    "2": "Low - <...>",
+    "3": "Medium - <...>",
+    "4": "High - <...>",
+    "5": "Very high - <for example: an objective missed, a legal duty broken>"
+  },
+  "score": "likelihood x impact",
+  "bands": [
+    {"name": "low", "from": 1, "to": 6, "review_days": 90},
+    {"name": "medium", "from": 7, "to": 14, "review_days": 30},
+    {"name": "high", "from": 15, "to": 25, "review_days": 14}
+  ],
+  "roles": ["<owner role>", "<another owner role>"],
+  "register_owner": "<the role, from roles, that owns the register>",
+  "confirmed": false,
+  "confirmed_by": "",
+  "confirmed_on": "",
+  "words": ""
+}
