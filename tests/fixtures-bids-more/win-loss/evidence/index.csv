@@ -1,0 +1,5 @@
+id,title,kind,claim,source,owner,approved_on,review_by,status,file
+E-001,Implementation method,answer,Samplewright Systems Ltd implements in three stages - configure; test with staff; go live.,delivery-method/method-2026.pdf page 3,Delivery lead,2026-03-01,2027-03-01,approved,E-001-implementation-method.md
+E-002,Case study - Sample Gardens,case-study,A booking system for Sample Gardens went live 12 weeks after contract signature in 2021.,delivery-records/sample-gardens/closure-report.pdf section 1,Delivery lead,2026-01-15,2027-06-01,approved,E-002-case-study-sample-gardens.md
+E-004,Support hours,answer,Support is available 08:00 to 18:00 Monday to Friday through a service desk with second-line escalation.,service-catalogue-2026.pdf page 4,Service lead,2026-02-01,2027-02-01,approved,E-004-support-hours.md
+E-005,Priority 1 response time,figure,Priority 1 incidents were responded to within 1 hour in 98% of cases in the 12 months to 2026-06-30.,service-reports/p1-annual-2026.pdf table 2,Service lead,2026-07-15,2027-07-15,approved,E-005-priority-1-response-time.md

@@ -1,0 +1,14 @@
+bid,title,kind,submitted_on,result,result_on,our_score,max_score,winner_score,our_rank,bidders,feedback,notes
+fictional-parks-2026,Parks booking platform,implementation,2026-09-30,pending,,,,,,,,awaiting result
+imaginary-harbour-2026,Harbour permits system,implementation,2026-05-12,lost,2026-07-01,71.5,100,70.0,3,5,received/feedback-letter.md,
+sample-borough-2025,Borough enquiries service,managed-service,2025-03-03,lost,2025-05-20,55,100,,,,,score from a phone call
+madeup-college-2026,College data platform,data-platform,2026-02-02,won,2026-03-30,81.0,100,81.0,1,3,received/award-notice.md,
+notreal-housing-2025,Housing data platform,data-platform,2025-06-10,won,2025-08-01,,,,,,,
+invented-transport-2025,Transport support desk,managed-service,2025-01-15,won,2025-03-10,,,,,,,
+demo-libraries-2026,Libraries support service,managed-service,2026-04-01,lost,2026-06-02,,,,,,,
+mock-utilities-2026,Utilities case management,implementation,2026-03-03,won,2026-05-05,,,,,,,
+pretend-museum-2026,Museum collections system,implementation,2026-06-20,withdrawn,2026-07-10,,,,,,,we withdrew before the deadline
+placeholder-trust-2026,Trust advisory review,advisory,2026-10-10,pending,,,,,,,,
+sample-county-2025,County records system,implementation,2025-09-01,lost,2025-11-03,,,,,,,
+example-port-2025,Port service desk,managed-service,2025-10-01,won,2025-12-01,,,,,,,
+trial-district-2025,District licensing system,implementation,2025-04-14,won,2025-06-30,,,,,,,

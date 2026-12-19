@@ -1,0 +1,5 @@
+id,weight,max,score,band,parts_found,parts_weak,parts_missing,reason,missing_for_next_band
+Q1,25,5,4,good,plan;phases;testing,roles,,Staged plan with phases and testing,who does the configuration
+Q2,15,5,4,good,support hours;escalation,,,Hours and escalation clear,named service manager
+Q3,10,5,3,adequate,case study,relevance,,One case study given,a second recent case study
+Q4,10,5,4,good,measures;reporting,,,Measurable commitments,

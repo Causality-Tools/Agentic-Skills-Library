@@ -1,0 +1,4 @@
+id,section,ref,text,kind,mandatory,weight,limit,owner,status,answer_file,evidence,notes
+Q2,Quality,specification.md#2.2,"Describe how you will configure the system and train staff.",question,no,20,400 words,Delivery lead,drafted,answers/Q2.md,,
+Q3,Quality,specification.md#2.5,"Describe how the service will be managed, including the service manager's role.",question,no,15,300 words,Service lead,drafted,answers/Q3.md,,
+P1,Pricing,pricing-schedule.xlsx#Price!A3,"Complete the Price sheet of the pricing schedule.",pricing,yes,,,Commercial lead,gap,answers/P1.md,,Prices set by the commercial lead.
