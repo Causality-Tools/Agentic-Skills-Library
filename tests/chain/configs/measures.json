@@ -1,0 +1,19 @@
+{
+  "confirmed": false,
+  "confirmed_by": "",
+  "level": 0.95,
+  "missing_label": "(missing)",
+  "small": {"numerator": 5, "denominator": 30},
+  "group_by": [["area"], ["group"], ["area", "group"]],
+  "measures": [
+    {"name": "events", "type": "count", "numerator": [],
+     "note": "Every row is one event"},
+    {"name": "failed_share", "type": "proportion",
+     "numerator": [["outcome", "==", "failed"]],
+     "denominator": [["outcome", "in", ["failed", "resolved"]]],
+     "note": "Events still pending are in neither count"}
+  ],
+  "standardise": [
+    {"measure": "failed_share", "compare": ["area"], "over": ["group"]}
+  ]
+}

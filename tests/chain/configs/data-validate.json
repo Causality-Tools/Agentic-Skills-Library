@@ -1,0 +1,39 @@
+{
+  "confirmed": true,
+  "dictionary": "config/dictionary.json",
+  "as_of": "2026-12-05",
+  "missing": ["", "n/a", "na", "null", "none", "unknown", "-", "?"],
+  "not_ready_on": ["blocker"],
+  "list_limit": 1000,
+  "severity": {},
+  "rules": [
+    {"id": "requests-key", "table": "requests", "check": "unique", "columns": ["request_id"]},
+    {"id": "requests-id-shape", "table": "requests", "check": "pattern", "column": "request_id", "regex": "RQ-\\d{4}"},
+    {"id": "requests-cost", "table": "requests", "check": "range", "column": "cost", "min": 0, "max": 1000, "why": "No request has cost more than 1,000."},
+    {"id": "requests-satisfaction", "table": "requests", "check": "range", "column": "satisfaction", "min": 1, "max": 5, "why": "The score runs from 1 to 5."},
+    {"id": "requests-rows", "table": "requests", "check": "rows", "min": 1},
+    {"id": "sites-key", "table": "sites", "check": "unique", "columns": ["site_id"]},
+    {"id": "sites-name", "table": "sites", "check": "unique", "columns": ["site_name"]},
+    {"id": "sites-id-shape", "table": "sites", "check": "pattern", "column": "site_id", "regex": "S\\d{2}"},
+    {"id": "sites-lat", "table": "sites", "check": "range", "column": "lat", "min": -90, "max": 90},
+    {"id": "sites-lon", "table": "sites", "check": "range", "column": "lon", "min": -180, "max": 180},
+    {"id": "sites-headcount", "table": "sites", "check": "range", "column": "headcount", "min": 0},
+    {"id": "events-key", "table": "events", "check": "unique", "columns": ["event_id"]},
+    {"id": "events-id-shape", "table": "events", "check": "pattern", "column": "event_id", "regex": "E\\d{5}"},
+    {"id": "events-occurred", "table": "events", "check": "range", "column": "occurred_on", "min": "2025-11-01", "max": "as_of"},
+    {"id": "events-logged", "table": "events", "check": "range", "column": "logged_on", "min": "2025-11-01", "max": "as_of"},
+    {"id": "events-finished", "table": "events", "check": "range", "column": "finished_on", "min": "2025-11-01", "max": "as_of"},
+    {"id": "events-value", "table": "events", "check": "range", "column": "value", "min": 0},
+    {"id": "events-logged-after", "table": "events", "check": "order", "earlier": "occurred_on", "later": "logged_on", "why": "An event cannot be entered before it happens."},
+    {"id": "events-finished-after", "table": "events", "check": "order", "earlier": "occurred_on", "later": "finished_on", "why": "An event cannot finish before it happens."},
+    {"id": "events-pending-open", "table": "events", "check": "when_then", "when": {"column": "outcome", "in": ["pending"]}, "then": {"column": "finished_on", "blank": true}, "why": "A pending event has no finishing day."}
+  ],
+  "skip": [
+    {"table": "requests", "column": "opened_on", "check": "*", "reason": "Made coarser by protect-personal-data: opened_month holds the month."},
+    {"table": "requests", "column": "closed_on", "check": "*", "reason": "Made coarser by protect-personal-data: closed_month holds the month."},
+    {"table": "requests", "column": "opened_month", "check": "documented", "reason": "Month of opened_on, made by protect-personal-data."},
+    {"table": "requests", "column": "closed_month", "check": "documented", "reason": "Month of closed_on, made by protect-personal-data."},
+    {"table": "requests", "column": "requester_email", "check": "*", "reason": "Dropped by protect-personal-data."},
+    {"table": "requests", "column": "phone", "check": "*", "reason": "Dropped by protect-personal-data."}
+  ]
+}

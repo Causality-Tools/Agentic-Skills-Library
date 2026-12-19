@@ -1,0 +1,108 @@
+{
+ "confirmed": true,
+ "missing": [
+  "",
+  "n/a",
+  "na",
+  "null",
+  "none",
+  "unknown",
+  "-",
+  "?"
+ ],
+ "personal": [
+  "requester_name",
+  "requester_email",
+  "phone",
+  "notes"
+ ],
+ "stop": {
+  "unresolved_pct": 5,
+  "to_blank_pct": 20,
+  "filled_pct": 5
+ },
+ "tables": {
+  "requests": {
+   "columns": {
+    "request_id": {
+     "kind": "id",
+     "case": "upper",
+     "strip_spaces": true,
+     "pattern": "RQ-\\d{4}"
+    },
+    "category": {
+     "kind": "category",
+     "allowed": [
+      "Hardware",
+      "Software",
+      "Access",
+      "Network"
+     ],
+     "map": {
+      "HW": "Hardware",
+      "SW": "Software",
+      "Hardwear": "Hardware",
+      "Acess": "Access",
+      "Net work": "Network"
+     }
+    },
+    "priority": {
+     "kind": "category",
+     "allowed": [
+      "1",
+      "2",
+      "3",
+      "4"
+     ],
+     "map": {
+      "P1": "1",
+      "high": "1"
+     }
+    },
+    "cost": {
+     "kind": "number",
+     "units": {
+      "£": 1,
+      "GBP": 1
+     },
+     "decimal": "auto"
+    },
+    "satisfaction": {
+     "kind": "integer"
+    },
+    "requester_email": {
+     "kind": "text",
+     "case": "lower"
+    },
+    "phone": {
+     "kind": "id",
+     "strip_spaces": true
+    }
+   },
+   "fill": []
+  },
+  "sites": {
+   "columns": {
+    "site_id": {
+     "kind": "id",
+     "case": "upper",
+     "pattern": "S\\d{2}"
+    },
+    "region": {
+     "kind": "category",
+     "allowed": [
+      "North",
+      "East",
+      "South",
+      "West"
+     ],
+     "map": {}
+    },
+    "headcount": {
+     "kind": "integer"
+    }
+   },
+   "fill": []
+  }
+ }
+}

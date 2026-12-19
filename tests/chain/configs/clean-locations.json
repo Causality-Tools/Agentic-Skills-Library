@@ -1,0 +1,47 @@
+{
+ "confirmed": true,
+ "tables": {
+  "requests": {
+   "names": [
+    {
+     "column": "site",
+     "reference": {
+      "file": "data/work/clean-values/sites.csv",
+      "column": "site_name"
+     },
+     "mapping": {
+      "CENTRAL STORES": "Central Stores",
+      "HARBOUR OFICE": "Harbour Office",
+      "MILL LANE WORKS": "Mill Lane Works",
+      "NORTH DEPO": "North Depot",
+      "RIVERSIDE LAB": "Riverside Lab"
+     }
+    }
+   ]
+  },
+  "sites": {
+   "names": [
+    {
+     "column": "region",
+     "reference": {
+      "file": "data/raw/regions.geojson",
+      "property": "region"
+     },
+     "mapping": {}
+    }
+   ],
+   "points": {
+    "lat": "lat",
+    "lon": "lon",
+    "area": "region",
+    "boundaries": {
+     "file": "data/raw/regions.geojson",
+     "property": "region"
+    },
+    "edge_tolerance_m": 0,
+    "repair_swapped": true
+   }
+  }
+ },
+ "personal": []
+}

@@ -1,0 +1,19 @@
+{
+ "confirmed": true,
+ "pace": "gate by gate",
+ "stages": [
+  {"skill": "analysis-brief", "skip": "the task is only to prepare the data; no question yet"},
+  {"skill": "data-project-layout"},
+  {"skill": "data-intake"},
+  {"skill": "data-profile"},
+  {"skill": "schema-map"},
+  {"skill": "data-model"},
+  {"skill": "clean-dates"},
+  {"skill": "clean-values"},
+  {"skill": "clean-locations"},
+  {"skill": "find-duplicates"},
+  {"skill": "protect-personal-data"},
+  {"skill": "data-validate"},
+  {"skill": "export-dataset"}
+ ]
+}

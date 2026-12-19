@@ -1,0 +1,13 @@
+{
+ "question": "Does the diff_in_diff design of estimate-effect recover a planted ratio of 0.6, and do its 95% intervals hold it about 95% of the time?",
+ "method": "python <skills>/estimate-effect/scripts/effect.py --in <events.csv> --config config/method-check.plan.json --out <folder>",
+ "truth_from": "scripts/make_synthetic.py (the synthetic-data template, planted faults set to 0), one dataset per run with --seed <run>; truth is planted.step.factor in its truth.json",
+ "runs": 100,
+ "slices": ["before_after", "interrupted_series", "diff_in_diff"],
+ "degrade": ["20% missing at random", "comparison thinned 15% after the change"],
+ "nominal": 0.95,
+ "min_trials": 50,
+ "bias_tolerance_pct": 5,
+ "n_boot": 2000,
+ "seed": 1
+}

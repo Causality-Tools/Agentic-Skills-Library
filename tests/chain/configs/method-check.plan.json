@@ -1,0 +1,20 @@
+{
+ "confirmed": false,
+ "confirmed_by": "",
+ "confirmed_on": "",
+ "question": "On invented data: did the planted step on day 120 alter weekly events in group North?",
+ "date_column": "opened",
+ "value_column": null,
+ "treated": {"group": ["North"]},
+ "comparison": "rest",
+ "change_date": "2026-05-05",
+ "window_start": "2026-01-05",
+ "window_end": "2026-07-03",
+ "period_days": 7,
+ "washout_periods": 0,
+ "its_slope_change": false,
+ "seasonal_period": 0,
+ "expected_direction": "fewer",
+ "smallest_effect_that_matters": "10% fewer",
+ "other_changes_checked": ["none: the data is invented"]
+}

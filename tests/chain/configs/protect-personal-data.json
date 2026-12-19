@@ -1,0 +1,232 @@
+{
+ "confirmed": true,
+ "key_file": "private/pseudonym.key",
+ "k": 5,
+ "tables": {
+  "requests": {
+   "request_id": {
+    "class": "safe",
+    "action": "keep"
+   },
+   "request_id__clean": {
+    "class": "safe",
+    "action": "keep"
+   },
+   "opened_on": {
+    "class": "indirect",
+    "action": "drop"
+   },
+   "opened_on__clean": {
+    "class": "indirect",
+    "action": "generalise",
+    "how": "month",
+    "as": "opened_month"
+   },
+   "opened_on__flag": {
+    "class": "safe",
+    "action": "keep"
+   },
+   "closed_on": {
+    "class": "indirect",
+    "action": "drop"
+   },
+   "closed_on__clean": {
+    "class": "indirect",
+    "action": "generalise",
+    "how": "month",
+    "as": "closed_month"
+   },
+   "closed_on__flag": {
+    "class": "safe",
+    "action": "keep"
+   },
+   "category": {
+    "class": "safe",
+    "action": "drop"
+   },
+   "category__clean": {
+    "class": "safe",
+    "action": "keep"
+   },
+   "priority": {
+    "class": "safe",
+    "action": "drop"
+   },
+   "priority__clean": {
+    "class": "safe",
+    "action": "keep"
+   },
+   "site": {
+    "class": "indirect",
+    "action": "keep"
+   },
+   "site__clean": {
+    "class": "indirect",
+    "action": "keep"
+   },
+   "site__flag": {
+    "class": "safe",
+    "action": "keep"
+   },
+   "requester_name": {
+    "class": "direct",
+    "action": "pseudonymise",
+    "domain": "person"
+   },
+   "requester_email": {
+    "class": "direct",
+    "action": "drop"
+   },
+   "requester_email__clean": {
+    "class": "direct",
+    "action": "drop"
+   },
+   "phone": {
+    "class": "direct",
+    "action": "drop"
+   },
+   "phone__clean": {
+    "class": "direct",
+    "action": "drop"
+   },
+   "cost": {
+    "class": "safe",
+    "action": "drop"
+   },
+   "cost__clean": {
+    "class": "safe",
+    "action": "keep"
+   },
+   "satisfaction": {
+    "class": "sensitive",
+    "action": "keep"
+   },
+   "satisfaction__clean": {
+    "class": "sensitive",
+    "action": "keep"
+   },
+   "notes": {
+    "class": "free_text",
+    "action": "scan"
+   }
+  },
+  "sites": {
+   "site_id": {
+    "class": "safe",
+    "action": "keep"
+   },
+   "site_id__clean": {
+    "class": "safe",
+    "action": "keep"
+   },
+   "site_name": {
+    "class": "safe",
+    "action": "keep"
+   },
+   "region": {
+    "class": "safe",
+    "action": "keep"
+   },
+   "region__clean": {
+    "class": "safe",
+    "action": "keep"
+   },
+   "region__flag": {
+    "class": "safe",
+    "action": "keep"
+   },
+   "lat": {
+    "class": "safe",
+    "action": "keep"
+   },
+   "lat__clean": {
+    "class": "safe",
+    "action": "keep"
+   },
+   "lon": {
+    "class": "safe",
+    "action": "keep"
+   },
+   "lon__clean": {
+    "class": "safe",
+    "action": "keep"
+   },
+   "point__flag": {
+    "class": "safe",
+    "action": "keep"
+   },
+   "headcount": {
+    "class": "safe",
+    "action": "keep"
+   },
+   "headcount__clean": {
+    "class": "safe",
+    "action": "keep"
+   }
+  },
+  "events": {
+   "event_id": {
+    "class": "safe",
+    "action": "keep"
+   },
+   "occurred_on": {
+    "class": "safe",
+    "action": "keep"
+   },
+   "occurred_on__clean": {
+    "class": "safe",
+    "action": "keep"
+   },
+   "occurred_on__flag": {
+    "class": "safe",
+    "action": "keep"
+   },
+   "logged_on": {
+    "class": "safe",
+    "action": "keep"
+   },
+   "logged_on__clean": {
+    "class": "safe",
+    "action": "keep"
+   },
+   "logged_on__flag": {
+    "class": "safe",
+    "action": "keep"
+   },
+   "area": {
+    "class": "safe",
+    "action": "keep"
+   },
+   "team": {
+    "class": "safe",
+    "action": "keep"
+   },
+   "finished_on": {
+    "class": "safe",
+    "action": "keep"
+   },
+   "finished_on__clean": {
+    "class": "safe",
+    "action": "keep"
+   },
+   "finished_on__flag": {
+    "class": "safe",
+    "action": "keep"
+   },
+   "outcome": {
+    "class": "safe",
+    "action": "keep"
+   },
+   "value": {
+    "class": "safe",
+    "action": "keep"
+   }
+  }
+ },
+ "leak_scan": {
+  "min_length": 4,
+  "ignore_columns": [],
+  "checked_by_eye": [],
+  "extra_patterns": {}
+ }
+}

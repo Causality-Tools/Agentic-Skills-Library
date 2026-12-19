@@ -1,0 +1,58 @@
+{
+ "confirmed": true,
+ "tables": {
+  "requests": {
+   "columns": {
+    "opened_on": {
+     "order": "auto"
+    },
+    "closed_on": {
+     "order": "auto"
+    }
+   },
+   "window": {
+    "min": "2026-01-01",
+    "max": "2026-12-05"
+   },
+   "pairs": [
+    [
+     "opened_on",
+     "closed_on"
+    ]
+   ]
+  },
+  "events": {
+   "columns": {
+    "occurred_on": {
+     "order": "auto"
+    },
+    "logged_on": {
+     "order": "auto"
+    },
+    "finished_on": {
+     "order": "auto"
+    }
+   },
+   "window": {
+    "min": "2025-11-01",
+    "max": "2026-12-05"
+   },
+   "pairs": [
+    [
+     "occurred_on",
+     "logged_on"
+    ],
+    [
+     "occurred_on",
+     "finished_on"
+    ]
+   ]
+  }
+ },
+ "serials": true,
+ "personal": [
+  "opened_on",
+  "closed_on"
+ ],
+ "max_unreadable_pct": 5
+}

@@ -1,0 +1,63 @@
+{
+ "confirmed": true,
+ "dictionary": "config/dictionary.json",
+ "tables": {
+  "requests": {
+   "source": "requests",
+   "columns": {
+    "request_id": "request_id",
+    "opened_on": "opened",
+    "closed_on": "closed",
+    "category": "category",
+    "priority": "priority",
+    "site": "site",
+    "requester_name": "requester_name",
+    "requester_email": "requester_email",
+    "phone": "phone",
+    "cost": "cost",
+    "satisfaction": "satisfaction",
+    "notes": "notes"
+   }
+  },
+  "sites": {
+   "source": "sites",
+   "columns": {
+    "site_id": "site_id",
+    "site_name": "site_name",
+    "region": "region",
+    "lat": "lat",
+    "lon": "lon",
+    "headcount": "headcount"
+   }
+  },
+  "events": {
+   "source": "events",
+   "columns": {
+    "event_id": "event_id",
+    "occurred_on": "occurred",
+    "logged_on": "logged",
+    "area": "area",
+    "team": "group",
+    "finished_on": "finished",
+    "outcome": "outcome",
+    "value": "value"
+   }
+  }
+ },
+ "decisions": [
+  {
+   "topic": "desk_requests, desk_sites",
+   "question": "The workbook holds an earlier, partial copy of requests and sites.",
+   "decision": "Leave both out; requests and sites are the current tables.",
+   "by": "tester, playing the data owner",
+   "date": "2026-12-19"
+  },
+  {
+   "topic": "events.group",
+   "question": "group is a generic name.",
+   "decision": "team",
+   "by": "tester, playing the data owner",
+   "date": "2026-12-19"
+  }
+ ]
+}

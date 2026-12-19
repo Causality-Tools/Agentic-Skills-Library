@@ -1,0 +1,12 @@
+{
+ "confirmed": true,
+ "personal": [
+  "requester_name",
+  "requester_email",
+  "phone",
+  "notes",
+  "opened",
+  "closed"
+ ],
+ "not_personal": []
+}

@@ -1,0 +1,15 @@
+{
+ "confirmed": true,
+ "shape": "normalised",
+ "tables": {
+  "requests": {"role": "event", "grain": "One row per request.", "key": ["request_id"]},
+  "sites": {"role": "reference", "grain": "One row per site.", "key": ["site_id"], "unique": [["site_name"]]},
+  "events": {"role": "event", "grain": "One row per event.", "key": ["event_id"]}
+ },
+ "relationships": [
+  {"child": "requests", "child_columns": ["site"], "parent": "sites", "parent_columns": ["site_name"], "cardinality": "many-to-one", "optional": false}
+ ],
+ "decisions": [
+  {"topic": "requests.site", "question": "Requests name their site, they carry no site code.", "decision": "Link on the name for now; test it before and after cleaning.", "by": "tester, playing the data owner", "date": "2026-12-19"}
+ ]
+}

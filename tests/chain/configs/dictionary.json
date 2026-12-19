@@ -1,0 +1,281 @@
+{
+ "version": "1",
+ "tables": {
+  "requests": {
+   "description": "Service desk requests, one row per request.",
+   "columns": [
+    {
+     "name": "request_id",
+     "type": "id",
+     "unit": "",
+     "allowed": [],
+     "required": true,
+     "personal": false,
+     "description": "Request reference given by the desk system."
+    },
+    {
+     "name": "opened_on",
+     "type": "date",
+     "unit": "",
+     "allowed": [],
+     "required": true,
+     "personal": false,
+     "description": "Day the request was opened."
+    },
+    {
+     "name": "closed_on",
+     "type": "date",
+     "unit": "",
+     "allowed": [],
+     "required": false,
+     "personal": false,
+     "description": "Day the request was closed; blank while it is open."
+    },
+    {
+     "name": "category",
+     "type": "category",
+     "unit": "",
+     "allowed": [
+      "Hardware",
+      "Software",
+      "Access",
+      "Network"
+     ],
+     "required": true,
+     "personal": false,
+     "description": "Kind of request."
+    },
+    {
+     "name": "priority",
+     "type": "category",
+     "unit": "",
+     "allowed": [
+      "1",
+      "2",
+      "3",
+      "4"
+     ],
+     "required": false,
+     "personal": false,
+     "description": "Priority, 1 highest."
+    },
+    {
+     "name": "site",
+     "type": "category",
+     "unit": "",
+     "allowed": "sites.site_name",
+     "required": false,
+     "personal": false,
+     "description": "Site the request came from; a value of sites.site_name."
+    },
+    {
+     "name": "requester_name",
+     "type": "text",
+     "unit": "",
+     "allowed": [],
+     "required": false,
+     "personal": true,
+     "description": "Name of the person who raised the request."
+    },
+    {
+     "name": "requester_email",
+     "type": "text",
+     "unit": "",
+     "allowed": [],
+     "required": false,
+     "personal": true,
+     "description": "Email of the person who raised the request."
+    },
+    {
+     "name": "phone",
+     "type": "id",
+     "unit": "",
+     "allowed": [],
+     "required": false,
+     "personal": true,
+     "description": "Phone number of the person who raised the request."
+    },
+    {
+     "name": "cost",
+     "type": "number",
+     "unit": "GBP",
+     "allowed": [],
+     "required": false,
+     "personal": false,
+     "description": "Cost of dealing with the request."
+    },
+    {
+     "name": "satisfaction",
+     "type": "integer",
+     "unit": "",
+     "allowed": [],
+     "required": false,
+     "personal": false,
+     "description": "Score given by the requester, 1 to 5."
+    },
+    {
+     "name": "notes",
+     "type": "text",
+     "unit": "",
+     "allowed": [],
+     "required": false,
+     "personal": true,
+     "description": "Free text; may name people."
+    }
+   ]
+  },
+  "sites": {
+   "description": "Sites, one row per site.",
+   "columns": [
+    {
+     "name": "site_id",
+     "type": "id",
+     "unit": "",
+     "allowed": [],
+     "required": true,
+     "personal": false,
+     "description": "Site code."
+    },
+    {
+     "name": "site_name",
+     "type": "text",
+     "unit": "",
+     "allowed": [],
+     "required": true,
+     "personal": false,
+     "description": "Name of the site."
+    },
+    {
+     "name": "region",
+     "type": "category",
+     "unit": "",
+     "allowed": [
+      "North",
+      "East",
+      "South",
+      "West"
+     ],
+     "required": true,
+     "personal": false,
+     "description": "Region the site is in."
+    },
+    {
+     "name": "lat",
+     "type": "number",
+     "unit": "degrees",
+     "allowed": [],
+     "required": false,
+     "personal": false,
+     "description": "Latitude of the site."
+    },
+    {
+     "name": "lon",
+     "type": "number",
+     "unit": "degrees",
+     "allowed": [],
+     "required": false,
+     "personal": false,
+     "description": "Longitude of the site."
+    },
+    {
+     "name": "headcount",
+     "type": "integer",
+     "unit": "count",
+     "allowed": [],
+     "required": false,
+     "personal": false,
+     "description": "People based at the site."
+    }
+   ]
+  },
+  "events": {
+   "description": "Dated events, one row per event.",
+   "columns": [
+    {
+     "name": "event_id",
+     "type": "id",
+     "unit": "",
+     "allowed": [],
+     "required": true,
+     "personal": false,
+     "description": "Event reference."
+    },
+    {
+     "name": "occurred_on",
+     "type": "date",
+     "unit": "",
+     "allowed": [],
+     "required": true,
+     "personal": false,
+     "description": "Day the event happened."
+    },
+    {
+     "name": "logged_on",
+     "type": "date",
+     "unit": "",
+     "allowed": [],
+     "required": true,
+     "personal": false,
+     "description": "Day the event was entered."
+    },
+    {
+     "name": "area",
+     "type": "category",
+     "unit": "",
+     "allowed": [
+      "North",
+      "East",
+      "South",
+      "West"
+     ],
+     "required": true,
+     "personal": false,
+     "description": "Region the event happened in."
+    },
+    {
+     "name": "team",
+     "type": "category",
+     "unit": "",
+     "allowed": [
+      "A",
+      "B"
+     ],
+     "required": true,
+     "personal": false,
+     "description": "Team that handled the event."
+    },
+    {
+     "name": "finished_on",
+     "type": "date",
+     "unit": "",
+     "allowed": [],
+     "required": false,
+     "personal": false,
+     "description": "Day the event was finished; blank while pending."
+    },
+    {
+     "name": "outcome",
+     "type": "category",
+     "unit": "",
+     "allowed": [
+      "resolved",
+      "failed",
+      "pending"
+     ],
+     "required": true,
+     "personal": false,
+     "description": "How the event ended."
+    },
+    {
+     "name": "value",
+     "type": "number",
+     "unit": "",
+     "allowed": [],
+     "required": false,
+     "personal": false,
+     "description": "Size of the event."
+    }
+   ]
+  }
+ }
+}

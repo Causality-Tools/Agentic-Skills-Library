@@ -1,0 +1,34 @@
+{
+ "confirmed": true,
+ "formats": [
+  "csv",
+  "xlsx",
+  "parquet"
+ ],
+ "types": {
+  "requests": {
+   "cost__clean": "decimal",
+   "satisfaction__clean": "integer",
+   "priority__clean": "integer"
+  },
+  "sites": {
+   "lat__clean": "decimal",
+   "lon__clean": "decimal",
+   "headcount__clean": "integer"
+  },
+  "events": {
+   "occurred_on__clean": "date",
+   "logged_on__clean": "date",
+   "finished_on__clean": "date",
+   "value": "decimal"
+  }
+ },
+ "personal": [],
+ "personal_ok": true,
+ "dictionary": "config/dictionary.json",
+ "leave_out": [
+  "_row"
+ ],
+ "made_by": "data-pipeline: tables of data/ready, judged ready by data-validate after protect-personal-data",
+ "name": "service-desk"
+}

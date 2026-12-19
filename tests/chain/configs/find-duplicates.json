@@ -1,0 +1,13 @@
+{
+  "confirmed": true,
+  "missing": ["", "n/a", "na", "null", "none", "unknown", "-", "?"],
+  "max_remove_pct": 5,
+  "max_review_pct": 5,
+  "tables": {
+    "requests": {
+      "key": ["request_id"],
+      "ignore": [],
+      "entity": {"same": ["site", "opened_on", "cost"], "near": ["requester_name"], "min_similarity": 0.9}
+    }
+  }
+}
