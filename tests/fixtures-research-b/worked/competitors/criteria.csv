@@ -1,0 +1,7 @@
+id,criterion,question,kind,agreed_by,agreed_on
+clash,Clash detection,Does it warn when two bookings for the same item overlap?,feature,Tamsin Quarrell,2026-11-28
+price,Public price,What does it cost per user per month on a public price page?,price,Tamsin Quarrell,2026-11-28
+data-location,Data location,Where is customer data stored as the supplier states it?,terms,Tamsin Quarrell,2026-11-28
+offline,Offline use on a phone,Can a booking be seen or made with no connection?,feature,Tamsin Quarrell,2026-11-28
+sso,Single sign-on,Can staff sign in with the organisation's own sign-in?,feature,Tamsin Quarrell,2026-11-28
+calendar,Calendar sync,Does it put bookings in people's calendars today or announced?,roadmap,Tamsin Quarrell,2026-11-28

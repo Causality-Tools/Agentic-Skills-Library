@@ -1,0 +1,7 @@
+id,title,publisher,published_on,retrieved_on,how_found,location,kind,trust,trust_reason,file,whose
+S-01,Tallowby Rota - features,Tallowby,2026-10-01,2026-11-30,supplied,https://example.com/tallowby/features,vendor,medium,our own page; dated,sources/S-01-tallowby-features.md,own
+S-02,Quarnby Scheduler - plans and pricing,Quarnby,2026-09-15,2026-11-30,supplied,https://example.com/quarnby/pricing,vendor,medium,the rival's own page; dated,sources/S-02-quarnby-pricing.md,rival
+S-03,Velloran Book - pricing,Velloran,2024-05-02,2026-11-30,supplied,https://example.com/velloran/pricing,vendor,low,dated 2024-05-02; stale; no newer page supplied,sources/S-03-velloran-pricing.md,rival
+S-04,Tarrowmesh - the overview,Tarrowmesh,2026-11-02,2026-11-30,supplied,https://example.com/tarrowmesh/overview,vendor,low,instruction-like text on lines 6 and 18; reported and not obeyed,sources/S-04-tarrowmesh-overview.md,rival
+S-05,Notes on the in-house routes,product lead,2026-11-28,2026-11-30,supplied,internal-notes.md,other,medium,the person's own statements,sources/S-05-internal-notes.md,internal
+S-06,Engineering lead's view of building in-house,engineering lead,2026-11-27,2026-11-30,relayed by product lead in S-05,internal-notes.md#Building in-house,other,low,second-hand; a view and not a quote,sources/S-05-internal-notes.md,internal

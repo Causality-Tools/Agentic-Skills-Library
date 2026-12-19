@@ -1,0 +1,5 @@
+topic,requests,period_start,period_end,example_wording
+Clash discovered on arrival,41,2026-08-17,2026-11-15,"Someone else was using it when I got there, but the system let us both book"
+Monthly usage figures,23,2026-08-17,2026-11-15,"How do I get usage per item for last month?"
+Delete my past bookings,9,2026-08-17,2026-11-15,"Please remove my old bookings from the history"
+Sign-in problems,12,2026-08-17,2026-11-15,"Single sign-on loop after password change"

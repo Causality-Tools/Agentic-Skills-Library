@@ -1,0 +1,7 @@
+id,finding,interviews,said_by,of,against,quotes
+F01,Found a double booking only on arriving at the equipment in the last month,P01;P02;P03;P05;P06,5,6,,Q01;Q02
+F02,Asked for an export to spreadsheet button on the bookings page,P01;P03;P04;P06,4,6,,Q03
+F03,Rebuilt each item's monthly usage by hand from the booking list to send to their manager,P01;P03;P04;P06,4,6,,Q04
+F04,Need every past booking kept for at least five years because equipment safety audits ask who used what and when,P02;P05;P06,3,6,P04,Q05
+F05,Did not want their name on bookings visible to others after the booking ends,P01;P04,2,6,,Q06
+F06,Booked on a phone while standing at the equipment,P02;P03;P05,3,6,,

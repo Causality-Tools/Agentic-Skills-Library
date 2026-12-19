@@ -1,0 +1,37 @@
+alternative,criterion,status,finding,sources,notes
+tallowby,clash,sourced,Both people are told at once when two bookings for one item overlap,S-01,
+tallowby,price,sourced,6.00 per user per month billed yearly; one plan; currency not stated,S-01,
+tallowby,data-location,sourced,EU or UK data centres chosen at sign-up,S-01,
+tallowby,offline,sourced,Phone app shows and makes bookings with no connection,S-01,
+tallowby,sso,sourced,Organisation sign-in on every plan,S-01,
+tallowby,calendar,announced,Calendar sync announced for 2027,S-01,
+quarnby,clash,sourced,Clash alerts on the Team plan,S-02,
+quarnby,price,sourced,"Team plan 4.50 per user per month billed yearly, currency not stated; Enterprise price not public",S-02,
+quarnby,data-location,sourced,United States; European Union on Enterprise only,S-02,
+quarnby,offline,unknown,,,Pricing page names a phone app but says nothing about offline use
+quarnby,sso,sourced,Single sign-on on Enterprise only; Enterprise price not public,S-02,
+quarnby,calendar,sourced,Calendar sync on the Team plan today,S-02,
+velloran,clash,sourced,Double-booking protection on every plan (page dated 2024-05-02),S-03,stale source
+velloran,price,sourced,5.00 per user per month billed monthly as of 2024-05-02; currency not stated,S-03,stale source; look for a current price page
+velloran,data-location,unknown,,,No public page read states where data is stored
+velloran,offline,sourced,Phone app keeps working when the signal drops (page dated 2024-05-02),S-03,stale source
+velloran,sso,sourced,Single sign-on on every plan (page dated 2024-05-02),S-03,stale source
+velloran,calendar,sourced,Two-way calendar sync (page dated 2024-05-02),S-03,stale source
+tarrowmesh,clash,announced,Clash detection planned for a spring release,S-04,not present today
+tarrowmesh,price,unknown,,,Page says to ask sales for a quote
+tarrowmesh,data-location,sourced,Customer data stored in the European Union,S-04,
+tarrowmesh,offline,sourced,Offline mode keeps the phone app usable,S-04,
+tarrowmesh,sso,sourced,Single sign-on included,S-04,
+tarrowmesh,calendar,sourced,Bookings sync to calendars,S-04,
+spreadsheet,clash,sourced,No warning; double bookings found on arrival or by eye,S-05,
+spreadsheet,price,sourced,No cost beyond existing office software,S-05,
+spreadsheet,data-location,unknown,,,Wherever each team keeps its files; not known per customer
+spreadsheet,offline,sourced,No phone offline use known; mostly opened on a laptop,S-05,
+spreadsheet,sso,sourced,Uses the office software's sign-in; usually the organisation's own,S-05,
+spreadsheet,calendar,sourced,No calendar sync,S-05,
+in-house,clash,unknown,,,Would be whatever is built
+in-house,price,sourced,Engineering lead's view: at least three months for two developers before first booking,S-06,an effort figure not a price
+in-house,data-location,unknown,,,Would be whatever is chosen
+in-house,offline,unknown,,,Would be whatever is built
+in-house,sso,unknown,,,Would be whatever is built
+in-house,calendar,unknown,,,Would be whatever is built

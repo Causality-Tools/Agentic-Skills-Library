@@ -1,0 +1,51 @@
+{
+ "about": "Requests for testing whether each description fires on the right request and stays quiet on a neighbour's. Read only the descriptions in skills/ and say which skill each would pick.",
+ "competitor-scan": [
+  "How does our product stack up against the three main rivals?",
+  "Can you do a competitor analysis for the leadership meeting?",
+  "Build a feature comparison table of us against the alternatives, with sources.",
+  "How do we compare with Quarnby, Velloran and Tarrowmesh on price and features?",
+  "Compare us with doing nothing and with building it ourselves."
+ ],
+ "requirements-discovery": [
+  "Turn these interview findings into user needs and requirements.",
+  "Write a product requirements list from the research we did.",
+  "Elicit requirements from the support data and the sponsor's brief.",
+  "What do our users actually need, traced to the evidence?",
+  "Give me a traceability table we can build the backlog from."
+ ],
+ "neighbours": {
+  "positioning-messaging": [
+   "Now that we have the competitor scan, what should our positioning be?",
+   "Write our value proposition against the alternatives."
+  ],
+  "desk-research": [
+   "What is the competitive landscape for shared equipment booking?",
+   "What do published reports say about how labs share equipment?",
+   "Find what is already known about booking-tool adoption."
+  ],
+  "user-interviews": [
+   "Plan a round of interviews with shift leads.",
+   "Synthesise these six interview transcripts into findings."
+  ],
+  "rfp-intake": [
+   "A tender arrived: build the requirements matrix.",
+   "The buyer's questionnaire lists 40 requirements; take it in."
+  ],
+  "analysis-brief": [
+   "Scope an analysis of booking clashes: what measure, what period?",
+   "Extract the analysis questions from this briefing."
+  ],
+  "backlog-shaping": [
+   "Turn the agreed requirements into epics and stories with acceptance criteria.",
+   "Slice R-01 into stories for the next sprint.",
+   "The sponsor's brief already lists the needs; write the stories."
+  ],
+  "story-delivery": [
+   "Pick up the next story and build it."
+  ],
+  "support-triage": [
+   "Sort this week's support tickets by category and severity."
+  ]
+ }
+}

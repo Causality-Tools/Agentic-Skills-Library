@@ -1,0 +1,10 @@
+id,who,outcome,why,evidence,assumptions,status,notes
+N-01,Shift leads and technicians,know an item is already booked before they set off to use it,so that no trip is wasted on equipment in use,EV-01;EV-02,,proposed,
+N-02,Team managers,have each item's monthly usage without anyone counting by hand,so that they can decide what to buy or retire,EV-03;EV-04;EV-05,,proposed,the asked-for export button is kept in R-02's original wording
+N-03,Safety auditors and team managers,see who used an item and when for at least five years,so that safety audits can be answered,EV-06,,conflict,R-03 conflicts with R-04 and R-05
+N-04,People who book,keep their name from other people once a booking has ended,Not recorded,EV-07,,conflict,R-04 conflicts with R-03 unless auditors are not counted as others
+N-05,People who book,have their past bookings removed from the history,Not recorded,EV-08,,conflict,R-05 conflicts with R-03
+N-06,People who book,use the product in a dark colour scheme,so that it suits their preference,EV-10,A-01,assumption,brief only
+N-07,People who book,book while standing at the equipment,so that they need not walk back to a desk,EV-09,,proposed,
+N-08,Customers,go on using the sign-in they already have,so that staff need no new account,EV-11;EV-12;EV-13,,proposed,fixed constraint
+N-09,Team managers,charge teams for equipment use,Not recorded,EV-14,,out-of-scope,Tamsin Quarrell 2026-12-01: out of scope

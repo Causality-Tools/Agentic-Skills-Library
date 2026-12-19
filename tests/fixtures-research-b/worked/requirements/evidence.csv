@@ -1,0 +1,15 @@
+id,kind,source,finding,basis,dated
+EV-01,interview,findings.csv#F01,Found a double booking only on arriving at the equipment,5 of 6 participants,2026-11-20
+EV-02,support,support-summary.csv#Clash discovered on arrival,Requests about a clash found on arrival,41 requests in 90 days,2026-11-15
+EV-03,interview,findings.csv#F02,Asked for an export to spreadsheet button,4 of 6 participants,2026-11-20
+EV-04,interview,findings.csv#F03,Rebuilt monthly usage per item by hand for their manager,4 of 6 participants,2026-11-20
+EV-05,support,support-summary.csv#Monthly usage figures,Requests for usage per item per month,23 requests in 90 days,2026-11-15
+EV-06,interview,findings.csv#F04,Every past booking kept at least five years for safety audits,3 of 6 participants; P04 disagreed,2026-11-20
+EV-07,interview,findings.csv#F05,Did not want their name on bookings visible to others after the booking ends,2 of 6 participants; weak,2026-11-20
+EV-08,support,support-summary.csv#Delete my past bookings,Requests to remove past bookings from the history,9 requests in 90 days,2026-11-15
+EV-09,interview,findings.csv#F06,Booked on a phone while standing at the equipment,3 of 6 participants,2026-11-20
+EV-10,brief,sponsor-brief.md#What users want,Users want a dark mode,stated in the brief; no finding behind it,2026-11-10
+EV-11,brief,sponsor-brief.md#Constraints,Must keep working with the sign-in customers already use,stated in the brief,2026-11-10
+EV-12,support,support-summary.csv#Sign-in problems,Requests about sign-in loops,12 requests in 90 days,2026-11-15
+EV-13,decision,request.md#Fixed,It must keep working with the sign-in customers already use,stated by Tamsin Quarrell,2026-12-01
+EV-14,decision,request.md#Out of scope,"We're not doing charging. Leave it out.",stated by Tamsin Quarrell,2026-12-01
