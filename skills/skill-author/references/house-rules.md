@@ -77,9 +77,9 @@ Plain words, short sentences, British spelling.
 
 A skill that works on data also keeps these: inputs live in `data/raw/`; a cleaned value goes in
 `<col>__clean` beside the original; rules live in `config/<skill>.json` and a script that changes data
-refuses to run without `"confirmed": true`, which Claude never sets; every changed cell goes in
-`logs/changes.csv` and removed rows go to a side file; every number traces to a table, a rule and a
-count of rows.
+refuses to run without `"confirmed": true` and a name in `confirmed_by`, which Claude never sets on its
+own; every changed cell goes in `logs/changes.csv` and removed rows go to a side file; every number traces
+to a table, a rule and a count of rows.
 
 A skill that writes documents (a wiki, a diagram, a bid, marketing pages) keeps a register of each
 claim, its source and who approved it; works a wiki in its own conventions with one owning page per

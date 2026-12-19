@@ -49,11 +49,11 @@ Answers: **what in this table could identify a person, what was done about each 
    Pseudonymise what must still link rows or tables. Generalise indirect identifiers: dates to month, ages to
    bands, places to regions. Drop free text unless it is needed; `scan` keeps it but removes any cell holding a
    known identifier, an email or a phone number.
-3. **Ask, in one message:** show the table of column, class, action and reason, with counts and no values. Ask
-   about every column you were unsure of. The person corrects it and sets `"confirmed": true`.
-   A yes given in words is recorded, never inferred: `data-project-layout`'s `scripts/record_confirmation.py
-   --config config/protect-personal-data.json --by "<name>" --words "<their exact words>"` sets the flag and writes
-   `confirmed_by`, `confirmed_on` and `confirmed_words` beside it.
+3. **Ask, in one message:** show the table of column, class, action and reason, with counts and no values. Ask about
+   every column you were unsure of. The person corrects it and sets `"confirmed": true` with their name in
+   `confirmed_by`. A yes given in words is recorded, never inferred: `data-project-layout`'s
+   `scripts/record_confirmation.py --config config/protect-personal-data.json --by "<name>" --words "<their exact
+   words>"` sets the flag and writes `confirmed_by`, `confirmed_on` and `confirmed_words` beside it.
 4. **Check.** `python scripts/pseudonymise.py --in <stage folder> --out data/work/protect-personal-data --config
    config/protect-personal-data.json --check`. It writes nothing. Read the count per column, the values that could
    not be generalised, and the number of rows in groups smaller than `k` on the indirect identifiers left.

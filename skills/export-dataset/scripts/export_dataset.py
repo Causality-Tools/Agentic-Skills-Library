@@ -31,6 +31,15 @@ RISKS = {"leading zero": r"0\d+", "over 15 digits": r"-?\d{16,}", "reads as a da
 MARK = {"clean": " (cleaned value)", "flag": " (what was wrong with the raw value; blank if nothing)", "filled": " (true where the value was filled from other rows)"}
 
 
+STAND_IN = re.compile(r"(?<![\w-])(?:stand[- ]?in|test)(?![\w-])", re.I)   # a name that is a test or stand-in is never a person's yes
+
+
+def confirmed(cfg):
+    """A person confirmed it: "confirmed": true, and their name in confirmed_by, never blank, a test or a stand-in."""
+    who = str(cfg.get("confirmed_by") or "").strip()
+    return cfg.get("confirmed") is True and bool(who) and not STAND_IN.search(who)
+
+
 def sha(path):
     return hashlib.sha256(pathlib.Path(path).read_bytes()).hexdigest()
 
@@ -206,9 +215,9 @@ def main():
     if any(x == "data" and y == "raw" for x, y in zip(parts, parts[1:])):
         print("refusing to write inside data/raw/")
         sys.exit(2)
-    typed = cfg.get("types", {}) if cfg.get("confirmed") is True else {}
+    typed = cfg.get("types", {}) if confirmed(cfg) else {}
     if cfg.get("types") and not typed:
-        print('config types are not confirmed by a person ("confirmed": true): every column stays text')
+        print('config types are not confirmed by a person ("confirmed": true and their name in confirmed_by): every column stays text')
     blockers, manifest, done = 0, {"made_by": cfg.get("made_by", ""), "config": a.config or "", "tool": "export_dataset.py 0.1", "typed": bool(typed), "left_out": sorted(out_of),
                                    "inputs": [], "files": [], "tables": {}}, {}
     for f, (name, (head, body)) in zip(files, tables.items()):

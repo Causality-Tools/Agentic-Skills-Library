@@ -49,10 +49,10 @@ Not for: exploring data nobody has described (`data-profile`); changing anything
 4. **Dry run.** `python scripts/validate.py --in <stage folder> --out outputs/data-validate --check`
    This writes the reports but not the log. Close every gap. Look hard at any rule failing on more than half
    its rows: the rule is probably wrong, not the data.
-5. **Confirm.** Show the rules and the dry-run counts. The person sets `"confirmed": true`.
-   A yes given in words is recorded, never inferred: `data-project-layout`'s `scripts/record_confirmation.py
-   --config config/data-validate.json --by "<name>" --words "<their exact words>"` sets the flag and writes
-   `confirmed_by`, `confirmed_on` and `confirmed_words` beside it.
+5. **Confirm.** Show the rules and the dry-run counts. The person sets `"confirmed": true` with their name in
+   `confirmed_by`. A yes given in words is recorded, never inferred: `data-project-layout`'s
+   `scripts/record_confirmation.py --config config/data-validate.json --by "<name>" --words "<their exact words>"`
+   sets the flag and writes `confirmed_by`, `confirmed_on` and `confirmed_words` beside it.
 6. **Run** the same command without `--check`.
 7. **Report** from `validation.json` and `checks.csv`, never from memory: the verdict and its reasons; open
    findings by severity and table; rows with any finding out of rows checked; the passing checks, apart; what

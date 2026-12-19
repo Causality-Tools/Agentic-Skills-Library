@@ -30,7 +30,8 @@ about one underlying problem (`support-triage`).
 - The table's grain and key from `config/data-model.json`, or from the person.
 - Python with pandas.
 - Run from the project folder. `scripts/` and `assets/` are in this skill's folder; every other path is in the project.
-- A person who confirms the key, the fields that describe one entity, and sets `"confirmed": true`.
+- A person who confirms the key, the fields that describe one entity, and sets `"confirmed": true` with their name
+  in `confirmed_by`.
 
 ## Steps
 
@@ -48,7 +49,7 @@ about one underlying problem (`support-triage`).
    Read the printed counts and `outputs/find-duplicates/review.csv`.
 5. **Sense-check the counts** with the person. Many exact copies, or a long tier 3 list, usually mean the key or
    the entity fields are wrong.
-6. **Confirm.** The person sets `"confirmed": true`.
+6. **Confirm.** The person sets `"confirmed": true` with their name in `confirmed_by`.
    A yes given in words is recorded, never inferred: `data-project-layout`'s `scripts/record_confirmation.py
    --config config/find-duplicates.json --by "<name>" --words "<their exact words>"` sets the flag and writes
    `confirmed_by`, `confirmed_on` and `confirmed_words` beside it.

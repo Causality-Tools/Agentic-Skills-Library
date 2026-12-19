@@ -49,12 +49,11 @@ or masking personal columns (use `protect-personal-data`); a table of counts for
      Where the trailing zeros mean something, the column is `text`.
    Set `"csv_bom": true` only for a recipient whose spreadsheet needs the byte-order mark to read UTF-8.
    Run the check again with `--config config/export-dataset.json`.
-3. **A person confirms** the config and sets `"confirmed": true`; note who in `logs/decisions.md`.
-   Without it every column is exported as text in every format, which loses nothing.
-   A yes given in words is recorded, never inferred: `data-project-layout`'s `scripts/record_confirmation.py
-   --config config/export-dataset.json --by "<name>" --words "<their exact words>"` sets that flag and writes
-   `confirmed_by`, `confirmed_on` and `confirmed_words` beside it.
-   `"personal_ok": true` is theirs alone to set, never yours.
+3. **A person confirms** the config and sets `"confirmed": true` with their name in `confirmed_by`; note who in
+   `logs/decisions.md`. Without it every column is exported as text in every format, which loses nothing. A yes
+   given in words is recorded, never inferred: `data-project-layout`'s `scripts/record_confirmation.py --config
+   config/export-dataset.json --by "<name>" --words "<their exact words>"` sets that flag and writes `confirmed_by`,
+   `confirmed_on` and `confirmed_words` beside it. `"personal_ok": true` is theirs alone to set, never yours.
 4. **Export**: the same command without `--check`. Each format is written, read back and compared with
    the source cell by cell. Read every line it prints.
 5. **Act on what it found.** A typed column "kept as text" holds values that do not fit: do not edit

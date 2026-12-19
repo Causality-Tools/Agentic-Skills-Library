@@ -33,7 +33,8 @@ else                           # the columns as the fixture has them
   IT="$SK/data-intake/scripts/intake.py"
   run 0 "intake check" py "$IT" --in "$W/received" --out . --check
   run 2 "intake drafts its plan and stops" py "$IT" --in "$W/received" --out .
-  person config/data-intake.json confirmed=true params.as_of="\"$ASOF\"" params.purpose='"chain test"' params.source='"invented fixture"'
+  person config/data-intake.json confirmed=true params.as_of="\"$ASOF\"" params.purpose='"chain test"' params.source='"invented fixture"' \
+    confirmed_by="\"$WHO\"" confirmed_on="\"$TODAY\""
   run 0 "intake" py "$IT" --in "$W/received" --out .
   mkdir -p data/ready && cp data/work/data-intake/events.csv data/work/data-intake/requests.csv data/work/data-intake/sites.csv data/ready/
   decide "as-of $ASOF; events, requests and sites copied to data/ready as the ready data for this test"
@@ -179,7 +180,9 @@ run 0 "count table" py "$SK/disclosure-check/scripts/count_table.py" --in output
 DC="$SK/disclosure-check/scripts/disclosure_check.py"; DCA="--in data/work/disclosure-check/events_by_area_group.csv --out outputs/disclosure-check --config config/disclosure-check.json"
 run 0 "disclosure check" py "$DC" $DCA --check
 run 2 "disclosure refused unconfirmed" py "$DC" $DCA
-person config/disclosure-check.json confirmed=true
+person config/disclosure-check.json confirmed=true confirmed_by='"Test stand-in"' confirmed_on="\"$TODAY\""
+run 2 "disclosure refused: confirmed by a stand-in" py "$DC" $DCA
+person config/disclosure-check.json confirmed_by="\"$WHO\""
 run 0 "disclosure" py "$DC" $DCA
 decide "minimum count 5, no rounding, zeros shown; nothing withheld"
 end_stage

@@ -105,8 +105,9 @@ These add to section 4.
 - **A skill that changes data has a check-only pass** that applies the same rules and reports what would change.
 - **Rules live in `config/<skill>.json`.** A script that changes data, or that applies a rule a person must agree
   before the numbers are seen (a measure, a comparison, a rating rule), refuses to run unless the config has
-  `"confirmed": true`. Claude sets that flag only on a person's words, with
-  `data-project-layout/scripts/record_confirmation.py`, which records beside it who said it, when, and the words.
+  `"confirmed": true` and the person's name in `confirmed_by` (never blank, a test or a stand-in). Claude sets them
+  only on a person's words, with `data-project-layout/scripts/record_confirmation.py`, which also records when, and
+  the words.
 - **Everything is logged, and removals can be undone.** Every changed cell goes in `logs/changes.csv`; removed
   rows go to a side file, never the bin. No silent filling of missing values: a filled cell is marked.
 - **Every number can be traced** to a table, a rule and a count of rows. State the denominator.

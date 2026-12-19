@@ -30,6 +30,15 @@ MISSING = ["", "n/a", "na", "null", "none", "unknown", "-", "?"]
 STOPS = {"unresolved_pct": 5, "to_blank_pct": 20, "filled_pct": 5}
 
 
+STAND_IN = re.compile(r"(?<![\w-])(?:stand[- ]?in|test)(?![\w-])", re.I)   # a name that is a test or stand-in is never a person's yes
+
+
+def confirmed(cfg):
+    """A person confirmed it: "confirmed": true, and their name in confirmed_by, never blank, a test or a stand-in."""
+    who = str(cfg.get("confirmed_by") or "").strip()
+    return cfg.get("confirmed") is True and bool(who) and not STAND_IN.search(who)
+
+
 def stop(msg):
     print(f"STOP: {msg}")
     sys.exit(2)
@@ -202,8 +211,8 @@ def main():
     ap.add_argument("--check", action="store_true", help="value-summary.csv only: no table, no log")
     a = ap.parse_args()
     cfg = load_json(a.config, "config")
-    if not a.check and cfg.get("confirmed") is not True:
-        stop('the config is not confirmed. Run with --check, show the result, and let a person set "confirmed": true.')
+    if not a.check and not confirmed(cfg):
+        stop('the config is not confirmed. Run with --check, show the result, and let a person set "confirmed": true and their name in confirmed_by.')
     data, out, rep = read_tables(a.src), safe_out(a.out, make=False), safe_out(a.reports)
     missing = {str(m).strip().casefold() for m in cfg.get("missing", MISSING)}
     limits = {**STOPS, **cfg.get("stop", {})}

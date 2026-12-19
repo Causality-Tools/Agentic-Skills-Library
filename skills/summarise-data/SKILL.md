@@ -47,7 +47,7 @@ items have no outcome yet (`outcome-rates`); counts by area on a map (`spatial-s
    columns; the overall total is always added. For every measure, say where rows with a missing value go: in the
    denominator, or in neither count.
 3. **Confirm.** Show the measure table and the groupings and ask, in one message, whether each definition is right.
-   The person sets `"confirmed": true`. Never set it yourself.
+   The person sets `"confirmed": true` with their name in `confirmed_by`. Never set it yourself.
 4. **Check.** Run `python scripts/summarise.py --in <table> --out outputs/summarise-data --config config/measures.json --check`.
    It prints the rows each rule matches, rows with a missing value in a rule column, and missing group values. It
    writes nothing. Fix the rules, not the data.

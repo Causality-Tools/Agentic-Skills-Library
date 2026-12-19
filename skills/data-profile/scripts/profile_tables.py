@@ -38,6 +38,15 @@ ROUTE = "clean-dates clean-values clean-locations find-duplicates protect-person
 RANK = {"blocker": 0, "major": 1, "minor": 2}
 
 
+STAND_IN = re.compile(r"(?<![\w-])(?:stand[- ]?in|test)(?![\w-])", re.I)   # a name that is a test or stand-in is never a person's yes
+
+
+def confirmed(cfg):
+    """A person confirmed it: "confirmed": true, and their name in confirmed_by, never blank, a test or a stand-in."""
+    who = str(cfg.get("confirmed_by") or "").strip()
+    return cfg.get("confirmed") is True and bool(who) and not STAND_IN.search(who)
+
+
 def shape(v):
     """The pattern of a value: digits become 9, runs of capitals A, runs of small letters a (05/08/2026 is 99/99/9999)."""
     s = "".join("9" if c.isdigit() else ("A" if c.isupper() else "a") if c.isalpha() else c for c in v)
@@ -89,7 +98,7 @@ def profile(table, df, cfg, finds):
         elif distinct <= max(20, 0.05 * m): kind = "category"
         else: kind = "text"
         shapes = v.map(shape).value_counts()
-        show = cfg.get("confirmed") is True and not personal and kind in ("date", "number", "category", "flag")
+        show = confirmed(cfg) and not personal and kind in ("date", "number", "category", "flag")
         nums = pd.to_numeric(v[is_num], errors="coerce")
         unreal = is_date & ~v.map(real_date) if kind == "date" else is_date & False
         good = v[is_iso & ~unreal].str[:10]
@@ -202,7 +211,7 @@ def main():
         frame(found, ["from_table", "from_column", "to_table", "to_column", "distinct_from", "found_in_to", "share", "to_is_unique"]).to_csv(out / "links.csv", index=False)
         table = lambda rows, names: ["| " + " | ".join(names) + " |", "|" + "---|" * len(names)] + ["| " + " | ".join(str(r[k]).replace("|", "/") for k in names) + " |" for r in rows] + [""]
         md = ["# Data profile", "", "Read-only: no table was changed. Counts, column names and row keys only; no value from a personal column, free text or an identifier.", "",
-              "" if cfg.get("confirmed") is True else "Values and ranges are withheld from every column until a person confirms the list of personal columns.", "",
+              "" if confirmed(cfg) else "Values and ranges are withheld from every column until a person confirms the list of personal columns.", "",
               "## Tables", ""] + table(summary, list(summary[0])) + ["## What looks wrong, most serious first", ""] + table(finds, fcols[:8])
         md += ["## Skills needed", ""] + [f"- `{k}`: {sum(f['route_to'] == k for f in finds)} finding(s)" for k in ROUTE + ["data-intake"] if any(f["route_to"] == k for f in finds)] + [""]
         md += ["## Personal columns: a person confirms this list", ""] + [f"- `{c['table']}.{c['column']}` ({c['personal']})" for c in cols if c["personal"]] + ["", "## Links between tables", ""] + (table(found, list(found[0])) if found else ["None found.", ""])

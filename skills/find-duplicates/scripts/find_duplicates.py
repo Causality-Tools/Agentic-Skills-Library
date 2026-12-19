@@ -12,7 +12,7 @@ Tables the config does not name are copied through unchanged.
 --check writes review.csv only: no table, no side file, no log. A real run needs "confirmed": true.
 Exit 0 done, 1 a limit was passed (see the lines printed), 2 could not run.
 """
-import argparse, difflib, json, shutil, sys
+import argparse, difflib, json, re, shutil, sys
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -27,6 +27,15 @@ CHANGES = ["when", "skill", "table", "_row", "column", "old", "new", "rule"]
 ISSUES = ["when", "skill", "table", "_row", "column", "issue", "severity", "suggestion", "status"]
 REVIEW = ["table", "tier", "group", "_row", "rows_in_group", "kind", "differs_in", "reason"]
 MISSING = ["", "n/a", "na", "null", "none", "unknown", "-", "?"]
+
+
+STAND_IN = re.compile(r"(?<![\w-])(?:stand[- ]?in|test)(?![\w-])", re.I)   # a name that is a test or stand-in is never a person's yes
+
+
+def confirmed(cfg):
+    """A person confirmed it: "confirmed": true, and their name in confirmed_by, never blank, a test or a stand-in."""
+    who = str(cfg.get("confirmed_by") or "").strip()
+    return cfg.get("confirmed") is True and bool(who) and not STAND_IN.search(who)
 
 
 def stop(msg):
@@ -183,8 +192,8 @@ def main():
         cfg = json.loads(Path(a.config).read_text(encoding="utf-8"))
     except (OSError, ValueError) as e:
         stop(f"cannot read the config at {a.config}: {e}")
-    if not a.check and cfg.get("confirmed") is not True:
-        stop('the config is not confirmed. Run with --check, show the result, and let a person set "confirmed": true.')
+    if not a.check and not confirmed(cfg):
+        stop('the config is not confirmed. Run with --check, show the result, and let a person set "confirmed": true and their name in confirmed_by.')
     data, out, rep = read_tables(a.src), safe_out(a.out, make=not a.check), safe_out(a.reports)
     missing = [str(m).strip().casefold() for m in cfg.get("missing", MISSING)]
     review, changes, issues, stops, lines = [], [], [], [], []

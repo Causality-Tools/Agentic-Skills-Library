@@ -29,6 +29,15 @@ CHANGES = ["when", "skill", "table", "_row", "column", "old", "new", "rule"]
 ISSUES = ["when", "skill", "table", "_row", "column", "issue", "severity", "suggestion", "status"]
 
 
+STAND_IN = re.compile(r"(?<![\w-])(?:stand[- ]?in|test)(?![\w-])", re.I)   # a name that is a test or stand-in is never a person's yes
+
+
+def confirmed(cfg):
+    """A person confirmed it: "confirmed": true, and their name in confirmed_by, never blank, a test or a stand-in."""
+    who = str(cfg.get("confirmed_by") or "").strip()
+    return cfg.get("confirmed") is True and bool(who) and not STAND_IN.search(who)
+
+
 def stop(msg):
     print(f"clean-dates could not run: {msg}"); sys.exit(2)
 
@@ -150,8 +159,8 @@ def main():
     if "/data/raw/" in out.resolve().as_posix() + "/": stop("--out is inside data/raw/, which is never written to")
     try: cfg = json.loads(pathlib.Path(a.config).read_text(encoding="utf-8")) if a.config else {}
     except (OSError, ValueError) as e: stop(f"config not readable ({e})")
-    if not a.check and cfg.get("confirmed") is not True:
-        stop('the config does not hold "confirmed": true. A person sets it after reading the --check audit')
+    if not a.check and not confirmed(cfg):
+        stop('the config does not hold "confirmed": true and their name in confirmed_by. A person sets it after reading the --check audit')
     if src.is_file(): sys.exit(one(a, cfg, src, out, alone=True))
     files, named = sorted(src.glob("*.csv")), cfg.get("tables")
     absent = [t for t in named or {} if t not in [f.stem for f in files]]

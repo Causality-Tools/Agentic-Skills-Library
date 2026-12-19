@@ -38,7 +38,7 @@ Answers: **can anyone work out something about a person or a small group from th
    differencing patterns and the choice of numbers.
 3. **Draft `config/disclosure-check.json`** from [assets/disclosure-check.json](assets/disclosure-check.json) and
    ask, in one message: minimum count (5 and 10 are common), rounding base (1 for none), zeros shown or not. The
-   person sets `"confirmed": true`.
+   person sets `"confirmed": true` with their name in `confirmed_by`.
 4. **Write each table of counts** as a CSV: first column the row labels, one column per category, whole numbers,
    no totals. Keep these drafts out of `outputs/`, in `data/work/disclosure-check/`. From a long table with one
    row per combination, such as `summary.csv` of `summarise-data`:

@@ -128,7 +128,8 @@ it. Rules only: never data values about people.
 
 ### A yes given in words
 
-`"confirmed": true` is a person's decision. They set it in the file themselves, or they say yes in words and
+`"confirmed": true` is a person's decision. They set it in the file themselves, with their name in `confirmed_by`
+(the scripts refuse the flag without a name, or with a test or stand-in), or they say yes in words and
 Claude records exactly that, for any skill's config, with this skill's script:
 
 ```

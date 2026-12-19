@@ -43,12 +43,12 @@ Answers: **does every place name and every point refer to a real, known place, a
    config/clean-locations.json --check`. Read the counts per flag and `<table>.points-check.csv`: for `swapped`
    and `outside_area` the note says where the point really falls and how far out it is. Also count the rows that
    share exactly the same coordinates; the script does not.
-4. **Ask, in one message:** show the suggested mapping as a table of value, rows, suggestion and reason, and ask
-   the person to confirm or correct each line; ask what to do with values that have no suggestion; ask whether
-   proved swaps may be repaired. Write the answers into the config. The person sets `"confirmed": true`.
-   A yes given in words is recorded, never inferred: `data-project-layout`'s `scripts/record_confirmation.py
-   --config config/clean-locations.json --by "<name>" --words "<their exact words>"` sets the flag and writes
-   `confirmed_by`, `confirmed_on` and `confirmed_words` beside it.
+4. **Ask, in one message:** show the suggested mapping as a table of value, rows, suggestion and reason, and ask the
+   person to confirm or correct each line; ask what to do with values that have no suggestion; ask whether proved
+   swaps may be repaired. Write the answers into the config. The person sets `"confirmed": true` with their name in
+   `confirmed_by`. A yes given in words is recorded, never inferred: `data-project-layout`'s
+   `scripts/record_confirmation.py --config config/clean-locations.json --by "<name>" --words "<their exact words>"`
+   sets the flag and writes `confirmed_by`, `confirmed_on` and `confirmed_words` beside it.
 5. **Apply names**: the step 2 command without `--check`. A name changes only if it is a key of the mapping.
 6. **Apply points**: the step 3 command without `--check` and with `--in data/work/clean-locations/names`, so the
    point is tested against `<area>__clean`. Run both steps even when only one has work: a table with nothing to

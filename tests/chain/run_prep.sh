@@ -14,7 +14,7 @@ IN="$W/received"
 
 draft() { py -c 'import json,sys; c=json.load(open(sys.argv[1], encoding="utf-8")); c["confirmed"]=False
 json.dump(c, open(sys.argv[2], "w", encoding="utf-8"), indent=1, ensure_ascii=False)' "$C/$1" "config/$1"; }   # what Claude drafts
-confirm() { cp "$C/$1" "config/$1"; }                           # the test plays the person, setting the flag in the file
+confirm() { cp "$C/$1" "config/$1"; person "config/$1" confirmed_by="\"$WHO\"" confirmed_on="\"$TODAY\""; }   # the test plays the person: the flag and their name, in the file
 RC="$SK/data-project-layout/scripts/record_confirmation.py"
 said_yes() {                                                    # the test plays the person, saying yes in words to the draft
   run 0 "config $1 confirmed, the person's words recorded" py "$RC" --config "config/$1" --by "$WHO" --words "$2" --on "$TODAY"; }
@@ -35,6 +35,8 @@ run 0 "intake check" py "$SK/data-intake/scripts/intake.py" --in "$IN" --out . -
 run 2 "intake drafts its plan and stops" py "$SK/data-intake/scripts/intake.py" --in "$IN" --out .
 person config/data-intake.json confirmed=true params.purpose='"prepare service desk tables for analysis"' params.source='"service desk export, made up"' \
   params.as_of="\"$ASOF\"" params.period_start='"2025-11-01"' params.period_end="\"$ASOF\"" params.day_first=true
+run 2 "intake refused: the flag set by hand with no name" py "$SK/data-intake/scripts/intake.py" --in "$IN" --out .
+person config/data-intake.json confirmed_by="\"$WHO\"" confirmed_on="\"$TODAY\""
 run 0 "intake" py "$SK/data-intake/scripts/intake.py" --in "$IN" --out .
 run 0 "record intake" state --stage data-intake --status done --in data/work/data-intake
 end_stage

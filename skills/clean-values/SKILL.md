@@ -30,7 +30,7 @@ estimates a missing value.
 - `data-profile` output if there is one: it lists the variants.
 - Python with pandas.
 - Run from the project folder. `scripts/` and `assets/` are in this skill's folder; every other path is in the project.
-- A person who confirms every mapping and sets `"confirmed": true`.
+- A person who confirms every mapping and sets `"confirmed": true` with their name in `confirmed_by`.
 
 ## Steps
 
@@ -49,9 +49,9 @@ estimates a missing value.
    could not place; whether `1,234` means a thousand or a decimal; which blanks may be filled from the same
    entity and on what key. Never ask about, or show, values of personal columns.
 5. **Check again** with the answers in the config, until the summary shows what the person agreed. They set
-   `"confirmed": true`. A yes given in words is recorded, never inferred: `data-project-layout`'s `scripts/record_confirmation.py
-   --config config/clean-values.json --by "<name>" --words "<their exact words>"` sets the flag and writes
-   `confirmed_by`, `confirmed_on` and `confirmed_words` beside it.
+   `"confirmed": true` with their name in `confirmed_by`. A yes given in words is recorded, never inferred:
+   `data-project-layout`'s `scripts/record_confirmation.py --config config/clean-values.json --by "<name>" --words
+   "<their exact words>"` sets the flag and writes `confirmed_by`, `confirmed_on` and `confirmed_words` beside it.
 6. **Apply.** Run without `--check`. The script reads the output back and stops if any original column differs.
 7. **Report** cells changed by rule, cells still flagged, cells filled, and any limit passed.
 

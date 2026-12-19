@@ -29,7 +29,7 @@ Not for: tidying or converting values (`clean-values`, `clean-dates`, `clean-loc
 - Any existing dictionary, codebook or specification, and `data-profile` output if there is one.
 - Python with pandas.
 - Run from the project folder. `scripts/` and `assets/` are in this skill's folder; every other path is in the project.
-- A person who answers one message of questions and sets `"confirmed": true`.
+- A person who answers one message of questions and sets `"confirmed": true` with their name in `confirmed_by`.
 
 ## Steps
 
@@ -54,10 +54,10 @@ Not for: tidying or converting values (`clean-values`, `clean-dates`, `clean-loc
    Read `outputs/schema-map/column-map.csv`. Clear every blocker. Look at `fit_pct`, the share of filled values
    that already look like the declared type: a low figure means the wrong source column, or values that need
    cleaning. Say which.
-7. **Confirm.** Show the person the column map and the dictionary. They set `"confirmed": true` in
-   `config/schema-map.json`. A yes given in words is recorded, never inferred: `data-project-layout`'s `scripts/record_confirmation.py
-   --config config/schema-map.json --by "<name>" --words "<their exact words>"` sets the flag and writes
-   `confirmed_by`, `confirmed_on` and `confirmed_words` beside it.
+7. **Confirm.** Show the person the column map and the dictionary. They set `"confirmed": true` with their name in
+   `confirmed_by` in `config/schema-map.json`. A yes given in words is recorded, never inferred:
+   `data-project-layout`'s `scripts/record_confirmation.py --config config/schema-map.json --by "<name>" --words
+   "<their exact words>"` sets the flag and writes `confirmed_by`, `confirmed_on` and `confirmed_words` beside it.
 8. **Apply.** Run the same command without `--check`. It stops, writing no table, while any blocker remains.
 9. **Report** the counts printed, the issues left open, and which skill takes each.
 

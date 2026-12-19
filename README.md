@@ -34,8 +34,8 @@ Every skill keeps the same house rules ([CONVENTIONS.md](CONVENTIONS.md)); for d
 
 - **Inputs are never edited.** Raw files are fingerprinted; every later table is a new file.
 - **Look first, change second.** A skill audits and reports before it changes anything.
-- **Claude drafts, a person confirms.** A change runs only from a config a person confirmed, in the file or in
-  words recorded with their name and the day.
+- **Claude drafts, a person confirms.** A change runs only from a config a person confirmed with their name: in the
+  file, or in words recorded with the day. A test or stand-in name is refused.
 - **Everything is logged.** One change log and one issues list for the whole project, keyed by a stable row key.
 - **No personal data in outputs.** Reports and logs carry counts and row keys, never names or contact details.
 - **Results carry their uncertainty** and say what they cannot show.

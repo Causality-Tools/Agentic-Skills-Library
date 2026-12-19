@@ -42,7 +42,7 @@ Answers: **which dates can be trusted, which were rewritten, and which need a pe
    or no; the order for any column marked "order not proved" or with both orders proved.
 5. **Check again with the config**: add `--config config/clean-dates.json --check`. Read
    `outputs/clean-dates/<table>.dates-check.csv`: every cell that would be rewritten, blanked or flagged. Give the
-   person the counts by flag. They set `"confirmed": true`.
+   person the counts by flag. They set `"confirmed": true` with their name in `confirmed_by`.
    A yes given in words is recorded, never inferred: `data-project-layout`'s `scripts/record_confirmation.py
    --config config/clean-dates.json --by "<name>" --words "<their exact words>"` sets the flag and writes
    `confirmed_by`, `confirmed_on` and `confirmed_words` beside it.

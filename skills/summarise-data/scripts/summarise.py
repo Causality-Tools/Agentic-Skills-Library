@@ -17,7 +17,7 @@ One that fires ends the run with its name on the first line, unless a person lis
 Writes summary.csv, measures.csv and commands.json (the arguments that made them).
 Exit 0 done, 1 stopped by a rule (nothing written), 2 could not run.
 """
-import argparse, contextlib, io, json, math, os, pathlib, shlex, sys
+import argparse, contextlib, io, json, math, os, pathlib, re, shlex, sys
 try:
     import numpy as np, pandas as pd
     from scipy import stats
@@ -26,6 +26,15 @@ except ImportError as e:
 
 NUMERIC = {">": "gt", ">=": "ge", "<": "lt", "<=": "le"}
 STOPS, ACCEPTED = [], []                                             # stop rules that fired: not accepted, and accepted by a person
+
+
+STAND_IN = re.compile(r"(?<![\w-])(?:stand[- ]?in|test)(?![\w-])", re.I)   # a name that is a test or stand-in is never a person's yes
+
+
+def confirmed(cfg):
+    """A person confirmed it: "confirmed": true, and their name in confirmed_by, never blank, a test or a stand-in."""
+    who = str(cfg.get("confirmed_by") or "").strip()
+    return cfg.get("confirmed") is True and bool(who) and not STAND_IN.search(who)
 
 
 def stop_rule(rule, fired, what, cfg):
@@ -232,7 +241,7 @@ def main():
     if a.check:
         print("check only: nothing written")
         sys.exit(0)
-    if cfg.get("confirmed") is not True: stop("config is not confirmed. A person sets \"confirmed\": true after reading the measure table (--check shows it)")
+    if not confirmed(cfg): stop("config is not confirmed. A person sets \"confirmed\": true and their name in confirmed_by after reading the measure table (--check shows it)")
     out.mkdir(parents=True, exist_ok=True)
     res.to_csv(out / "summary.csv", index=False)
     defs.to_csv(out / "measures.csv", index=False)

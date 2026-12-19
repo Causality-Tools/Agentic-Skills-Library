@@ -30,6 +30,15 @@ FIT = {"integer": r"[+-]?\d+", "number": r"[+-]?(\d+\.?\d*|\.\d+)", "date": r"\d
        "datetime": r"\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}.*", "boolean": r"(?i)true|false"}
 
 
+STAND_IN = re.compile(r"(?<![\w-])(?:stand[- ]?in|test)(?![\w-])", re.I)   # a name that is a test or stand-in is never a person's yes
+
+
+def confirmed(cfg):
+    """A person confirmed it: "confirmed": true, and their name in confirmed_by, never blank, a test or a stand-in."""
+    who = str(cfg.get("confirmed_by") or "").strip()
+    return cfg.get("confirmed") is True and bool(who) and not STAND_IN.search(who)
+
+
 def stop(msg):
     print(f"STOP: {msg}")
     sys.exit(2)
@@ -114,8 +123,8 @@ def main():
     ap.add_argument("--check", action="store_true", help="report only: no table, no log")
     a = ap.parse_args()
     cfg = load_json(a.config, "mapping")
-    if not a.check and cfg.get("confirmed") is not True:
-        stop('the mapping is not confirmed. Run with --check, show the result, and let a person set "confirmed": true.')
+    if not a.check and not confirmed(cfg):
+        stop('the mapping is not confirmed. Run with --check, show the result, and let a person set "confirmed": true and their name in confirmed_by.')
     dic = load_json(cfg.get("dictionary", "config/dictionary.json"), "dictionary").get("tables", {})
     source, out, rep = read_tables(a.src), safe_out(a.out, make=not a.check), safe_out(a.reports)
     issues, cmap, renames, made = [], [], [], {}
@@ -126,7 +135,7 @@ def main():
     check_dictionary(dic, note)
     profile = Path(cfg.get("profile", "config/data-profile.json"))   # the personal list a person confirmed at the profile, by source names
     marked = load_json(profile, "profile config") if profile.is_file() else {}
-    agreed = marked.get("confirmed") is True
+    agreed = confirmed(marked)
     personal, cleared = (set(marked.get(k, [])) if agreed else set() for k in ("personal", "not_personal"))
     was_personal = lambda table, column: bool({column, f"{table}.{column}"} & personal) and not {column, f"{table}.{column}"} & cleared
     for target, m in cfg.get("tables", {}).items():

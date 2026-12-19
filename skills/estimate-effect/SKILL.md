@@ -45,8 +45,8 @@ Not for: describing a trend (`time-series`); projecting (`forecast`); comparing 
    after-period. It shows whether the changed unit and the comparison moved together before the change, three
    ways: a pretend change halfway through, the last 4 periods against the earlier ones, and drift in their ratio.
    A failure means the comparison is not one. Change the plan now, while the answer is still unseen.
-4. **A person confirms the plan** and sets `"confirmed": true`. After that it does not change. Anything tried
-   later is reported as exploratory, beside the planned result.
+4. **A person confirms the plan** and sets `"confirmed": true` with their name in `confirmed_by`. After that it does
+   not change. Anything tried later is reported as exploratory, beside the planned result.
 5. **Estimate.** Run `effect.py` without `--check`. It writes three designs, weakest first:
 
    | Design | Its counterfactual | Cannot rule out |

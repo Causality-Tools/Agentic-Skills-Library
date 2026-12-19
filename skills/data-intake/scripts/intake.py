@@ -30,6 +30,15 @@ EXT = {"xlsx": (".xlsx", ".xlsm"), "csv": (".csv", ".txt"), "tsv": (".tsv", ".ta
 csv.field_size_limit(2**31 - 1)
 
 
+STAND_IN = re.compile(r"(?<![\w-])(?:stand[- ]?in|test)(?![\w-])", re.I)   # a name that is a test or stand-in is never a person's yes
+
+
+def confirmed(cfg):
+    """A person confirmed it: "confirmed": true, and their name in confirmed_by, never blank, a test or a stand-in."""
+    who = str(cfg.get("confirmed_by") or "").strip()
+    return cfg.get("confirmed") is True and bool(who) and not STAND_IN.search(who)
+
+
 def now(): return dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 def slug(s): return re.sub(r"[^a-z0-9]+", "_", s.lower()).strip("_") or "table"
 def stop(message): print(f"could not run: {message}", file=sys.stderr); sys.exit(2)
@@ -173,7 +182,7 @@ def main():
             cpath.write_text(json.dumps(cfg, indent=1) + "\n", encoding="utf-8")
     else:
         cfg = json.loads(cpath.read_text(encoding="utf-8"))
-        if cfg.get("confirmed") is not True and not a.check: stop(f'{cpath} is not confirmed. A person sets "confirmed": true; Claude never does.')
+        if not confirmed(cfg) and not a.check: stop(f'{cpath} is not confirmed. A person sets "confirmed": true and their name in confirmed_by; Claude never does.')
     write = not a.check and not drafted                                 # a draft run and a check run write no data
 
     plan = {e["file"]: e for e in cfg.get("inputs", [])}
@@ -242,7 +251,7 @@ def main():
     print(f"\nfiles: {len(found)} found, {taken} {'taken in' if write else 'to take in'}, {len(found) - taken} refused or left out, {len(listed) - len(files)} lock or hidden file(s) ignored")
     print(f"tables: {written}, rows: {rows_out}")
     print(f"blockers: {blockers}, other notes: {len(issues) - blockers}" + ("" if write else " (nothing taken in yet)"))
-    if drafted and not a.check: stop(f'no confirmed plan yet. A draft is in {cpath}: a person checks it and sets "confirmed": true, then run this again.')
+    if drafted and not a.check: stop(f'no confirmed plan yet. A draft is in {cpath}: a person checks it and sets "confirmed": true and their name in confirmed_by, then run this again.')
     sys.exit(1 if blockers else 0)
 
 

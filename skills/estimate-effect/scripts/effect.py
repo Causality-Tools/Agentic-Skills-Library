@@ -20,7 +20,7 @@ designs-disagree. One that fires ends the run with its name on the first line, u
 in the plan. Writes effect.csv, periods.csv, checks.csv and commands.json (the arguments that made them).
 Exit 0 done, 1 stopped by a rule (nothing written), 2 could not run.
 """
-import argparse, contextlib, io, json, os, pathlib, shlex, sys
+import argparse, contextlib, io, json, os, pathlib, re, shlex, sys
 
 try:
     import numpy as np, pandas as pd
@@ -30,6 +30,15 @@ except ImportError as e:
 
 NB, SEED = 4000, 1          # draws and seed for the step-and-slope average only
 STOPS, ACCEPTED = [], []                                             # stop rules that fired: not accepted, and accepted by a person
+
+
+STAND_IN = re.compile(r"(?<![\w-])(?:stand[- ]?in|test)(?![\w-])", re.I)   # a name that is a test or stand-in is never a person's yes
+
+
+def confirmed(cfg):
+    """A person confirmed it: "confirmed": true, and their name in confirmed_by, never blank, a test or a stand-in."""
+    who = str(cfg.get("confirmed_by") or "").strip()
+    return cfg.get("confirmed") is True and bool(who) and not STAND_IN.search(who)
 
 
 def stop_rule(rule, fired, what, cfg):
@@ -132,8 +141,8 @@ def main():
         lo_d, hi_d = pd.Timestamp(cfg["window_start"]), pd.Timestamp(cfg["window_end"])
     except (OSError, ValueError, KeyError) as e:
         print(f"could not read the input or the config: {e!r}"); sys.exit(2)
-    if not a.check and cfg.get("confirmed") is not True:
-        print('the plan is not confirmed: a person sets "confirmed": true in the config before the effect is estimated. Use --check for the before-period checks.')
+    if not a.check and not confirmed(cfg):
+        print('the plan is not confirmed: a person sets "confirmed": true and their name in confirmed_by in the config before the effect is estimated. Use --check for the before-period checks.')
         sys.exit(2)
     undated = int(df[dc].isna().sum()); df = df.dropna(subset=[dc])
     k = np.floor((df[dc] - change).dt.days / P).astype(int).to_numpy()

@@ -15,7 +15,7 @@ compared period with period. checks.csv lists every check, passing
 ones included; logs/issues.csv gets the failing rows only. --check writes the reports but no log.
 Exit 0 ready, 1 not ready, 2 could not run.
 """
-import argparse, hashlib, json, sys
+import argparse, hashlib, json, re, sys
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -38,6 +38,15 @@ PERIOD = {"month": (r"\d{4}-\d{2}", "%Y-%m", "M", "YYYY-MM"), "year": (r"\d{4}",
 NEEDS_RULE = {"range": ["integer", "number", "date", "datetime"], "pattern": ["id"]}
 FIX = {"type": "clean-values or clean-dates", "allowed": "clean-values", "placeholder": "clean-values",
        "unique": "find-duplicates: its --check with these columns as the key lists the rows (outputs/find-duplicates/review.csv)", "in_table": "clean-values or data-model", "order": "clean-dates"}
+
+
+STAND_IN = re.compile(r"(?<![\w-])(?:stand[- ]?in|test)(?![\w-])", re.I)   # a name that is a test or stand-in is never a person's yes
+
+
+def confirmed(cfg):
+    """A person confirmed it: "confirmed": true, and their name in confirmed_by, never blank, a test or a stand-in."""
+    who = str(cfg.get("confirmed_by") or "").strip()
+    return cfg.get("confirmed") is True and bool(who) and not STAND_IN.search(who)
 
 
 def stop(msg):
@@ -299,13 +308,13 @@ def main():
     live = [i for i in done if i["status"] != "accepted"]
     gaps, block_on = count(run.checks, "result", "gap"), cfg.get("not_ready_on", ["blocker"])
     unchanged = all(sha(f) == before[f.stem] for f in files)
-    reasons = ([] if cfg.get("confirmed") is True else ["the rules are not confirmed by a person"]) \
+    reasons = ([] if confirmed(cfg) else ["the rules are not confirmed by a person"]) \
         + ([f"{gaps} checks have no rule and no recorded reason"] if gaps else []) \
         + [f"{count(live, 'severity', s)} open {s} findings" for s in block_on if count(live, "severity", s)] \
         + ([] if unchanged else ["an input file changed during the run"])
     result = {"verdict": "not ready" if reasons else "ready", "reasons": reasons,
               "decided_by": "ready when the rules are confirmed, every check ran or has a recorded reason, and no open finding is one of: " + ", ".join(block_on),
-              "rules_confirmed": cfg.get("confirmed") is True, "as_of": cfg.get("as_of"),
+              "rules_confirmed": confirmed(cfg), "as_of": cfg.get("as_of"),
               "checks": {k: count(run.checks, "result", k) for k in ("pass", "fail", "skipped", "gap")},
               "findings_open": {s: count(live, "severity", s) for s in ("blocker", "major", "minor")}, "findings_accepted": len(done) - len(live),
               "rows_with_open_findings": {t: {"rows": len(d), "with_findings": len({i["_row"] for i in live if i["table"] == t and i["_row"]})} for t, d in data.items()},

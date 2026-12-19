@@ -32,12 +32,12 @@ Answers: **what is in the data, and what looks wrong with it?**
    (`--check` prints the summary and writes nothing). This first pass shows counts and value shapes only.
 2. **Settle the personal columns first.** Draft `config/data-profile.json` with `"confirmed": false`, the script's
    list under `personal` (column names, or `table.column` for one table only), anything it missed, and anything
-   wrongly marked under `not_personal`. A person checks
-   the list and sets `"confirmed": true`. A yes given in words is recorded, never inferred: `data-project-layout`'s `scripts/record_confirmation.py
-   --config config/data-profile.json --by "<name>" --words "<their exact words>"` sets the flag and writes
-   `confirmed_by`, `confirmed_on` and `confirmed_words` beside it.
-   Run again with `--config config/data-profile.json`: values and ranges
-   now appear for category, flag, number and date columns. Until then, do not open the tables yourself.
+   wrongly marked under `not_personal`. A person checks the list and sets `"confirmed": true` with their name in
+   `confirmed_by`. A yes given in words is recorded, never inferred: `data-project-layout`'s
+   `scripts/record_confirmation.py --config config/data-profile.json --by "<name>" --words "<their exact words>"`
+   sets the flag and writes `confirmed_by`, `confirmed_on` and `confirmed_words` beside it. Run again with `--config
+   config/data-profile.json`: values and ranges now appear for category, flag, number and date columns. Until then,
+   do not open the tables yourself.
 3. **Read `findings.csv` from the top**: blockers, then majors, by rows affected. For each of the first 10, look
    at the example rows by `_row`, with the personal columns left out, and give the most likely cause (entry
    error, repeated record, coding or definition, export or format, late record, broken link, real but
