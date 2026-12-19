@@ -1,9 +1,18 @@
 # Agentic Skills Library
 
-Thirty-four general-purpose skills for Claude Code. Thirty-two are for working with data: from a request, through
-intake, cleaning and modelling, to analysis, review and a published result, written for any tabular data (orders,
-tickets, sensors, sites, staff). Two are for delivery: keeping a project's wiki true, and taking a backlog story
-from agreed to built. Each skill is a folder holding a `SKILL.md`, and often scripts, reference notes and templates.
+Forty-six general-purpose skills for Claude Code, in fourteen categories, grouped here in six:
+
+- **Data** (30): from a request, through intake, cleaning and modelling, to analysis, review and a published result,
+  written for any tabular data (orders, tickets, sensors, sites, staff).
+- **Docs & diagrams** (6): setting up a living wiki for a workspace, keeping it true, auditing it, recording
+  decisions, and drawing diagrams as editable files.
+- **Bids & proposals** (4): taking in a request for proposal, keeping a library of approved answers and proof,
+  answering, and reviewing before submission.
+- **Marketing** (3): a marketing wiki whose every claim has proof, positioning and messages, and customer stories.
+- **Delivery** (1): taking a backlog story from agreed to built.
+- **Authoring skills** (2): writing a skill to the house rules, and grading one.
+
+Each skill is a folder holding a `SKILL.md`, and often scripts, reference notes and templates.
 
 **Status: private.** It stays private until the licence of the skills it was adapted from is confirmed; see
 [NOTICE.md](NOTICE.md).
@@ -13,11 +22,12 @@ reusable version of each, with one project's names, pages and tools taken out.
 
 ## How the skills work together
 
-Every data skill keeps the same house rules ([CONVENTIONS.md](CONVENTIONS.md)):
+Every skill keeps the same house rules ([CONVENTIONS.md](CONVENTIONS.md)); for data they come to this:
 
 - **Inputs are never edited.** Raw files are fingerprinted; every later table is a new file.
 - **Look first, change second.** A skill audits and reports before it changes anything.
-- **Claude drafts, a person confirms.** A change runs only from a config file a person has marked confirmed.
+- **Claude drafts, a person confirms.** A change runs only from a config a person confirmed, in the file or in
+  words recorded with their name and the day.
 - **Everything is logged.** One change log and one issues list for the whole project, keyed by a stable row key.
 - **No personal data in outputs.** Reports and logs carry counts and row keys, never names or contact details.
 - **Results carry their uncertainty** and say what they cannot show.
@@ -28,8 +38,12 @@ approves between them. Each skill also works alone and names the skill to use ne
 ## Use it
 
 Claude Code finds a skill in a project's `.claude/skills/<name>/` or a person's own `~/.claude/skills/<name>/`.
-Copy the folders you want there, whole. In the AI Transformation extension, choose **Use a team folder** and pick this
-folder: the library then shows in the Agent Skills table, by category, to add to a project one skill at a time.
+Copy the folders you want there, whole.
+
+In the AI Transformation extension, choose **Use a team folder** and pick this folder. Every skill here then shows in
+the **Agent Skills** table, by category, with a switch that starts off. Switching one on copies it into the project and
+notes where it came from, so the table can say when this library has a newer version. Switch on what you use: Claude
+Code reads the description of every skill that is on at the start of each session.
 
 Scripts need Python 3.10 or later with pandas, numpy and scipy (openpyxl for workbooks, pyarrow for Parquet). Nothing
 else is installed, and no script contacts anything.
@@ -43,7 +57,7 @@ else is installed, and no script contacts anything.
 | --- | --- | --- |
 | [`analysis-brief`](skills/analysis-brief/SKILL.md) | what exactly are we being asked, and how will we know we have answered it? |  |
 | [`data-pipeline`](skills/data-pipeline/SKILL.md) | which skill runs next on this dataset, and is the data ready to use? | 1 |
-| [`data-project-layout`](skills/data-project-layout/SKILL.md) | where does every file go, and has anything changed that should not have? | 1 |
+| [`data-project-layout`](skills/data-project-layout/SKILL.md) | where does every file go, and has anything changed that should not have? | 2 |
 
 ### Explore & profile
 
@@ -116,8 +130,35 @@ else is installed, and no script contacts anything.
 
 | Skill | Answers | Scripts |
 | --- | --- | --- |
-| [`living-wiki`](skills/living-wiki/SKILL.md) | Which page owns this subject, and how do I change it so the wiki stays true? |  |
 | [`story-delivery`](skills/story-delivery/SKILL.md) | What is the next story, and how do I take it from agreed to built, checked, recorded and committed? |  |
+
+### Docs & diagrams
+
+| Skill | Answers | Scripts |
+| --- | --- | --- |
+| [`architecture-diagram`](skills/architecture-diagram/SKILL.md) | What is really in this system at this level, and what proves each box and each arrow? |  |
+| [`decision-record`](skills/decision-record/SKILL.md) | What exactly was decided, why, how firmly, and what would make us look at it again? |  |
+| [`draw-diagram`](skills/draw-diagram/SKILL.md) | How do I draw this so that it opens everywhere, reads at a glance and can be edited later? | 1 |
+| [`living-wiki`](skills/living-wiki/SKILL.md) | Which page owns this subject, and how do I change it so the wiki stays true? |  |
+| [`wiki-health`](skills/wiki-health/SKILL.md) | What is wrong with this wiki today, in the order it should be fixed, and which skill fixes each thing? | 1 |
+| [`wiki-setup`](skills/wiki-setup/SKILL.md) | What should this workspace's wiki hold, and what can truthfully be written on its first pages today? |  |
+
+### Bids & proposals
+
+| Skill | Answers | Scripts |
+| --- | --- | --- |
+| [`answer-library`](skills/answer-library/SKILL.md) | What can we truthfully say about ourselves, where is the proof, and who approved it? | 1 |
+| [`rfp-answer`](skills/rfp-answer/SKILL.md) | What do we say to each question, in the buyer's terms, that we can prove? |  |
+| [`rfp-intake`](skills/rfp-intake/SKILL.md) | What exactly is the buyer asking for, by when, how will it be scored, and should we bid? | 1 |
+| [`rfp-review`](skills/rfp-review/SKILL.md) | If the buyer scored this today, what would it get, and is it safe to submit? | 1 |
+
+### Marketing
+
+| Skill | Answers | Scripts |
+| --- | --- | --- |
+| [`case-study`](skills/case-study/SKILL.md) | What happened for this customer, what proves it, and what have they agreed we may say? |  |
+| [`marketing-wiki`](skills/marketing-wiki/SKILL.md) | What may we say about this product, to whom, and what proves each thing we say? | 1 |
+| [`positioning-messaging`](skills/positioning-messaging/SKILL.md) | For whom is this product the obvious choice, against what, and what do we say that we can prove? |  |
 
 ### Authoring skills
 
