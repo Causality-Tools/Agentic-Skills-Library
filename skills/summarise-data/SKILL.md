@@ -55,7 +55,7 @@ items have no outcome yet (`outcome-rates`); counts by area on a map (`spatial-s
    (region A is mostly one channel, region B another), add a `standardise` entry: `compare` is the groups, `over` is
    the factor. Report the crude and the standardised value side by side, and say what the standard is.
 7. **Read the result before reporting.** Group rows add up to the total for every grouping (the script checks and
-   exits 1 if not). Every estimate sits inside its interval. Rows flagged `small` are unstable.
+   stops if not). Every estimate sits inside its interval. Rows flagged `small` are unstable.
 8. **Report** each figure as estimate, interval, numerator and denominator, for example "12.4% (95% interval 11.1 to
    13.8; 310 of 2,500)". Add one line to `logs/decisions.md` for each definition a person decided.
 
@@ -69,6 +69,7 @@ standardising, or before comparing two groups.
   `interval` (the method, or the reason there is none), `small`, `note`.
 - `outputs/summarise-data/measures.csv`: the measure dictionary written from the config, so the definitions and the
   numbers cannot drift apart. Columns `measure`, `type`, `numerator_rule`, `denominator_rule`, `per`, `interval`, `note`.
+- `commands.json`: for each file here, the command that wrote it, and the stop rules accepted.
 
 ## Rules
 
@@ -83,12 +84,16 @@ standardising, or before comparing two groups.
 
 ## Stop and ask
 
-- A measure's rule column is missing in more than 5% of rows.
+A rule with a name is checked by the script. One that fires ends the run: exit 1, the first line
+`STOP <name>: ...`, nothing written. To go on regardless, a person adds the name to `"accept"` in
+`config/measures.json`. Never add it yourself.
+
+- `rule-column-missing`: a measure's rule column is missing in more than 5% of rows.
 - More than 10% of numerator rows fall in a group with no population or exposure.
-- The overall denominator is under 30: list the items instead of summarising.
+- `denominator-under-30`: the overall denominator is under 30. List the items instead of summarising.
 - A group has a numerator under 5 or a denominator under 30 and its figure would be a headline.
-- A proportion comes out above 1, or the groups do not add up to the total: a definition is wrong.
-- Standardising leaves a group with an empty stratum: choose a coarser factor or do not standardise.
+- `groups-do-not-add-up`: the groups do not add up to the total, or a proportion comes out above 1. A definition is wrong.
+- `empty-stratum`: standardising leaves a group with an empty stratum. Choose a coarser factor or do not standardise.
 
 ## Next
 

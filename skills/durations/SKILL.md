@@ -34,10 +34,9 @@ arriving (`reporting-lag`); repairing dates (`clean-dates`); projecting forward 
 
 1. **Look first.** Run
    `python scripts/duration_km.py --in <table> --start <col> --end <col> --extract <date> --out outputs/durations --check`
-   (`duration_fit.py` takes the same five). It prints an audit whose rows add up to the table:
-   finished, zero duration, open, unreadable dates, dates after the extract, end before start. An end before a start
-   is a date error: it is left out, listed in `logs/issues.csv`, and goes back to `clean-dates`. Zero durations are
-   kept; ask whether same-day finishes are real or an end date copied from the start.
+   (`duration_fit.py` takes the same five). It prints an audit whose rows add up to the table. An end before a
+   start is a date error: it is left out, listed in `logs/issues.csv`, and goes back to `clean-dates`. Zero
+   durations are kept; ask whether same-day finishes are real or an end date copied from the start.
 2. **Name the sampling.** This decides the method; read [references/censoring-and-truncation.md](references/censoring-and-truncation.md) if unsure.
 
    | The table holds | The bias if ignored | Do |
@@ -55,8 +54,7 @@ arriving (`reporting-lag`); repairing dates (`clean-dates`); projecting forward 
    another calculation needs the whole shape. Run `scripts/duration_fit.py` with `--recorded` set from answer 4
    (`day`, `floor` or `exact`). It fits lognormal, gamma and Weibull and writes three checks:
    - `fit_compare.csv`: AIC for each. A difference under 2 is no preference: report both tails.
-   - `fit_curve.csv`: fitted beside the empirical curve, day by day. Read it. A largest gap (`max_gap`) over 0.05
-     means no family fits: report step 3 only and say so.
+   - `fit_curve.csv`: fitted beside the empirical curve, day by day. Read it.
    - `fit_sensitivity.csv`: the fit with no correction, and plain percentiles among items old enough to have nearly
      all finished. The second is in recorded whole days and should agree with the main fit to within a day.
 5. **Check it is one distribution.** Rerun step 3 with `--by start:quarter` (or `start:month`, `start:year`) and by
@@ -79,6 +77,7 @@ All in `outputs/durations/`.
 - `fit_curve.csv`: `day, empirical, lognormal, gamma, weibull`. `fit_sensitivity.csv`: `analysis, n, mean, median,
   p80, p95`.
 - `logs/issues.csv`: one row per excluded record, and one counting the zero durations.
+- `commands.json`: for each file here, the command that wrote it, and the stop rules accepted.
 
 Kaplan-Meier figures are in recorded days. Fitted figures are in continuous time, so under `--recorded floor` they
 sit about half a day above the recorded ones.
@@ -89,9 +88,8 @@ sit about half a day above the recorded ones.
 - Never report a median from finished items alone as the answer when open items exist.
 - Each duration describes only the items that had the start event. Say who is left out.
 - Groups with fewer than 30 items are flagged; fewer than 10 finished are not estimated.
-- Show both intervals when comparing groups. Intervals that do not overlap show a difference; overlapping ones
-  settle nothing, and never mean "no difference". A before and after split is not evidence of cause: that is
-  `estimate-effect`.
+- Show both intervals when comparing groups. Overlapping intervals settle nothing, and never mean "no
+  difference". A before and after split is not evidence of cause: that is `estimate-effect`.
 - Choose `--recorded` from how the data were made, not from which gives the better fit.
 - In tests the 95% intervals of a `truncated` fit held the truth 92% of the time: slightly narrow. Kaplan-Meier
   percentile intervals on whole days held 96 to 100%: wider than they need be. Say which applies.
@@ -99,16 +97,19 @@ sit about half a day above the recorded ones.
 
 ## Stop and ask
 
-- More than 2% of rows have an end before the start, or more than 5% have unreadable dates.
-- More than 20% of finished items have zero duration and nobody has confirmed same-day finishes.
-- `open_longer_than_95pct_of_finished` is over 0.05: some items may never finish. Ask what a blank end means
-  before quoting any percentile, and see `outcome-rates`.
-- Fewer than 30 finished items in the table.
-- The extract date is unknown, or dates fall after it.
-- No fitted family comes within 0.05 of the empirical curve and a fitted figure is needed.
+A rule with a name is checked by the script. One that fires ends the run: exit 1, the first line
+`STOP <name>: ...`, nothing written. To go on regardless, a person adds the name to `"accept"` in
+`config/durations.json`, passed to either script with `--config`. Never add it yourself.
+
+- `end-before-start`: more than 2% of rows end before they start. `unreadable-dates`: more than 5% cannot be read.
+- `zero-durations`: more than 20% of finished items have zero duration. Accept once same-day finishes are confirmed.
+- `never-finishing`: `open_longer_than_95pct_of_finished` is over 0.05. Ask what a blank end means before quoting
+  any percentile, and see `outcome-rates`.
+- `few-finished`: fewer than 30 finished items (under 10, neither script runs).
+- `dates-after-extract`: dates fall after the extract date. Also stop when that date is unknown.
+- `no-family-fits`: the chosen family is more than 0.05 from the empirical curve. Report step 3 only.
 
 ## Next
 
 `quantify-uncertainty` to rate the figures; `outcome-rates` for the share ending each way (it reads the same
-table and works out its own timing, so no file is handed on);
-`method-check` before trusting a fit on thin data; `data-report` to present it.
+table, so no file is handed on); `method-check` before trusting a fit on thin data; `data-report` to present it.

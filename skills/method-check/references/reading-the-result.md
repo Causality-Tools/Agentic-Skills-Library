@@ -108,3 +108,9 @@ count since finalised), score that too: it is the stronger test, and both belong
 - The verdict is quoted beside a result of a different kind from the one tested.
 
 Keep `config/method-check.json`, the generator and `verdict.md` together so the check can be repeated as it was.
+
+## Options of the script
+
+`--in`, `--out`, `--by`, `--cluster`, `--where`, `--check`, and `--config` with these keys: `nominal` (0.95, the
+coverage claimed), `min_trials` (50), `bias_tolerance_pct` (5), `n_boot` (2000) and `seed` (1) for the
+resampling of whole runs, `accept`. The loop `assets/run_trials.py` takes `--out` and `--runs`.

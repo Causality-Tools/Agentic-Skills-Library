@@ -11,9 +11,13 @@ Each measure is a count, proportion, rate or ratio with its numerator, denominat
   count       no interval: it is a count of the rows held, not an estimate
 Standardised rows weight each stratum's value by one shared make-up (direct standardisation): a gamma interval
 for rates, and for proportions the strata's Wilson limits combined by square-and-add.
---check prints what each rule matches and writes nothing. Exit 0 done, 1 done with blockers, 2 could not run.
+--check prints what each rule matches and writes nothing.
+Stop rules (SKILL.md, Stop and ask): rule-column-missing, denominator-under-30, groups-do-not-add-up, empty-stratum.
+One that fires ends the run with its name on the first line, unless a person listed it under "accept" in the config.
+Writes summary.csv, measures.csv and commands.json (the arguments that made them).
+Exit 0 done, 1 stopped by a rule (nothing written), 2 could not run.
 """
-import argparse, json, math, pathlib, sys
+import argparse, contextlib, io, json, math, os, pathlib, shlex, sys
 try:
     import numpy as np, pandas as pd
     from scipy import stats
@@ -21,6 +25,43 @@ except ImportError as e:
     print(f"missing package: {e.name}"); sys.exit(2)
 
 NUMERIC = {">": "gt", ">=": "ge", "<": "lt", "<=": "le"}
+STOPS, ACCEPTED = [], []                                             # stop rules that fired: not accepted, and accepted by a person
+
+
+def stop_rule(rule, fired, what, cfg):
+    """A 'Stop and ask' rule of SKILL.md. Fired, it ends the run unless the config's "accept" list names it."""
+    if fired and rule in (cfg.get("accept") or []):
+        ACCEPTED.append(rule)
+        print(f"accepted by a person in the config: {rule}: {what}")
+    elif fired:
+        STOPS.append(f"STOP {rule}: {what}")
+
+
+def stop_here():
+    """Ends the run when a rule fired and was not accepted: exit 1, nothing written."""
+    if STOPS:
+        print(f'{len(STOPS)} stop rule(s) fired: nothing written. Deal with the cause, or a person adds the rule to "accept" in the config')
+        sys.exit(1)
+
+
+def stops_first(main):
+    """Runs main and prints any STOP line before everything else: the first line of a stopped run names the rule."""
+    held = io.StringIO()
+    try:
+        with contextlib.redirect_stdout(held):
+            main()
+    finally:
+        sys.stdout.write("".join(s + "\n" for s in STOPS) + held.getvalue())
+
+
+def record(out, wrote):
+    """commands.json beside the outputs: for each file, the script and arguments that wrote it, so it can be traced and rerun."""
+    f = pathlib.Path(out) / "commands.json"
+    log = json.loads(f.read_text(encoding="utf-8")) if f.is_file() else {}
+    args = [os.path.relpath(x) if os.path.isabs(x) else x for x in sys.argv[1:]]           # no path from above the project
+    for name in wrote:
+        log[name] = dict(command=shlex.join([pathlib.Path(__file__).name] + args), accepted=sorted(set(ACCEPTED)))
+    f.write_text(json.dumps(log, indent=1, sort_keys=True) + "\n", encoding="utf-8")
 
 
 def stop(msg):
@@ -148,17 +189,20 @@ def main():
     small = cfg.get("small", {"numerator": 5, "denominator": 30})
     print(f"rows {len(df)}; groupings {len(groupings)}; measures {len(measures)}; level {level}")
     for c in gcols: print(f"  group column {c}: {int((df[c] == label).sum())} rows missing, shown as {label}")
-    rows, blockers = [], 0
+    rows = []
     for me in measures:
         per = float(me.get("per", 1)); used = {c[0] for c in (me.get("numerator") or []) + (me.get("denominator") or [])}
         undetermined = int(pd.concat([blank(df[c]) for c in used], axis=1).any(axis=1).sum()) if used else 0
         total = cells(df, me, [], extra)
         print(f"  {me['name']} ({me['type']}): numerator {total['num'].iloc[0]:g}, denominator {total['den'].iloc[0]:g}, rows with a missing value in a rule column {undetermined}")
+        stop_rule("rule-column-missing", undetermined > 0.05 * len(df), f"measure {me['name']}: {undetermined} of {len(df)} rows have a missing value in a rule column, over 5%", cfg)
+        stop_rule("denominator-under-30", me["type"] != "count" and total["den"].iloc[0] < 30,
+                  f"measure {me['name']}: the overall denominator is {total['den'].iloc[0]:g}, under 30: list the items instead of summarising", cfg)
         for cols in groupings:
             c = cells(df, me, cols, extra)
             if c is None: print(f"    by {'+'.join(cols)}: skipped, the exposure table has no such column"); continue
             ok = math.isclose(c["num"].sum(), total["num"].iloc[0]) and (me["type"] == "count" or math.isclose(c["den"].sum(), total["den"].iloc[0]))
-            if not ok: blockers += 1; print(f"    BLOCKER by {'+'.join(cols)}: groups do not add up to the total")
+            stop_rule("groups-do-not-add-up", not ok, f"measure {me['name']} by {'+'.join(cols)}: the groups do not add up to the total: a definition is wrong", cfg)
             for key, r in zip(c["key"], c.to_dict("records")):
                 e, lo, hi, how = estimate(me["type"], r["num"], r["den"], alpha, z, per)
                 sm = r["num"] < small["numerator"] or (me["type"] != "count" and not (r["den"] >= small["denominator"]))
@@ -171,6 +215,7 @@ def main():
         if c is None: stop(f"standardise '{s['measure']}': the exposure table lacks {s['compare'] + s['over']}")
         per = float(me.get("per", 1))
         for g, k, n, e, lo, hi, how, crude, least in standardised(c, me["type"], alpha, z, per, len(s["compare"]), s.get("weights")):
+            stop_rule("empty-stratum", how.startswith("none"), f"standardising {me['name']} over {'+'.join(s['over'])} leaves group {'+'.join(map(str, g))} with an empty stratum", cfg)
             rows.append({"measure": me["name"], "type": me["type"] + "_standardised", "group_by": "+".join(s["compare"]), **dict(zip(s["compare"], g)), "numerator": k, "denominator": n,
                          "estimate": e, "lower": lo, "upper": hi, "per": per if me["type"] == "rate" else "", "interval": how, "small": "yes" if k < small["numerator"] or least < small["denominator"] else "",
                          "note": f"standardised over {'+'.join(s['over'])} to {'given weights' if s.get('weights') else 'the make-up of all rows'}; crude {crude:.6g}"})
@@ -182,14 +227,18 @@ def main():
     defs = pd.DataFrame([{"measure": m["name"], "type": m["type"], "numerator_rule": words(m.get("numerator")),
                           "denominator_rule": "" if m["type"] == "count" else f"sum of {m['exposure']['column']} in {m['exposure'].get('file', 'the same rows')}" if m["type"] == "rate" else words(m.get("denominator")),
                           "per": m.get("per", ""), "interval": estimate(m["type"], 1, 2, alpha, z, 1)[3], "note": m.get("note", "")} for m in measures])
-    print(f"summary rows {len(res)}; flagged small {int((res['small'] == 'yes').sum())}; blockers {blockers}")
-    if a.check: print("check only: nothing written"); sys.exit(1 if blockers else 0)
+    print(f"summary rows {len(res)}; flagged small {int((res['small'] == 'yes').sum())}; stop rules fired {len(STOPS)}, accepted {len(ACCEPTED)}")
+    stop_here()
+    if a.check:
+        print("check only: nothing written")
+        sys.exit(0)
     if cfg.get("confirmed") is not True: stop("config is not confirmed. A person sets \"confirmed\": true after reading the measure table (--check shows it)")
     out.mkdir(parents=True, exist_ok=True)
-    res.to_csv(out / "summary.csv", index=False); defs.to_csv(out / "measures.csv", index=False)
+    res.to_csv(out / "summary.csv", index=False)
+    defs.to_csv(out / "measures.csv", index=False)
+    record(out, ["summary.csv", "measures.csv"])
     print(f"wrote summary.csv ({len(res)} rows) and measures.csv ({len(defs)} rows)")
-    sys.exit(1 if blockers else 0)
 
 
 if __name__ == "__main__":
-    main()
+    stops_first(main)

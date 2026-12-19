@@ -8,10 +8,10 @@
 --rows and --cols name the two label columns, --value the column holding the count. --where keeps the rows where
 a column equals a value; give it once per condition. A combination with no row is written as 0.
 Writes one CSV: first column the row labels, one column per category, whole numbers, no totals. It is a draft,
-not for release, so it refuses to write inside outputs/ or data/raw/. --check prints the counts and writes
-nothing. Exit 0 done, 2 could not run.
+not for release, so it refuses to write inside outputs/ or data/raw/. Beside it goes commands.json (the arguments
+that made it). --check prints the counts and writes nothing. Exit 0 done, 2 could not run.
 """
-import argparse, pathlib, sys
+import argparse, json, os, pathlib, shlex, sys
 
 try:
     import pandas as pd
@@ -19,8 +19,21 @@ except ImportError as e:
     print(f"disclosure-check could not run: {e.name} is not installed"); sys.exit(2)
 
 
+ACCEPTED = []                                                        # this script has no stop rules
+
+
 def stop(msg):
     print(f"could not run: {msg}"); sys.exit(2)
+
+
+def record(out, wrote):
+    """commands.json beside the outputs: for each file, the script and arguments that wrote it, so it can be traced and rerun."""
+    f = pathlib.Path(out) / "commands.json"
+    log = json.loads(f.read_text(encoding="utf-8")) if f.is_file() else {}
+    args = [os.path.relpath(x) if os.path.isabs(x) else x for x in sys.argv[1:]]           # no path from above the project
+    for name in wrote:
+        log[name] = dict(command=shlex.join([pathlib.Path(__file__).name] + args), accepted=sorted(set(ACCEPTED)))
+    f.write_text(json.dumps(log, indent=1, sort_keys=True) + "\n", encoding="utf-8")
 
 
 def main():
@@ -52,6 +65,7 @@ def main():
         print("CHECK ONLY, nothing written"); sys.exit(0)
     out.parent.mkdir(parents=True, exist_ok=True)
     wide.rename_axis(columns=None).reset_index().to_csv(out, index=False)
+    record(out.parent, [out.name])
     print(f"DONE: wrote {out.name}")
 
 

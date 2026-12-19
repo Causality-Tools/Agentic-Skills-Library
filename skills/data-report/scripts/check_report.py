@@ -16,12 +16,42 @@ record-level or holds a personal column; the sections are there, headline first;
 no placeholder is left; images exist and have alt text; nothing that looks like contact details.
 
 --config (JSON, all optional): {"personal": [columns], "allow": [numbers that are settings, not findings],
-"sections": [headings], "max_rows": 500}. Exit 0 pass, 1 a check failed, 2 could not run.
+"sections": [headings], "max_rows": 500, "accept": [stop rules]}.
+Stop rules (SKILL.md, Stop and ask): check-failed, derived-figures (more than 5 listed as derived). One that fires puts
+its name on the first line and ends in exit 1. Only derived-figures may be listed under "accept", by a person. With
+--out the check's own report, report_check.csv, is always written. Exit 0 pass, 1 stopped by a rule, 2 could not run.
 """
-import argparse, csv, hashlib, html, json, pathlib, re, sys
+import argparse, contextlib, csv, hashlib, html, io, json, pathlib, re, sys
 
 SECTIONS = ["Headline", "Findings", "Data quality", "Methods", "Limits", "Sources"]
 MONTH = r"(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*"
+STOPS, ACCEPTED = [], []                                             # stop rules that fired: not accepted, and accepted by a person
+
+
+def stop_rule(rule, fired, what, cfg):
+    """A 'Stop and ask' rule of SKILL.md. Fired, it ends the run unless the config's "accept" list names it."""
+    if fired and rule in (cfg.get("accept") or []):
+        ACCEPTED.append(rule)
+        print(f"accepted by a person in the config: {rule}: {what}")
+    elif fired:
+        STOPS.append(f"STOP {rule}: {what}")
+
+
+def stop_here():
+    """Ends the run when a rule fired and was not accepted: exit 1."""
+    if STOPS:
+        print(f'{len(STOPS)} stop rule(s) fired. Deal with the cause and check again; where a rule may be accepted, a person adds it to "accept" in the config')
+        sys.exit(1)
+
+
+def stops_first(main):
+    """Runs main and prints any STOP line before everything else: the first line of a stopped run names the rule."""
+    held = io.StringIO()
+    try:
+        with contextlib.redirect_stdout(held):
+            main()
+    finally:
+        sys.stdout.write("".join(s + "\n" for s in STOPS) + held.getvalue())
 MASK = re.compile(r"```.*?```|`[^`\n]*`|\]\([^)]*\)|\d{4}-\d{2}-\d{2}(?:[T ]\d{2}:\d{2}(?::\d{2})?)?|\b\d{4}-(?:\d{2}|W\d{2}|Q[1-4])\b|\b\d{1,2}(?:st|nd|rd|th)?\s+" + MONTH + r"(?:\s+\d{4})?\b|\b"
                   + MONTH + r"\s+\d{4}\b|\b\d{1,2}:\d{2}\b|\b\d{1,2}/\d{1,2}/\d{2,4}\b", re.I | re.S)
 NUMBER = re.compile(r"(?<![\w.,])(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?(\s?%| per cent| percent| (?:percentage )?points?\b)?(?![\w]|[.,]\d)")
@@ -228,8 +258,10 @@ def main():
     fails = sum(r is False for r in results)
     print(f"{n_fig} figures, {len(sources)} sources, {len(derived)} derived, {fails} checks failed")
     print("This cannot tell whether a sentence is true: a person reads the report against its tables.")
-    sys.exit(1 if fails else 0)
+    stop_rule("check-failed", fails > 0, f"{fails} check(s) say FAIL: correct the build script or the table, rebuild, check again", {})
+    stop_rule("derived-figures", len(derived) > 5, f"{len(derived)} figures are listed as derived, more than 5: compute them in a table instead", cfg)
+    stop_here()
 
 
 if __name__ == "__main__":
-    main()
+    stops_first(main)

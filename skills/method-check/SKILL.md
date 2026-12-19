@@ -40,6 +40,8 @@ Not for: checking that a table is well formed (`data-validate`); judging one fin
 3. **Run the method exactly as for real**, once per run, each run on freshly invented data with its own seed.
    Change nothing between runs and never look at the truth while running. 200 runs place a 95% coverage within
    about 3 points; telling 95% from 90% takes about 300. `assets/run_trials.py` is a loop to copy and fill.
+   If the method's script has stop rules, settle in the plan whether the trial accepts them (every run answers)
+   or not (a stopped run is a run without an answer), and say which in the verdict.
 4. **Write one row per estimate** to `outputs/method-check/trials.csv`: `run, slice, condition, estimate, lower,
    upper, truth`. The truth is the value of the very quantity estimated: the planted rate for a rate, the count
    that later arrived for a forecast. A run that crashed or gave no answer stays in, with empty values.
@@ -73,9 +75,7 @@ All in `outputs/method-check/`.
   rel_half_width, interval_score`. First row `all`, then one per slice.
 - `method_check.json`: the verdict, the trial counts, the runs without an answer, the settings, the failing slices.
 - `verdict.md`: step 9.
-
-The script exits 1 when, over all the trials it was given, the intervals hold the truth less often than claimed
-or the bias is outside the tolerance.
+- `commands.json`: for each file here, the command that wrote it, and the stop rules accepted.
 
 ## Rules
 
@@ -89,12 +89,18 @@ or the bias is outside the tolerance.
 
 ## Stop and ask
 
-- The method is too slow for 50 runs: the script will answer "too few trials". Ask what to cut.
-- The script exits 1. Do not use the method's intervals on real data. Offer: another method, a wider interval
-  from `quantify-uncertainty`, or the figure with a plain warning and no interval.
+A rule with a name is checked by the script. One that fires ends the run: exit 1, the first line
+`STOP <name>: ...`. The verdict files are written all the same, and a failure reads `fails` in them whether
+accepted or not. To go on regardless, a person adds the name to `"accept"` in `config/method-check.json`.
+Never add it yourself.
+
+- `method-fails`: over all the trials given, the intervals hold the truth less often than claimed, or the bias
+  is outside the tolerance. Do not use the method's intervals on real data. Offer: another method, a wider
+  interval from `quantify-uncertainty`, or the figure with a plain warning and no interval.
+- `too-few-trials`: fewer independent runs than `min_trials` (50). If the method is too slow, ask what to cut.
+- `runs-without-answer`: more than 5% of runs give no answer.
 - The method passes only where the invented data matches its own assumptions.
 - The real data lies outside the tested range: smaller groups, more missing, later records.
-- More than 5% of runs give no answer.
 
 ## Next
 

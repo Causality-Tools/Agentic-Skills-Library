@@ -73,6 +73,7 @@ All in `outputs/quantify-uncertainty/`.
 - `<skill>/confidence.csv`: the rated table with `half_width, rating, reason` added.
 - `<skill>/confidence_rule.md`: the rule in words, with who confirmed it and when. Publish it beside the ratings.
 - A dated line in `logs/decisions.md` naming what each interval covers and leaves out.
+- `commands.json`: beside each script's files, the command that wrote it, and the stop rules accepted.
 
 ## Rules
 
@@ -88,11 +89,17 @@ All in `outputs/quantify-uncertainty/`.
 
 ## Stop and ask
 
-- Fewer than 10 independent units.
+A rule with a name is checked by the script. One that fires ends the run: exit 1, the first line
+`STOP <name>: ...`, nothing written. To go on regardless, a person adds the name to `"accept"` in
+`config/quantify-uncertainty.json` (`bootstrap.py` reads it with `--config`). Never add it yourself.
+
+- Fewer than 10 independent units: `bootstrap.py` exits 2. `under-30-units`: fewer than 30. Accepted, say
+  beside the figure that its interval is likely too narrow.
+- `resamples-without-value`: more than 5% of resamples give no value.
+- `mostly-low`: more than half the rated figures rate Low. The table is finer than the data supports: offer a
+  coarser breakdown.
 - An assumption with no source and no plausible range moves the headline by more than its interval.
 - The conclusion changes sign or crosses the decision threshold within the plausible range of any assumption.
-- More than 5% of resamples give no value.
-- More than half the figures rate Low: the table is finer than the data supports. Offer a coarser breakdown.
 
 ## Next
 

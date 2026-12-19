@@ -91,3 +91,33 @@ of the share captured, such as a sample audit. Say which population the share de
   `expected_seen` by month.
 - For a formal comparison, give the ratio or difference with its own interval (`summarise-data` describes how for
   finished data; `quantify-uncertainty` for resampling when items are still open).
+
+### Is it improving? Periods at the same maturity
+
+A period that started later has had less time to show the outcome, so compared as they stand today the newest
+period always looks best. Make the periods equal before comparing them.
+
+1. Group items by the period they started in (months or quarters). Choose a follow-up length of `m` days. A
+   period whose last item started fewer than `m` days before the as-of date is left out, not estimated.
+2. For each period count the items started in it, and those that had the outcome within `m` days of their own
+   start. An outcome that came later is not counted, for any period. Every item has then been watched for the
+   same `m` days, so the share needs no adjustment: give it with a Wilson interval.
+3. Put the interval on the difference, not on each period alone. Write a table in `data/work/outcome-rates/` with
+   the period and a column saying whether the outcome came within `m` days, then
+   `bootstrap.py --stat share --value <that column> --equals yes --by <period> --compare <later>,<earlier>`
+   (`quantify-uncertainty`). "No clear change" when the interval of the difference includes zero.
+4. Say "within `m` days" every time: it is lower than the eventual share. If the outcome now arrives sooner or
+   later than it did, the comparison at `m` days shows that too, so repeat it at a second, longer `m` on the older
+   periods before calling it an improvement.
+5. The script's adjusted share by start period (`--group`) is the same idea with a model in it. Use it only when
+   the periods are too young for a common `m`, and say that it assumes unchanged timing.
+
+A change with a known date is a different question: `estimate-effect`.
+
+## Options of the script
+
+`--floor` (0.5): below this share of eventual outcomes seen, nothing is quoted. `--reps` (500) and `--seed` (1): the
+resamples behind the adjusted interval. `--level` (0.95; also 0.9 or 0.99): the level of every interval.
+
+Each may be set in `--config` instead, under the same name with underscores (`start_col`, `end_col`, `outcome_col`, `as_of`); a flag on the command line wins. `--as-of` is the
+cut-off day, counted in.

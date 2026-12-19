@@ -25,7 +25,8 @@ cluster is more than chance.
 - Records with latitude and longitude in decimal degrees, or a column holding the area's key.
 - A boundary file in GeoJSON, in longitude and latitude, with one property that names each area uniquely.
 - For rates: population or exposure, one row per area, with the same key and for the same period.
-- The bundled script needs only the Python standard library. A geo library is optional (see the reference).
+- The bundled script needs only the Python standard library, hexagons included. A geo library is optional (see
+  the reference).
 - A person to confirm which location is meant (where it happened, or where it was recorded), the area level, the
   grid size and the population source.
 
@@ -39,8 +40,11 @@ cluster is more than chance.
 3. **Deal with rows not assigned.** They are never moved to the nearest area. Send them to `clean-locations`; until
    fixed they stay in the total as `(not assigned)`.
 4. **Choose the units.** Areas when each has a population and a name people use. Add `--grid-m <metres>` to see the
-   pattern inside areas: pick a size at which most occupied cells reach the minimum count, and state it. Use
-   hexagons instead only when a hexagon library is installed.
+   pattern inside areas: pick a size at which most occupied cells reach the minimum count, and state it. Squares
+   are the default: use them when cells must line up with other gridded data, nest into larger squares, or be
+   explained in one sentence. Add `--grid-shape hex` for hexagons, `--grid-m` across the flat sides, when the eye
+   will compare neighbours: all six are the same distance away and no cell touches another at a corner only.
+   Neither gives a rate: cells have no population.
 5. **Run** without `--check`. Add `--population <csv> --pop-key <col> --pop-col <col> --per <n>` for rates, and
    `--assigned data/work/spatial-summary/assigned.csv` to keep the row-level result. To repeat a run, keep the settings in
    `config/spatial-summary.json` (same names, with underscores) and pass `--config`.
@@ -52,7 +56,7 @@ cluster is more than chance.
    `disclosure-check` before anything is published.
 
 Read [references/geometry.md](references/geometry.md) before choosing a grid size or projection centre, explaining
-the method, using a geo or hexagon library, or changing the class breaks.
+the method, the hexagon arithmetic, using a geo library, or changing the class breaks.
 
 ## Outputs
 
@@ -63,10 +67,11 @@ In `outputs/spatial-summary/`:
 - `areas.geojson`: the boundaries with the key property and the same columns, ready to draw.
 - `cells.csv` (with a grid): one row per part of a cell inside one area. `cell`, `area`, `count`, `value_sum`,
   `cell_count`, `cell_parts`, `small`. A point outside every area keeps its cell, under `(not assigned)`.
-- `cells.geojson`: one square per cell with `cell`, `count`, `per_km2`, `small`, `class`.
+- `cells.geojson`: one square or hexagon per cell with `cell`, `count`, `per_km2`, `small`, `class`.
 - `breaks.json`: the measure and its scale, the breaks and the legend labels, for areas and for cells. Reuse
   on a different measure or scale is refused.
-- `method.json`: projection and centre, grid size, join key, rows by status, minimum count.
+- `method.json`: projection and centre, grid size and shape, join key, rows by status, minimum count.
+- `commands.json`: for each file here, the command that wrote it, and the stop rules accepted.
 - `data/work/spatial-summary/assigned.csv` (only with `--assigned`): `_row`, `area`, `cell`, `status`. Row level: never published.
 
 ## Rules
@@ -80,16 +85,22 @@ In `outputs/spatial-summary/`:
 - A count from 1 to 4 (below `--min-count`) is flagged `small`, gets no class, and is hatched on a map, not coloured.
 - The script's projection treats the earth as a sphere, so distances and areas can be out by up to about 0.5%
   (1% near the poles). Say so beside any area or density.
-- Keep the projection centre and grid size fixed across runs (`--centre`, `--grid-m`): cell names depend on them.
+- Keep the projection centre, grid size and shape fixed across runs (`--centre`, `--grid-m`, `--grid-shape`): cell
+  names depend on them.
 - A rate uses the population at risk in that area. Events that happen where people work or visit, set against
   where people live, mislead: say which population was used.
 
 ## Stop and ask
 
-- More than 2% of rows are not assigned, or any row lies inside more than one area.
-- A population is missing for an area that has records.
-- More than half of the occupied cells are below the minimum count: use a larger grid.
-- The data span more than 1,000 km, or sit within 10 degrees of a pole: use a geo library and a named projection.
+A rule with a name is checked by the script. One that fires ends the run: exit 1, the first line
+`STOP <name>: ...`, nothing written. To go on regardless, a person adds the name to `"accept"` in
+`config/spatial-summary.json`, passed with `--config`. Never add it yourself.
+
+- `not-assigned`: more than 2% of rows are not assigned. `overlapping-areas`: a row lies inside more than one area.
+- `population-missing`: a population is missing for an area that has records.
+- `cells-too-small`: more than half of the occupied cells are below the minimum count. Use a larger grid.
+- `span-too-wide`: the areas span more than 1,000 km, or come within 10 degrees of a pole. Use a geo library and a
+  named projection.
 - An area expected to have records has none: check the join key before reporting a zero.
 
 ## Next

@@ -1,23 +1,67 @@
 #!/usr/bin/env python3
-"""Assigns records to areas and to a square grid, then counts by area and by cell with rates. Standard library only.
+"""Assigns records to areas and to a grid of squares or hexagons, then counts by area and by cell with rates.
+Standard library only: the hexagons are plain arithmetic, no geo library.
 
 Run: python scripts/spatial_summary.py --in <table.csv> --areas <areas.geojson> --area-key <property> --out outputs/spatial-summary
          (--lat <col> --lon <col> | --area-col <column that already holds the area key>)
-         [--grid-m 5000] [--value <numeric column to sum>] [--population <csv> --pop-key <col> --pop-col <col>] [--per 1000]
+         [--grid-m 5000] [--grid-shape square|hex] [--value <numeric column to sum>] [--population <csv> --pop-key <col> --pop-col <col>] [--per 1000]
          [--min-count 5] [--classes 5] [--breaks <breaks.json to reuse>] [--centre <lat,lon>] [--assigned <row-level csv>]
          [--config <file>] [--check]
 
 Points are tested against area boundaries in longitude and latitude, as the boundary file defines them.
 Distances, the grid and areas in square km use a Lambert azimuthal equal-area projection of a sphere, in metres.
 Summary rows are (area, cell) parts, so the cells of an area add up to it exactly and no point changes area.
---check prints the counts and writes nothing. Exit 0 done, 1 done with unassigned rows, 2 could not run.
+--grid-shape hex makes the cells hexagons, points up, --grid-m metres across the flat sides (the distance between the
+centres of neighbours). Cell names are column_row for squares and h<column>_<row> (axial) for hexagons.
+--level is the level of the rate intervals (0.95). --check prints the counts and writes nothing.
+Stop rules (SKILL.md, Stop and ask): not-assigned, overlapping-areas, population-missing, cells-too-small, span-too-wide.
+One that fires ends the run with its name on the first line, unless a person listed it under "accept" in the config.
+Writes commands.json beside the outputs (the arguments that made them).
+Exit 0 done, 1 stopped by a rule (nothing written), 2 could not run.
 """
-import argparse, csv, json, math, pathlib, sys
+import argparse, contextlib, csv, io, json, math, os, pathlib, shlex, sys
 
 R = 6371007.2                                                        # radius of the sphere with the Earth's surface area, metres
-DEFAULTS = dict(lat=None, lon=None, area_col=None, grid_m=None, value=None, population=None, pop_key=None, pop_col=None, per=1000,
+DEFAULTS = dict(lat=None, lon=None, area_col=None, grid_m=None, grid_shape="square", value=None, population=None, pop_key=None, pop_col=None, per=1000,
                 min_count=5, classes=5, breaks=None, centre=None, assigned=None, level=0.95)
 NONE = "(not assigned)"
+STOPS, ACCEPTED = [], []                                             # stop rules that fired: not accepted, and accepted by a person
+
+
+def stop_rule(rule, fired, what, cfg):
+    """A 'Stop and ask' rule of SKILL.md. Fired, it ends the run unless the config's "accept" list names it."""
+    if fired and rule in (cfg.get("accept") or []):
+        ACCEPTED.append(rule)
+        print(f"accepted by a person in the config: {rule}: {what}")
+    elif fired:
+        STOPS.append(f"STOP {rule}: {what}")
+
+
+def stop_here():
+    """Ends the run when a rule fired and was not accepted: exit 1, nothing written."""
+    if STOPS:
+        print(f'{len(STOPS)} stop rule(s) fired: nothing written. Deal with the cause, or a person adds the rule to "accept" in the config')
+        sys.exit(1)
+
+
+def stops_first(main):
+    """Runs main and prints any STOP line before everything else: the first line of a stopped run names the rule."""
+    held = io.StringIO()
+    try:
+        with contextlib.redirect_stdout(held):
+            main()
+    finally:
+        sys.stdout.write("".join(s + "\n" for s in STOPS) + held.getvalue())
+
+
+def record(out, wrote):
+    """commands.json beside the outputs: for each file, the script and arguments that wrote it, so it can be traced and rerun."""
+    f = pathlib.Path(out) / "commands.json"
+    log = json.loads(f.read_text(encoding="utf-8")) if f.is_file() else {}
+    args = [os.path.relpath(x) if os.path.isabs(x) else x for x in sys.argv[1:]]           # no path from above the project
+    for name in wrote:
+        log[name] = dict(command=shlex.join([pathlib.Path(__file__).name] + args), accepted=sorted(set(ACCEPTED)))
+    f.write_text(json.dumps(log, indent=1, sort_keys=True) + "\n", encoding="utf-8")
 
 
 def stop(msg):
@@ -40,6 +84,28 @@ def projector(lat0, lon0):
         lon = l0 + math.atan2(x * math.sin(c), rho * math.cos(p0) * math.cos(c) - y * math.sin(p0) * math.sin(c))
         return round(math.degrees(lon), 6), round(math.degrees(lat), 6)
     return to_m, to_ll
+
+
+def hex_cell(x, y, w):
+    """Column and row (axial) of the hexagon holding a projected point. Hexagons point up and are w metres across the flats."""
+    r = w / math.sqrt(3)                                             # centre to corner
+    q, row = (math.sqrt(3) / 3 * x - y / 3) / r, (2 / 3 * y) / r     # fractional axial coordinates
+    third = -q - row                                                 # the third cube coordinate: the three add up to 0
+    cq, cr, ct = round(q), round(row), round(third)
+    dq, dr, dt = abs(cq - q), abs(cr - row), abs(ct - third)
+    if dq > dr and dq > dt:                                          # put right the coordinate that rounding moved most
+        cq = -cr - ct
+    elif dr > dt:
+        cr = -cq - ct
+    return cq, cr
+
+
+def hex_ring(cq, cr, w):
+    """The six corners of a hexagon in projected metres, closed."""
+    r = w / math.sqrt(3)
+    cx, cy = w * (cq + cr / 2), 1.5 * r * cr
+    pts = [(cx + r * math.cos(math.radians(60 * k + 30)), cy + r * math.sin(math.radians(60 * k + 30))) for k in range(6)]
+    return pts + pts[:1]
 
 
 def inside(x, y, rings):
@@ -107,6 +173,9 @@ def main():
             if len(pop) < len(pairs): stop(f"the population table repeats an area key ({len(pairs)} rows, {len(pop)} areas): give one row per area")
     except Exception as e: stop(f"{type(e).__name__}: {e}")
     out = pathlib.Path(a["out"]); key, by_name, size = cfg["area_key"], cfg["area_col"], float(cfg["grid_m"] or 0)
+    hexes = str(cfg["grid_shape"]).lower().startswith("hex")
+    if not hexes and str(cfg["grid_shape"]).lower() != "square": stop("--grid-shape is square or hex")
+    cell_km2 = (math.sqrt(3) / 2 if hexes else 1) * (size / 1000) ** 2
     if "data/raw" in out.resolve().as_posix() + "/": stop("refusing to write inside data/raw/")
     if not rows or not (by_name or (cfg["lat"] and cfg["lon"])): stop("needs rows, and either --lat and --lon or --area-col")
     for c in (by_name, cfg["lat"], cfg["lon"], cfg["value"]):
@@ -139,7 +208,9 @@ def main():
                 if not by_name:
                     hits = [n for n in names if areas[n]["box"][0] <= lon <= areas[n]["box"][2] and areas[n]["box"][1] <= lat <= areas[n]["box"][3] and any(inside(lon, lat, p) for p in areas[n]["polys"])]
                     area, st = (hits[0], "assigned" if len(hits) == 1 else "inside overlapping areas, first taken") if hits else (NONE, "outside every area")
-                if size: x, y = to_m(lon, lat); cell = f"{math.floor(x / size)}_{math.floor(y / size)}"
+                if size:
+                    x, y = to_m(lon, lat)
+                    cell = "h{}_{}".format(*hex_cell(x, y, size)) if hexes else f"{math.floor(x / size)}_{math.floor(y / size)}"
         status[st] = status.get(st, 0) + 1
         assigned.append(dict(_row=r.get("_row") or f"{stem}:{i}", area=area, cell=cell, status=st))
         try: v = float(r[cfg["value"]]) if cfg["value"] else 0.0
@@ -163,8 +234,11 @@ def main():
     cells, cell_tot = [], {}
     for (ar, c), k in parts.items():
         if c: cell_tot[c] = cell_tot.get(c, 0) + k
-    madec = saved.get("cells") or {}; cb = madec.get("breaks") if size and madec.get("grid_m") else None   # breaks saved with no grid are not cell breaks
-    if cb is not None and madec["grid_m"] != size: stop(f"--breaks were made for a grid of {madec['grid_m']:g} m, not {size:g} m; make new breaks for this grid")
+    madec = saved.get("cells") or {}    # breaks saved with no grid are not cell breaks
+    cb = madec.get("breaks") if size and madec.get("grid_m") else None
+    shape = "hex" if hexes else "square"
+    if cb is not None and (madec["grid_m"], madec.get("shape", "square")) != (size, shape):
+        stop(f"--breaks were made for a {madec.get('shape', 'square')} grid of {madec['grid_m']:g} m, not a {shape} grid of {size:g} m; make new breaks for this grid")
     if cb is None: cb = class_breaks([k for k in cell_tot.values() if k >= least], int(cfg["classes"]))
     for (ar, c), k in sorted(parts.items()):
         if not c: continue
@@ -175,9 +249,24 @@ def main():
     print(f"rows {len(rows)}; assigned {len(rows) - unassigned}; not assigned {unassigned}; areas {len(names)}; areas with no rows {sum(1 for n in names if not count[n])}; "
           f"areas with no population {len(no_pop)}; population rows matching no area {len(stray)}")
     for st, k in sorted(status.items()): print(f"  {st}: {k}")
-    print(f"projection: Lambert azimuthal equal-area, sphere, centred {lat0},{lon0}; grid {size:g} m; cells {len(cell_tot)}; cell parts {len(cells)}; "
+    print(f"projection: Lambert azimuthal equal-area, sphere, centred {lat0},{lon0}; grid {size:g} m{' (hexagons)' if hexes and size else ''}; cells {len(cell_tot)}; cell parts {len(cells)}; "
           f"parts add up to areas {'yes' if adds_up else 'NO'}; small areas {sum(1 for t in table if t['small'])}")
-    if a["check"]: print("check only: nothing written"); sys.exit(1 if unassigned else 0)
+    corners = [to_m(x, y) for x in (min(b[0] for b in boxes), max(b[2] for b in boxes)) for y in (min(b[1] for b in boxes), max(b[3] for b in boxes))]
+    span_km = max(math.dist(p, q) for p in corners for q in corners) / 1000
+    polar = max(abs(b[i]) for b in boxes for i in (1, 3)) > 80
+    little = sum(1 for k in cell_tot.values() if k < least)
+    twice = status.get("inside overlapping areas, first taken", 0)
+    bare = [n for n in no_pop if count[n]]
+    stop_rule("not-assigned", unassigned > 0.02 * len(rows), f"{unassigned} of {len(rows)} rows are not assigned to an area, over 2%: clean-locations first", cfg)
+    stop_rule("overlapping-areas", twice > 0, f"{twice} rows lie inside more than one area: the boundary file overlaps", cfg)
+    stop_rule("population-missing", bool(bare), f"{len(bare)} areas with records have no population: {', '.join(bare[:5])}", cfg)
+    stop_rule("cells-too-small", little > len(cell_tot) / 2, f"{little} of {len(cell_tot)} occupied cells hold fewer than {least} records, more than half: use a larger grid", cfg)
+    stop_rule("span-too-wide", span_km > 1000 or polar,
+              f"the areas span {span_km:,.0f} km{' and come within 10 degrees of a pole' if polar else ''} (limit 1,000 km): use a geo library and a named projection", cfg)
+    stop_here()
+    if a["check"]:
+        print("check only: nothing written")
+        sys.exit(0)
 
     def write(name, recs, cols):
         with open(out / name, "w", newline="", encoding="utf-8") as f:
@@ -191,25 +280,28 @@ def main():
         write("cells.csv", cells, ["cell", "area", "count", "value_sum", "cell_count", "cell_parts", "small"])
         sq = []
         for c, k in sorted(cell_tot.items()):
-            ix, iy = (int(v) for v in c.split("_")); ring = [to_ll((ix + dx) * size, (iy + dy) * size) for dx, dy in ((0, 0), (1, 0), (1, 1), (0, 1), (0, 0))]
-            props = {"cell": c, "count": k, "per_km2": round(k / (size / 1000) ** 2, 4), "small": "yes" if k < least else "", "class": "" if k < least else sum(k >= b for b in cb)}
+            ix, iy = (int(v) for v in c.lstrip("h").split("_"))
+            ring = hex_ring(ix, iy, size) if hexes else [((ix + dx) * size, (iy + dy) * size) for dx, dy in ((0, 0), (1, 0), (1, 1), (0, 1), (0, 0))]
+            ring = [to_ll(x, y) for x, y in ring]
+            props = {"cell": c, "count": k, "per_km2": round(k / cell_km2, 4), "small": "yes" if k < least else "", "class": "" if k < least else sum(k >= b for b in cb)}
             sq.append(dict(type="Feature", properties=props, geometry=dict(type="Polygon", coordinates=[ring])))
         (out / "cells.geojson").write_text(json.dumps(dict(type="FeatureCollection", features=sq)), encoding="utf-8")
     rule = "classes of equal size over units at or above the minimum count; a value joins the class of the last break it reaches; reuse these breaks for every map of the same measure"
-    brk = dict(rule=rule, areas=dict(measure=measure, per=per if pop else None, breaks=ab, labels=labels(ab)), cells=dict(measure="count", grid_m=size or None, breaks=cb, labels=labels(cb)))
+    brk = dict(rule=rule, areas=dict(measure=measure, per=per if pop else None, breaks=ab, labels=labels(ab)), cells=dict(measure="count", grid_m=size or None, shape=shape if size else None, breaks=cb, labels=labels(cb)))
     (out / "breaks.json").write_text(json.dumps(brk, indent=1), encoding="utf-8")
     method = dict(input=a["src"], areas=cfg["areas"], join_key=key, projection="Lambert azimuthal equal-area on a sphere of radius 6371007.2 m", centre_lat=lat0, centre_lon=lon0,
-                  grid_m=size or None, rows=len(rows), status=status, areas_without_population=no_pop, population_rows_matching_no_area=len(stray), parts_add_up=adds_up,
-                  min_count=least, interval="exact Poisson" if pop else None, cell_id="column_row of the grid, counted from the projection centre")
+                  grid_m=size or None, grid_shape=shape if size else None, cell_km2=round(cell_km2, 6) if size else None, rows=len(rows), status=status, areas_without_population=no_pop, population_rows_matching_no_area=len(stray), parts_add_up=adds_up,
+                  min_count=least, interval="exact Poisson" if pop else None, cell_id="h<column>_<row>, axial, hexagons pointing up, counted from the projection centre" if hexes else "column_row of the grid, counted from the projection centre")
     (out / "method.json").write_text(json.dumps(method, indent=1), encoding="utf-8")
     if cfg["assigned"]:
         if "data/raw" in pathlib.Path(cfg["assigned"]).resolve().as_posix(): stop("refusing to write inside data/raw/")
         pathlib.Path(cfg["assigned"]).parent.mkdir(parents=True, exist_ok=True)
         with open(cfg["assigned"], "w", newline="", encoding="utf-8") as f:
             w = csv.DictWriter(f, fieldnames=["_row", "area", "cell", "status"]); w.writeheader(); w.writerows(assigned)
-    print(f"wrote areas.csv ({len(table) + 1} rows), areas.geojson, breaks.json, method.json" + (f", cells.csv ({len(cells)} rows), cells.geojson" if size else "") + f"; not assigned {unassigned}")
-    sys.exit(1 if unassigned else 0)
+    record(out, ["areas.csv", "areas.geojson", "breaks.json", "method.json"] + (["cells.csv", "cells.geojson"] if size else []))
+    print(f"wrote areas.csv ({len(table) + 1} rows), areas.geojson, breaks.json, method.json" + (f", cells.csv ({len(cells)} rows), cells.geojson" if size else "")
+          + f"; not assigned {unassigned}; stop rules accepted {len(ACCEPTED)}")
 
 
 if __name__ == "__main__":
-    main()
+    stops_first(main)

@@ -11,9 +11,14 @@ Run: python scripts/build_series.py --in data/ready/<table>.csv --out outputs/ti
 --last-complete is the last day whose records have settled: every period holding a later day is provisional
 (still filling) and stays out of the fit and the average. --hold-back gives a number of latest periods instead.
 Settings may come from --config (same names, underscores); a flag given on the command line wins.
---check prints the counts and writes nothing. Exit 0 done, 1 done with blockers, 2 could not run.
+--check prints the counts and writes nothing.
+Stop rules (SKILL.md, Stop and ask): date-missing, not-iso-date, dated-after-extract, groups-do-not-add-up, and for the
+growth of the total: growth-window-thin, trend-bends, counts-jump. One that fires ends the run with its name on the
+first line, unless a person listed it under "accept" in the config.
+Writes series.csv, growth.csv, method.json and commands.json (the arguments that made them).
+Exit 0 done, 1 stopped by a rule (nothing written), 2 could not run.
 """
-import argparse, json, math, pathlib, sys
+import argparse, contextlib, io, json, math, os, pathlib, shlex, sys
 try:
     import numpy as np, pandas as pd
     from scipy import stats
@@ -22,6 +27,43 @@ except ImportError as e:
 
 DAYS = ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"]
 DEFAULTS = dict(period="D", week_start="MON", group=None, start=None, end=None, ma=7, ma_kind="trailing", last_complete=None, hold_back=0, growth_window=8, level=0.95)
+STOPS, ACCEPTED = [], []                                             # stop rules that fired: not accepted, and accepted by a person
+
+
+def stop_rule(rule, fired, what, cfg):
+    """A 'Stop and ask' rule of SKILL.md. Fired, it ends the run unless the config's "accept" list names it."""
+    if fired and rule in (cfg.get("accept") or []):
+        ACCEPTED.append(rule)
+        print(f"accepted by a person in the config: {rule}: {what}")
+    elif fired:
+        STOPS.append(f"STOP {rule}: {what}")
+
+
+def stop_here():
+    """Ends the run when a rule fired and was not accepted: exit 1, nothing written."""
+    if STOPS:
+        print(f'{len(STOPS)} stop rule(s) fired: nothing written. Deal with the cause, or a person adds the rule to "accept" in the config')
+        sys.exit(1)
+
+
+def stops_first(main):
+    """Runs main and prints any STOP line before everything else: the first line of a stopped run names the rule."""
+    held = io.StringIO()
+    try:
+        with contextlib.redirect_stdout(held):
+            main()
+    finally:
+        sys.stdout.write("".join(s + "\n" for s in STOPS) + held.getvalue())
+
+
+def record(out, wrote):
+    """commands.json beside the outputs: for each file, the script and arguments that wrote it, so it can be traced and rerun."""
+    f = pathlib.Path(out) / "commands.json"
+    log = json.loads(f.read_text(encoding="utf-8")) if f.is_file() else {}
+    args = [os.path.relpath(x) if os.path.isabs(x) else x for x in sys.argv[1:]]           # no path from above the project
+    for name in wrote:
+        log[name] = dict(command=shlex.join([pathlib.Path(__file__).name] + args), accepted=sorted(set(ACCEPTED)))
+    f.write_text(json.dumps(log, indent=1, sort_keys=True) + "\n", encoding="utf-8")
 
 
 def stop(msg):
@@ -100,7 +142,8 @@ def main():
         df = pd.read_parquet(a["src"]) if a["src"].endswith(".parquet") else pd.read_csv(a["src"], dtype=str, keep_default_na=False)
     except Exception as e: stop(e)
     cfg.update({k: v for k, v in a.items() if v is not None and k in (*DEFAULTS, "date_col")})
-    out = pathlib.Path(a["out"]); period, ws, grp, col = str(cfg["period"]).upper(), str(cfg["week_start"]).upper()[:3], cfg["group"], cfg.get("date_col")
+    out = pathlib.Path(a["out"])
+    period, ws, grp, col = str(cfg["period"]).upper(), str(cfg["week_start"]).upper()[:3], cfg["group"], cfg.get("date_col")
     if "data/raw" in out.resolve().as_posix() + "/": stop("refusing to write inside data/raw/")
     if period not in ("D", "W", "M") or ws not in DAYS or cfg["ma_kind"] not in ("trailing", "centred"): stop("period is D, W or M; week-start is MON to SUN; ma-kind is trailing or centred")
     if col not in df.columns or (grp and grp not in df.columns): stop(f"no such column: {col if col not in df.columns else grp}")
@@ -136,21 +179,34 @@ def main():
     adds_up = not grp or (allrows[allrows["group"] != "(all)"].groupby("period_start")["count"].sum().to_numpy() == series[0]["count"].to_numpy()).all()
     fit = pd.DataFrame(fits, columns=["group", "window_start", "window_end", "periods", "events", "rate_per_day", "lower", "upper", "pct_per_7_days", "pct_lower", "pct_upper",
                                       "direction", "measure", "days", "days_lower", "days_upper", "dispersion", "weekday_terms", "curvature_p", "note"])
-    blockers = bad + (0 if adds_up else 1)
     print(f"periods {len(idx)} ({period}{', weeks start ' + ws if period == 'W' else ''}); partial {int(base['partial'].sum())}; provisional {hold}; "
           f"zero periods {int((series[0]['count'] == 0).sum())}; groups {len(groups) - 1}; groups add up {'yes' if adds_up else 'NO'}")
-    f0 = fits[0]; print(f"growth (all): {f0.get('rate_per_day', 'no fit')} per day ({f0.get('lower', '')} to {f0.get('upper', '')}); {f0.get('direction', f0['note'])}")
-    if a["check"]: print("check only: nothing written"); sys.exit(1 if blockers else 0)
+    f0 = fits[0]
+    print(f"growth (all): {f0.get('rate_per_day', 'no fit')} per day ({f0.get('lower', '')} to {f0.get('upper', '')}); {f0.get('direction', f0['note'])}")
+    after = int((d > end).sum()) if cfg["end"] else 0
+    stop_rule("date-missing", missing > 0.2 * len(df), f"the date {col} is missing in {missing} of {len(df)} rows, over 20%", cfg)
+    stop_rule("not-iso-date", bad > 0, f"{bad} values of {col} are not ISO dates: clean-dates first", cfg)
+    stop_rule("dated-after-extract", after > 0.01 * len(df), f"{after} of {len(df)} rows are dated after {end.date()}, over 1%", cfg)
+    stop_rule("groups-do-not-add-up", not adds_up, "the groups do not add up to the total in every period", cfg)
+    stop_rule("growth-window-thin", f0["note"].startswith("no fit: needs"),
+              f"the growth window holds {f0['periods']} complete periods and {f0['events']} events: at least 6 and 30 are needed", cfg)
+    stop_rule("trend-bends", f0.get("curvature_p", 1) < 0.05, f"curvature_p is {f0.get('curvature_p')}: the trend bends inside the growth window, so one rate does not describe it", cfg)
+    stop_rule("counts-jump", f0.get("dispersion", 0) > 4, f"dispersion is {f0.get('dispersion')}, above 4: counts jump more than chance allows", cfg)
+    stop_here()
+    if a["check"]:
+        print("check only: nothing written")
+        sys.exit(0)
     out.mkdir(parents=True, exist_ok=True)
     for c in ("period_start", "period_end"): allrows[c] = allrows[c].dt.date
-    allrows.to_csv(out / "series.csv", index=False); fit.to_csv(out / "growth.csv", index=False)
+    allrows.to_csv(out / "series.csv", index=False)
+    fit.to_csv(out / "growth.csv", index=False)
     method = dict(input=a["src"], settings={k: cfg.get(k) for k in (*DEFAULTS, "date_col")}, first_date=str(start.date()), last_date=str(end.date()),
                   rows=len(df), used=int(keep.sum()), date_missing=missing, not_iso_date=bad, outside_range=outside, groups_add_up=bool(adds_up),
                   growth_model="Poisson log-linear, scatter estimated, t interval" + ("; weekday terms when daily with 14 or more periods" if period == "D" else ""))
     (out / "method.json").write_text(json.dumps(method, indent=1, default=str), encoding="utf-8")
-    print(f"wrote series.csv ({len(allrows)} rows), growth.csv ({len(fit)} rows), method.json; blockers {blockers}")
-    sys.exit(1 if blockers else 0)
+    record(out, ["series.csv", "growth.csv", "method.json"])
+    print(f"wrote series.csv ({len(allrows)} rows), growth.csv ({len(fit)} rows), method.json; stop rules accepted {len(ACCEPTED)}")
 
 
 if __name__ == "__main__":
-    main()
+    stops_first(main)

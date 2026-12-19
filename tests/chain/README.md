@@ -65,10 +65,12 @@ its own judgement. Here the test is the person, in both ways a person can decide
 recorded as CONVENTIONS rule 11 allows: `record_confirmation.py` for the configs of schema-map, clean-dates,
 clean-values, clean-locations, find-duplicates and protect-personal-data, and `run_state.py --approve ... --words`
 for each of the five gates of the plan, always with a name, the words and the day. It accepts the repeated-key
-blockers with `hand/person_accepts.py`. That is right on invented data in a throwaway project and nowhere else. `configs/` holds what a person would confirm. `hand/` holds what Claude writes for one
-project where a skill bundles no script: the report builder, the dashboard's data, the review, the trial loop, the
-wiki page. The analysis configs are written for the columns as they arrive; `hand/columns.py` renames them for
-`--from`.
+blockers with `hand/person_accepts.py`. Where a stop rule fires by design on the fixture, `hand/stopped_by.py`
+checks the run stopped with that rule named on its first line, and `hand/person_adds.py` then adds the rule to the
+config's `"accept"` list, as a person would. That is right on invented data in a throwaway project and nowhere else.
+`configs/` holds what a person would confirm. `hand/` holds what Claude writes for one project where a skill bundles
+no script: the report builder, the dashboard's data, the review, the trial loop, the wiki page. The analysis configs
+are written for the columns as they arrive; `hand/columns.py` renames them for `--from`.
 
 ## What it does not prove
 

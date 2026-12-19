@@ -1,10 +1,13 @@
 """Checks pages in a local wiki clone before they are staged: links, images, navigation, names and leaks. Reads only.
 
-Run: python scripts/check_wiki.py --in <wiki clone> [--pages <page.md> ...] [--config <file>] [--out <folder>]
+Run: python <this skill's folder>/scripts/check_wiki.py --in <wiki clone> [--pages <page.md> ...] [--config <file>] [--out <folder>]
+Give the script by its full path, and from any folder: --pages are relative to the clone, --config and --out to the
+folder the command is run in (a path that starts with / is taken as it is).
 
 Works out the kind of wiki from the clone: 'github' (flat pages, _Sidebar.md) or 'azure' (folders, .order files).
 With no --pages it checks every page. For each page:
-  links       every relative link and [[wiki link]] leads to a page or file in the clone
+  links       every relative link and [[wiki link]] leads to a page or file in the clone, and a link to a heading
+              (page#heading, or #heading on the same page) leads to a heading that is there
   images      every image exists inside the clone, is not empty and has alt text
   navigation  github: the page is linked from _Sidebar.md or another page
               azure: the page is in its folder's .order, every .order entry exists, a folder has its parent page
@@ -14,10 +17,13 @@ With no --pages it checks every page. For each page:
 Matches of personal data are reported as counts and line numbers only, never as text.
 
 --config (JSON, all optional): {"kind": "github|azure", "personal": [column names],
-  "wordlist": "private/<file with one value per line>", "allow_domains": ["example.com"]}
-Exit 0 pass, 1 a check failed, 2 could not run.
+  "wordlist": "private/<file with one value per line>", "allow_domains": ["example.com"], "accept": [stop rules]}
+The word list is looked for from the folder the command is run in, then from the project the config sits in.
+Stop rules (SKILL.md, Stop and ask): leak, check-failed, page-too-large. One that fires puts its name on the first line
+and ends in exit 1. Only page-too-large may be listed under "accept", by a person. The check's own report is always written.
+Exit 0 pass, 1 stopped by a rule, 2 could not run.
 """
-import argparse, csv, json, pathlib, re, sys
+import argparse, contextlib, csv, io, json, pathlib, re, sys
 from urllib.parse import unquote
 
 LINK = re.compile(r"(!?)\[([^\]]*)\]\(\s*<?([^)\s>]+)>?(?:\s+\"[^\"]*\")?\s*\)")
@@ -28,6 +34,54 @@ EMAIL = re.compile(r"[\w.+-]+@([\w-]+\.[\w.]+)")
 PHONE = re.compile(r"(?<![\w.,/-])(?:\+\d{1,3}[ -]?)?\(?0\d{2,4}\)?[ -]?\d{3,4}[ -]?\d{3,4}(?![\w-])")
 LEFT = re.compile(r"\{\{[^}]*\}\}|\bTODO\b|\bTBD\b|\[MISSING[^\]]*\]|\|\s*(?:NaN|nan|None|Inf)\s*(?=\|)")
 TEXT = {".md", ".csv", ".tsv", ".json", ".txt", ".svg", ".html"}
+HEADING = re.compile(r"^ {0,3}#{1,6}[ \t]+(.+?)[ \t]*#*[ \t]*$", re.M)
+STOPS, ACCEPTED = [], []                                             # stop rules that fired: not accepted, and accepted by a person
+
+
+def stop_rule(rule, fired, what, cfg):
+    """A 'Stop and ask' rule of SKILL.md. Fired, it ends the run unless the config's "accept" list names it."""
+    if fired and rule in (cfg.get("accept") or []):
+        ACCEPTED.append(rule)
+        print(f"accepted by a person in the config: {rule}: {what}")
+    elif fired:
+        STOPS.append(f"STOP {rule}: {what}")
+
+
+def stop_here():
+    """Ends the run when a rule fired and was not accepted: exit 1."""
+    if STOPS:
+        print(f'{len(STOPS)} stop rule(s) fired. Deal with the cause and check again; where a rule may be accepted, a person adds it to "accept" in the config')
+        sys.exit(1)
+
+
+def stops_first(main):
+    """Runs main and prints any STOP line before everything else: the first line of a stopped run names the rule."""
+    held = io.StringIO()
+    try:
+        with contextlib.redirect_stdout(held):
+            main()
+    finally:
+        sys.stdout.write("".join(s + "\n" for s in STOPS) + held.getvalue())
+
+
+def anchors(md, kind):
+    """The anchors a page's headings make, by the wiki's rule, and any id or name written in the page as HTML.
+    github: lower case, punctuation dropped, each space a hyphen, a repeated heading numbered -1, -2.
+    azure: its documentation's rule and its own example disagree on punctuation, so only letters and digits are compared."""
+    body = re.sub(r"```.*?```|~~~.*?~~~", "", md, flags=re.S)
+    found, seen = set(re.findall(r"""<[a-z][^>]*\b(?:id|name)\s*=\s*["']([^"']+)""", body, re.I)), {}
+    for h in HEADING.findall(body):
+        h = re.sub(r"!?\[([^\]]*)\]\([^)]*\)", r"\1", h)                       # a link in a heading counts as its text
+        h = re.sub(r"<[^>]+>|[`*]", "", h).strip().lower()
+        slug = loose(h) if kind == "azure" else re.sub(r"[^\w\- ]", "", h).replace(" ", "-")
+        found.add(slug if slug not in seen else f"{slug}-{seen[slug]}")
+        seen[slug] = seen.get(slug, 0) + 1
+    return found
+
+
+def loose(s):
+    """Letters and digits only, each run of anything else one hyphen: what two spellings of one anchor share."""
+    return re.sub(r"[\W_]+", "-", unquote(s).lower()).strip("-")
 
 
 def strip_code(md):
@@ -80,7 +134,10 @@ def main():
     root = pathlib.Path(a.src).resolve()
     try:
         cfg = json.loads(pathlib.Path(a.config).read_text(encoding="utf-8")) if a.config else {}
-        words = [w.strip() for w in pathlib.Path(cfg["wordlist"]).read_text(encoding="utf-8").split("\n") if len(w.strip()) >= 4] if cfg.get("wordlist") else []
+        listed = [p for p in (pathlib.Path(cfg.get("wordlist") or ""), pathlib.Path(a.config or "").resolve().parent.parent / (cfg.get("wordlist") or "")) if p.is_file()]
+        if cfg.get("wordlist") and not listed:
+            raise OSError(f"the word list {cfg['wordlist']} is not there: looked from this folder and from the project the config is in")
+        words = [w.strip() for w in listed[0].read_text(encoding="utf-8").split("\n") if len(w.strip()) >= 4] if listed else []
         if not root.is_dir():
             raise OSError(f"not a folder: {root}")
     except (OSError, ValueError) as e:
@@ -103,7 +160,9 @@ def main():
                 hit = find(root, p, t, kind, pages)
                 if hit and hit != p:
                     linked_from.setdefault(hit, set()).add(p.name)
-    rows, fails, notes = [], 0, 0
+    rows, fails, notes, leaked, big = [], 0, 0, 0, []
+    heads = {}                                           # page -> the anchors its headings make
+
     def say(page, level, what):
         nonlocal fails, notes
         fails += level == "FAIL"
@@ -111,8 +170,12 @@ def main():
         rows.append((str(page.relative_to(root)), level, what))
         print(f"{level}: {page.relative_to(root)}: {what}")
     for p in todo:
-        md = strip_code(p.read_text(encoding="utf-8", errors="replace"))
+        full = p.read_text(encoding="utf-8", errors="replace")
+        md = strip_code(full)
         line = lambda m: md.count("\n", 0, m.start()) + 1
+        images = sum(1 for m in LINK.finditer(md) if m.group(1))
+        if images > 10 or len(full.encode()) > 200_000:
+            big.append(f"{p.relative_to(root)} ({images} images, {len(full.encode()) // 1000} KB)")
         if BAD_NAME.search(p.name):
             say(p, "FAIL", "the file name holds a space or a character the wiki cannot hold (use a hyphen for a space)")
         if kind == "github" and sum(q.stem.lower() == p.stem.lower() for q in every) > 1:
@@ -120,13 +183,22 @@ def main():
         attached = set()
         for m in LINK.finditer(md):
             img, alt, t = m.group(1), m.group(2), m.group(3)
-            if re.match(r"[a-z][a-z0-9+.-]*:|#", t, re.I):
+            if re.match(r"[a-z][a-z0-9+.-]*:", t, re.I) or (img and t.startswith("#")):
                 if img:
                     say(p, "FAIL", f"line {line(m)}: an image is loaded from outside the wiki")
                 continue
             hit = find(root, p, t, kind, pages)
             if hit is None:
                 say(p, "FAIL", f"line {line(m)}: {'image' if img else 'link'} leads nowhere: {t}")
+                continue
+            part = t.partition("#")[2]
+            if part and not img and hit.suffix == ".md":             # a link to a heading: is the heading there?
+                if hit not in heads:
+                    heads[hit] = anchors(hit.read_text(encoding="utf-8", errors="replace"), kind)
+                there = loose(part) in {loose(x) for x in heads[hit]} if kind == "azure" else unquote(part).lower() in heads[hit] or part in heads[hit]
+                if not there:
+                    say(p, "FAIL", f"line {line(m)}: link to a heading that is not in {hit.name}: #{part}")
+            if t.startswith("#"):
                 continue
             if img and (hit.stat().st_size == 0 or not alt.strip()):
                 say(p, "FAIL", f"line {line(m)}: image {'is an empty file' if hit.stat().st_size == 0 else 'has no alt text'}: {t}")
@@ -154,11 +226,13 @@ def main():
         for f in [p] + sorted(x for x in attached if x.suffix in TEXT):
             text = f.read_text(encoding="utf-8", errors="replace")
             for what, n, at in leaks(text if f != p else md, cfg, words):
+                leaked += 1
                 say(p, "FAIL", f"{what} in {f.name}: {n} line(s), at {', '.join(map(str, at))}")
             if f.suffix in (".csv", ".tsv"):
                 head = next(csv.reader(text.split("\n"), delimiter="\t" if f.suffix == ".tsv" else ","), [])
                 private = [h for h in head if h == "_row" or h in cfg.get("personal", [])]
                 if private:
+                    leaked += 1
                     say(p, "FAIL", f"{f.name} holds record-level or personal columns: {', '.join(private)}")
     if a.out:
         out = pathlib.Path(a.out)
@@ -167,8 +241,11 @@ def main():
             csv.writer(fh).writerows([("page", "level", "problem")] + rows)
     print(f"{kind} wiki, {len(todo)} pages checked, {fails} FAIL, {notes} NOTE")
     print("A person still reads the page: this cannot recognise a name it was not given.")
-    sys.exit(1 if fails else 0)
+    stop_rule("leak", leaked > 0, f"{leaked} leak(s) reported: do not delete the line and carry on, find how it got there", {})
+    stop_rule("check-failed", fails > leaked, f"{fails - leaked} other check(s) say FAIL", {})
+    stop_rule("page-too-large", bool(big), f"over 10 images or 200 KB: {'; '.join(big)}: split the page, and ask how", cfg)
+    stop_here()
 
 
 if __name__ == "__main__":
-    main()
+    stops_first(main)

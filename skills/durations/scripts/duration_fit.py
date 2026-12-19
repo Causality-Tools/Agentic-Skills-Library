@@ -2,7 +2,8 @@
 (censoring), extracts that hold finished items only (truncation), and dates recorded to the day.
 
   python scripts/duration_fit.py --in data/ready/events.csv --start occurred --end finished --extract 2026-12-05 \
-      --out outputs/durations [--mode censored|truncated] [--recorded day|floor|exact] [--n-boot 300] [--check]
+      --out outputs/durations [--mode censored|truncated] [--recorded day|floor|exact] [--n-boot 300] [--seed 1]
+      [--config config/durations.json] [--check]
 
 --mode censored   open items (blank end) are in the table: each adds "longer than its age so far".
 --mode truncated  the table holds finished items only: each is weighed by the chance it had finished by the extract.
@@ -11,9 +12,13 @@
 --recorded exact  both columns are timestamps: durations are used as they are.
 
 Negative durations and unreadable dates are left out (duration_km.py lists them). Writes <out>/fit_compare.csv,
-fit_curve.csv and fit_sensitivity.csv. --check fits and prints but writes nothing. Exit 0 done, 2 could not run.
+fit_curve.csv, fit_sensitivity.csv and commands.json (the arguments that made them). --check fits and prints but writes nothing.
+--n-boot is the number of resamples behind the chosen family's limits, --seed their seed.
+Stop rules (SKILL.md, Stop and ask): no-family-fits, few-finished. One that fires ends the run with its name on the
+first line, unless a person listed it under "accept" in --config (that file holds nothing else).
+Exit 0 done, 1 stopped by a rule (nothing written), 2 could not run.
 """
-import argparse, pathlib, sys
+import argparse, contextlib, io, json, os, pathlib, shlex, sys
 
 try:
     import numpy as np, pandas as pd
@@ -22,6 +27,52 @@ except ImportError as e:
     print(f"missing package: {e.name}"); sys.exit(2)
 
 FAMILIES = {"lognormal": "sdlog,median", "gamma": "shape,scale", "weibull": "shape,scale"}
+STOPS, ACCEPTED = [], []                                             # stop rules that fired: not accepted, and accepted by a person
+
+
+def stop_rule(rule, fired, what, cfg):
+    """A 'Stop and ask' rule of SKILL.md. Fired, it ends the run unless the config's "accept" list names it."""
+    if fired and rule in (cfg.get("accept") or []):
+        ACCEPTED.append(rule)
+        print(f"accepted by a person in the config: {rule}: {what}")
+    elif fired:
+        STOPS.append(f"STOP {rule}: {what}")
+
+
+def stop_here():
+    """Ends the run when a rule fired and was not accepted: exit 1, nothing written."""
+    if STOPS:
+        print(f'{len(STOPS)} stop rule(s) fired: nothing written. Deal with the cause, or a person adds the rule to "accept" in the config')
+        sys.exit(1)
+
+
+def stops_first(main):
+    """Runs main and prints any STOP line before everything else: the first line of a stopped run names the rule."""
+    held = io.StringIO()
+    try:
+        with contextlib.redirect_stdout(held):
+            main()
+    finally:
+        sys.stdout.write("".join(s + "\n" for s in STOPS) + held.getvalue())
+
+
+def record(out, wrote):
+    """commands.json beside the outputs: for each file, the script and arguments that wrote it, so it can be traced and rerun."""
+    f = pathlib.Path(out) / "commands.json"
+    log = json.loads(f.read_text(encoding="utf-8")) if f.is_file() else {}
+    args = [os.path.relpath(x) if os.path.isabs(x) else x for x in sys.argv[1:]]           # no path from above the project
+    for name in wrote:
+        log[name] = dict(command=shlex.join([pathlib.Path(__file__).name] + args), accepted=sorted(set(ACCEPTED)))
+    f.write_text(json.dumps(log, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+
+
+def accepted_in(path):
+    """The "accept" list of the config, if one was given: the stop rules a person has accepted for this run."""
+    try:
+        return json.loads(pathlib.Path(path).read_text(encoding="utf-8")) if path else {}
+    except (OSError, ValueError) as e:
+        print(f"could not read the config: {e}")
+        sys.exit(2)
 
 
 def frozen(fam, th):
@@ -86,8 +137,10 @@ def main():
     ap.add_argument("--start", required=True); ap.add_argument("--end", required=True); ap.add_argument("--extract", required=True)
     ap.add_argument("--mode", choices=["censored", "truncated"], default="censored")
     ap.add_argument("--recorded", choices=["day", "floor", "exact"], default="day")
-    ap.add_argument("--n-boot", type=int, default=300); ap.add_argument("--seed", type=int, default=1); ap.add_argument("--check", action="store_true")
+    ap.add_argument("--n-boot", type=int, default=300); ap.add_argument("--seed", type=int, default=1)
+    ap.add_argument("--config"); ap.add_argument("--check", action="store_true")
     a = ap.parse_args()
+    cfg = accepted_in(a.config)
     out = pathlib.Path(a.out); parts = out.resolve().parts
     if any(parts[i:i + 2] == ("data", "raw") for i in range(len(parts) - 1)):
         print("refusing to write inside data/raw/"); sys.exit(2)
@@ -97,7 +150,8 @@ def main():
         ext = pd.Timestamp(a.extract) + pd.Timedelta(days=1 if exact else 0)          # the extract day is complete
     except (OSError, ValueError) as e:
         print(f"could not read input: {e}"); sys.exit(2)
-    s = pd.to_datetime(df[a.start].str.strip(), format="ISO8601", errors="coerce"); e = pd.to_datetime(df[a.end].str.strip(), format="ISO8601", errors="coerce")
+    s = pd.to_datetime(df[a.start].str.strip(), format="ISO8601", errors="coerce")
+    e = pd.to_datetime(df[a.end].str.strip(), format="ISO8601", errors="coerce")
     days = (lambda x: x.dt.total_seconds() / 86400) if exact else (lambda x: x.dt.days.astype(float))
     blank = (df[a.end].str.strip() == "").to_numpy(); dur, age = days(e - s).to_numpy(), days(ext - s).to_numpy()
     ev = ~blank & np.isfinite(dur) & (dur >= 0) & (dur <= age)
@@ -131,7 +185,8 @@ def main():
     comp = pd.DataFrame(rows).sort_values("aic").reset_index(drop=True); comp.insert(6, "delta_aic", comp["aic"] - comp["aic"].min())
     for j, k in enumerate(("mean", "median", "p80", "p95")): comp.loc[comp["chosen"], [k + "_lo", k + "_hi"]] = ci[:, j]
     close = comp.loc[(comp["delta_aic"] < 2) & ~comp["chosen"], "family"].tolist()
-    fin = np.repeat(d[evg], w[evg].astype(int)); sens = [dict(analysis=f"{best}, {a.mode}, recorded={a.recorded} (main)", n=n, **summ(best, fits[best][0]))]
+    fin = np.repeat(d[evg], w[evg].astype(int))
+    sens = [dict(analysis=f"{best}, {a.mode}, recorded={a.recorded} (main)", n=n, **summ(best, fits[best][0]))]
     one = np.ones(len(fin)); nv = fit(best, fin, fin, one.astype(bool), one, "censored", a.recorded)[0]
     sens.append(dict(analysis=f"{best}, finished items only, no allowance for open or unseen items", n=nf, **summ(best, nv)))
     p99 = float(np.ceil(frozen(best, fits[best][0]).ppf(.99))); old = c >= p99
@@ -140,16 +195,23 @@ def main():
         sens.append(dict(analysis=f"as recorded, items started {p99:g}+ days before the extract", n=len(x),
                          mean=x.mean(), median=q(.5), p80=q(.8), p95=q(.95)))
     sens = pd.DataFrame(sens).replace(np.inf, np.nan)
-    if not a.check:
-        out.mkdir(parents=True, exist_ok=True)
-        comp.round(4).to_csv(out / "fit_compare.csv", index=False); curve.round(4).to_csv(out / "fit_curve.csv", index=False); sens.round(3).to_csv(out / "fit_sensitivity.csv", index=False)
     print(comp[["family", "p1", "p2", "aic", "delta_aic", "mean", "median", "p80", "p95", "max_gap", "converged"]].round(3).to_string(index=False))
-    print(sens.round(2).to_string(index=False)); b = comp[comp["chosen"]].iloc[0]
+    print(sens.round(2).to_string(index=False))
+    b = comp[comp["chosen"]].iloc[0]
     print(f"items {n}, finished {nf}, open {n - nf}, left out {left_out}, bootstrap fits {len(boot)}")
     print(f"chosen {best}" + (f" (no clear preference over {', '.join(close)})" if close else "") + f": median {b['median']:.2f} ({b['median_lo']:.2f} to {b['median_hi']:.2f}), "
           f"80th {b['p80']:.2f} ({b['p80_lo']:.2f} to {b['p80_hi']:.2f}), 95th {b['p95']:.2f} ({b['p95_lo']:.2f} to {b['p95_hi']:.2f}), "
           f"largest gap from the empirical curve {b['max_gap']:.3f}" + (" [check only, nothing written]" if a.check else ""))
+    stop_rule("no-family-fits", b["max_gap"] > 0.05, f"the chosen family, {best}, is {b['max_gap']:.3f} from the empirical curve at its widest, over 0.05: report the Kaplan-Meier figures only", cfg)
+    stop_rule("few-finished", nf < 30, f"only {nf} finished items, under 30", cfg)
+    stop_here()
+    if not a.check:
+        out.mkdir(parents=True, exist_ok=True)
+        comp.round(4).to_csv(out / "fit_compare.csv", index=False)
+        curve.round(4).to_csv(out / "fit_curve.csv", index=False)
+        sens.round(3).to_csv(out / "fit_sensitivity.csv", index=False)
+        record(out, ["fit_compare.csv", "fit_curve.csv", "fit_sensitivity.csv"])
 
 
 if __name__ == "__main__":
-    main()
+    stops_first(main)

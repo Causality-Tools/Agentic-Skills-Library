@@ -64,6 +64,7 @@ Answers: **can anyone work out something about a person or a small group from th
   `small`, `difference`, `secondary` or `not_published`. The range is what a reader could work out for a withheld
   figure. It never holds a withheld value.
 - `outputs/disclosure-check/<table>.disclosure.json`: input checksum, rules, counts by status, and the proof.
+- `commands.json` beside the files of each script: the command that wrote each, and the stop rules accepted.
 
 ## Rules
 
@@ -78,9 +79,16 @@ Answers: **can anyone work out something about a person or a small group from th
 
 ## Stop and ask
 
-- The script exits 1: some figure cannot be protected in this layout. Merge categories or drop a breakdown.
-- More than 25% of the figures in a table would be withheld.
-- A row or column total is itself below the minimum count.
+A rule with a name is checked by the script. One that fires ends the run: exit 1, the first line
+`STOP <name>: ...`, nothing written. To go on regardless, a person adds the name to `"accept"` in
+`config/disclosure-check.json`. Never add it yourself.
+
+- `cannot-be-made-safe`: some figure cannot be protected in this layout. Merge categories or drop a
+  breakdown. This rule cannot be accepted.
+- `over-quarter-withheld`: more than 25% of the figures in a table would be withheld (step 6).
+- `small-total`: a row or column total is itself below the minimum count.
+- A series of counts over time has a low period: a period is not a group. The reference, "Counts over time",
+  says when such a series needs this check and when it does not.
 - An earlier release or an overlapping table exists and its counts cannot be found.
 - The table holds sums or averages where 1 contributor could make up most of a figure (see the reference).
 - The table has 3 or more dimensions or subtotals within rows: the script does not cover it.

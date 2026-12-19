@@ -17,10 +17,14 @@ Refuses to build (exit 1, nothing written) when:
   - the page links out with <a href="http..."> and the config does not say "allow_links": true
 An address that only appears as text (a source citation) is allowed and counted.
 
---config (JSON, all optional): {"personal": [column names], "allow_links": false, "max_cells": 20000, "name": "dashboard"}
---check runs every test and writes nothing. Exit 0 built, 1 refused, 2 could not run. Same inputs, same file.
+--config (JSON, all optional): {"personal": [column names], "allow_links": false, "max_cells": 20000, "name": "dashboard",
+"accept": [stop rules]}
+Stop rules (SKILL.md, Stop and ask): build-refused (any refusal above), small-cells (more than 20% of cells below the
+minimum count), file-too-large (over 5 MB). One that fires puts its name on the first line and nothing is written. The
+last two may be listed under "accept", by a person; a refusal never.
+--check runs every test and writes nothing. Exit 0 built, 1 stopped by a rule, 2 could not run. Same inputs, same file.
 """
-import argparse, json, math, pathlib, re, sys
+import argparse, contextlib, io, json, math, pathlib, re, sys
 
 Z = {90: 1.644854, 95: 1.959964, 99: 2.575829}
 ADDRESS = r"(?:https?:)?//[A-Za-z0-9]"
@@ -52,6 +56,35 @@ def walk(x, keys, strings):
             walk(v, keys, strings)
     elif isinstance(x, str):
         strings.append(x)
+
+
+STOPS, ACCEPTED = [], []                                             # stop rules that fired: not accepted, and accepted by a person
+
+
+def stop_rule(rule, fired, what, cfg):
+    """A 'Stop and ask' rule of SKILL.md. Fired, it ends the run unless the config's "accept" list names it."""
+    if fired and rule in (cfg.get("accept") or []):
+        ACCEPTED.append(rule)
+        print(f"accepted by a person in the config: {rule}: {what}")
+    elif fired:
+        STOPS.append(f"STOP {rule}: {what}")
+
+
+def stop_here():
+    """Ends the run when a rule fired and was not accepted: exit 1, nothing written."""
+    if STOPS:
+        print(f'{len(STOPS)} stop rule(s) fired: nothing written. Deal with the cause, or a person adds the rule to "accept" in the config')
+        sys.exit(1)
+
+
+def stops_first(main):
+    """Runs main and prints any STOP line before everything else: the first line of a stopped run names the rule."""
+    held = io.StringIO()
+    try:
+        with contextlib.redirect_stdout(held):
+            main()
+    finally:
+        sys.stdout.write("".join(s + "\n" for s in STOPS) + held.getvalue())
 
 
 def check_data(data, cfg, public):
@@ -165,14 +198,19 @@ def main():
     target = out / f"{cfg.get('name', 'dashboard')}{'-public' if a.public else ''}.html"
     for b in bad:
         print(f"REFUSED: {b}")
+    cells, small, size = counts.get("cells", 0), counts.get("small", 0), len(page.encode())
+    stop_rule("build-refused", bool(bad), f"{len(bad)} problem(s): correct the generator or the page, never the check", {})
+    stop_rule("small-cells", small > 0.2 * cells, f"{small} of {cells} cells fall below the minimum count, over 20%: use fewer or coarser dimensions", cfg)
+    stop_rule("file-too-large", size > 5_000_000, f"the file would be {size / 1e6:.1f} MB, over 5 MB", cfg)
+    bad = bad or STOPS
     if not bad and not a.check:
         out.mkdir(parents=True, exist_ok=True)
         target.write_text(page, encoding="utf-8")
     verb = "refused" if bad else "check only, would build" if a.check else "built"
     print(f"{verb} {target.name}: {len(page.encode()) // 1024} KB, {counts.get('cells', 0)} cells, {counts.get('small', 0)} below the minimum count (shown as too few), "
           f"{links} outside links, {counts.get('text_addresses', 0)} addresses as text only, {len(bad)} problems")
-    sys.exit(1 if bad else 0)
+    stop_here()
 
 
 if __name__ == "__main__":
-    main()
+    stops_first(main)

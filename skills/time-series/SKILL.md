@@ -43,7 +43,8 @@ change (`estimate-effect`); time between two dates (`durations`); rates per popu
    `python scripts/build_series.py --in <table> --out outputs/time-series --date-col <col> --period W --end <date> --last-complete <date> --check`
    prints rows used, missing and out-of-range dates, and the flags. Run again without `--check` to write the files.
    Add `--group <col>` for one series per group, `--ma 7 --ma-kind trailing` for the average, `--growth-window <n>`
-   for the number of complete periods in the fit. To repeat a run, keep the settings in `config/time-series.json`
+   for the number of complete periods in the fit (default 8), `--week-start TUE` for weeks that do not start on
+   Monday. To repeat a run, keep the settings in `config/time-series.json`
    (same names, with underscores) and pass `--config`.
 7. **Read `growth.csv` before quoting it.** Quote a rate only with its window and interval. If `direction` is
    `no clear change`, say that; do not quote a doubling or halving time. If `curvature_p` is under 0.05 the trend
@@ -63,6 +64,7 @@ Read [references/growth.md](references/growth.md) before choosing a growth windo
   (`doubling_days` or `halving_days`), `days`, `days_lower`, `days_upper`, `dispersion`, `weekday_terms`,
   `curvature_p`, `note`.
 - `outputs/time-series/method.json`: the settings, the date range, and counts of rows used, missing and excluded.
+- `commands.json`: for each file here, the command that wrote it, and the stop rules accepted.
 
 ## Rules
 
@@ -79,11 +81,16 @@ Read [references/growth.md](references/growth.md) before choosing a growth windo
 
 ## Stop and ask
 
-- The chosen date is missing in more than 20% of rows, or any value is not an ISO date (the script exits 1).
-- More than 1% of rows are dated after the extract date.
-- The growth window has fewer than 6 complete periods or fewer than 30 events.
-- `curvature_p` is under 0.05, or `dispersion` is above 4 (counts jump more than chance allows: look for batch
-  loading or duplicates).
+A rule with a name is checked by the script. One that fires ends the run: exit 1, the first line
+`STOP <name>: ...`, nothing written. To go on regardless, a person adds the name to `"accept"` in
+`config/time-series.json`, passed with `--config`. Never add it yourself.
+
+- `date-missing`: the chosen date is missing in more than 20% of rows. `not-iso-date`: any value is not an ISO date.
+- `dated-after-extract`: more than 1% of rows are dated after the extract date (`--end`).
+- `growth-window-thin`: the growth window of the total has fewer than 6 complete periods or fewer than 30 events.
+- `trend-bends`: `curvature_p` of the total is under 0.05. `counts-jump`: its `dispersion` is above 4 (counts jump
+  more than chance allows: look for batch loading or duplicates).
+- `groups-do-not-add-up`: the groups do not add up to the total in some period.
 - The hold-back is unknown and the latest periods are lower than those before them.
 
 ## Next

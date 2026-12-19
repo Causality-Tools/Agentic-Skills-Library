@@ -13,9 +13,12 @@ thresholds stay the same for every table. Rate each table into its own folder: -
 
 --check validates the config and the table and prints the rule in words; it rates nothing and needs no confirmation.
 The full run refuses unless the config has "confirmed": true. Writes confidence.csv (the input rows plus half_width,
-rating, reason) and confidence_rule.md. Exit 0 done, 2 could not run.
+rating, reason), confidence_rule.md and commands.json (the arguments that made them).
+Stop rule (SKILL.md, Stop and ask): mostly-low, when more than half the rated figures rate Low. Fired, it ends the run with
+its name on the first line, unless a person listed it under "accept" in the config.
+Exit 0 done, 1 stopped by a rule (nothing written), 2 could not run.
 """
-import argparse, json, pathlib, sys
+import argparse, contextlib, io, json, os, pathlib, shlex, sys
 
 try:
     import numpy as np, pandas as pd
@@ -45,6 +48,44 @@ def rule_text(cfg, col):
     return "\n".join(lines)
 
 
+STOPS, ACCEPTED = [], []                                             # stop rules that fired: not accepted, and accepted by a person
+
+
+def stop_rule(rule, fired, what, cfg):
+    """A 'Stop and ask' rule of SKILL.md. Fired, it ends the run unless the config's "accept" list names it."""
+    if fired and rule in (cfg.get("accept") or []):
+        ACCEPTED.append(rule)
+        print(f"accepted by a person in the config: {rule}: {what}")
+    elif fired:
+        STOPS.append(f"STOP {rule}: {what}")
+
+
+def stop_here():
+    """Ends the run when a rule fired and was not accepted: exit 1, nothing written."""
+    if STOPS:
+        print(f'{len(STOPS)} stop rule(s) fired: nothing written. Deal with the cause, or a person adds the rule to "accept" in the config')
+        sys.exit(1)
+
+
+def stops_first(main):
+    """Runs main and prints any STOP line before everything else: the first line of a stopped run names the rule."""
+    held = io.StringIO()
+    try:
+        with contextlib.redirect_stdout(held):
+            main()
+    finally:
+        sys.stdout.write("".join(s + "\n" for s in STOPS) + held.getvalue())
+
+
+def record(out, wrote):
+    """commands.json beside the outputs: for each file, the script and arguments that wrote it, so it can be traced and rerun."""
+    f = pathlib.Path(out) / "commands.json"
+    log = json.loads(f.read_text(encoding="utf-8")) if f.is_file() else {}
+    args = [os.path.relpath(x) if os.path.isabs(x) else x for x in sys.argv[1:]]           # no path from above the project
+    for name in wrote:
+        log[name] = dict(command=shlex.join([pathlib.Path(__file__).name] + args), accepted=sorted(set(ACCEPTED)))
+    f.write_text(json.dumps(log, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--in", dest="inp", required=True); ap.add_argument("--config", required=True); ap.add_argument("--out", required=True)
@@ -68,9 +109,11 @@ def main():
         print(f"could not read the table or the config: {e}"); sys.exit(2)
     text = rule_text(cfg, col); print(text)
     if a.check:
-        print(f"rows {len(df)}, tests that can be applied: width, {', '.join(tests) or 'no others'} [check only: nothing rated, nothing written]"); sys.exit(0)
+        print(f"rows {len(df)}, tests that can be applied: width, {', '.join(tests) or 'no others'} [check only: nothing rated, nothing written]")
+        sys.exit(0)
     if cfg.get("confirmed") is not True:
-        print('the rule is not confirmed: a person sets "confirmed": true in the config before any figure is rated. Use --check to see the rule.'); sys.exit(2)
+        print('the rule is not confirmed: a person sets "confirmed": true in the config before any figure is rated. Use --check to see the rule.')
+        sys.exit(2)
     est, lo, hi = (pd.to_numeric(df[col[k]], errors="coerce") for k in ("estimate", "lower", "upper"))
     half = (hi - lo) / 2; rel = cfg["width_scale"] == "relative"
     with np.errstate(divide="ignore", invalid="ignore"): width = (half / est.abs()).where(est != 0) if rel else half
@@ -95,11 +138,16 @@ def main():
                                 missing=1 if k == "coverage" else 2)          # an untested method is capped at Medium, not failed
         ratings.append(NAMES[level]); reasons.append("; ".join(why) if why else "all tests met at the high level")
     res = df.copy(); res["half_width"] = width.round(4); res["rating"] = ratings; res["reason"] = reasons
-    out.mkdir(parents=True, exist_ok=True)
-    res.to_csv(out / "confidence.csv", index=False); (out / "confidence_rule.md").write_text(text, encoding="utf-8")
     counts = res["rating"].value_counts().reindex(NAMES + ["Not rated"], fill_value=0)
+    rated = int(counts[NAMES].sum())
+    stop_rule("mostly-low", counts["Low"] > rated / 2, f"{counts['Low']} of {rated} rated figures rate Low, more than half: the table is finer than the data supports", cfg)
+    stop_here()
+    out.mkdir(parents=True, exist_ok=True)
+    res.to_csv(out / "confidence.csv", index=False)
+    (out / "confidence_rule.md").write_text(text, encoding="utf-8")
+    record(out, ["confidence.csv", "confidence_rule.md"])
     print(f"rows {len(res)}, High {counts['High']}, Medium {counts['Medium']}, Low {counts['Low']}, not rated {counts['Not rated']}, tests applied: width, {', '.join(tests) or 'no others'}")
 
 
 if __name__ == "__main__":
-    main()
+    stops_first(main)

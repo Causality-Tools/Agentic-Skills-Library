@@ -89,3 +89,10 @@ Read this before writing the text. The check script enforces the first section; 
 Short sentences, plain words, British spelling. No abbreviation the reader has not been given. Say "about"
 only when the figure is rounded. Write the report the data supports, not the one last issue's layout
 suggests: drop a section with nothing to say, and add one the findings need.
+
+## Options of the check
+
+`check_report.py --in <report> [--config <file>] [--out <folder>] [--check]`: with `--out` it writes
+`report_check.csv`; `--check` is accepted and changes nothing, since the script only reads. Config keys, all
+optional: `personal` (column names), `allow` (numbers that are settings), `sections` (the headings a report
+must have, in order), `max_rows` (500: a cited table with more rows is taken as record-level), `accept`.

@@ -165,3 +165,11 @@ Resampling rows gave an interval less than half as wide as it should be for the 
 The formulas on this page were checked the same way, 4,000 runs each: percentile by order statistics 97%, exact
 count 95% to 99% (wider than needed when the count is small), difference of two shares 95%, ratio of two
 shares 95%, ratio of two rates 96%, ratio of totals 94%.
+
+## Options of the scripts
+
+`bootstrap.py`: `--stat` with `--value`; `--equals` (the value counted, for `share`); `--over` (the denominator
+column, for `ratio`); `--q` (0.5, the quantile); `--cluster`, `--by`, `--compare A,B`; `--n-boot` (2000) and
+`--seed` (1), the resamples and their seed. `rate_confidence.py` takes its rule from the config: `columns` and
+`tables` (column names), `width_scale` (`relative` or `absolute`) and `width_unit`, and under `high` and `medium`
+the limits `max_half_width`, `min_n`, `min_completeness`, `min_coverage`. Both read `accept` from the config.

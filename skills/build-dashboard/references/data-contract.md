@@ -107,3 +107,9 @@ the page uses in `meta.method`.
 - **A map** needs outlines embedded as SVG paths made by the generator (from `spatial-summary`), never
   a tile server. Simplify the outlines; keep the file under 5 MB.
 - Do not add a library. If a chart needs one, it belongs in a different tool.
+
+## Options of the build
+
+`build.py --in <folder> --out <folder> [--config <file>] [--check] [--public]`. Config keys, all optional:
+`personal` (column names), `allow_links` (false: links out of the page are refused), `max_cells` (20,000),
+`name` (`dashboard`, the file's name), `accept`.

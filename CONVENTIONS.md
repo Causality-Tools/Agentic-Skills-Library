@@ -192,7 +192,9 @@ data in front of it, to the same output contract.
   folder or with the script's full path; data paths are relative to the project folder. `--check` writes a report
   of what would change and changes no table and no log. A read-only script may leave out `--out`. An option that
   changes a result is named in `SKILL.md` with how to choose it; the rest are listed in the script's first lines.
-- Exit 0 done, 1 done with blockers found, 2 could not run. The last lines printed are a short summary: counts only.
+- Exit 0 done, 1 done with blockers found or stopped by a rule, 2 could not run. A rule that stops a run prints
+  `STOP <rule>: <why>` as its first line and writes nothing; a person who wants to go on adds the rule's name to
+  `"accept"` in the skill's config. The last lines printed are a short summary: counts only.
 - Refuses to write inside `data/raw/` or a bid's `received/`. Running twice gives the same result.
 - Short and readable: aim for under 250 lines. No network, no shell calls. Tested on invented material before it is
   added (for data, `tests/fixtures/`).

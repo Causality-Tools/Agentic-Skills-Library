@@ -48,11 +48,16 @@ Not for: finished items only (`summarise-data`); the time items take (`durations
 6. **Test it on the past.** Run with an earlier `--as-of`, which hides everything later, into a second folder. Then
    run on only the items started by that date with the real as-of date: its naive share is the settled answer.
    Say whether the earlier interval held it.
-7. **Report** as "8.3% of March's orders ended returned (95% interval 6.9% to 9.9%; 212 of 3,100 so far, 640 still
+7. **"Is it improving?"** Compare periods at the same maturity, never as they stand today. Take the period
+   items started in (a column holding the start month, say) and judge each period on outcomes seen within the same number of
+   days of its own start; leave out periods younger than that. Put an interval on the difference between two
+   periods (`quantify-uncertainty`, `--compare`), not on each alone. The reference gives the steps. If a change
+   has a known date, the question is `estimate-effect`'s.
+8. **Report** as "8.3% of March's orders ended returned (95% interval 6.9% to 9.9%; 212 of 3,100 so far, 640 still
    open; delay-adjusted)". Say which estimate it is every time.
 
-Read [references/estimators.md](references/estimators.md) before explaining why the three differ, when groups
-finish at different speeds, or when open items look abandoned.
+Read [references/estimators.md](references/estimators.md) before explaining why the three differ, comparing
+periods, when groups finish at different speeds, or when open items look abandoned.
 
 ## Outputs
 
@@ -64,6 +69,7 @@ In `outputs/outcome-rates/`:
 - `timing.csv`: `days`, `outcome_seen_by`, `other_endings_seen_by`: the share of each kind of ending that has
   arrived by that age.
 - `method.json`: settings, as-of date, row counts, exclusions, timing summary and the assumption.
+- `commands.json`: for each file here, the command that wrote it, and the stop rules accepted.
 
 ## Rules
 
@@ -85,12 +91,16 @@ In `outputs/outcome-rates/`:
 
 ## Stop and ask
 
-- Any item ends before it starts (the script exits 1): `clean-dates` first.
-- More than 2% of items have an end date but no closing outcome, or a closing outcome but no end date.
-- `expected_seen` is under 0.5, or a group has under 10 items with the outcome or under 10 finished otherwise.
-- The longest time to the outcome is more than half the history: slower outcomes cannot be seen yet.
-- Groups differ in mean days to the outcome by more than 20%: run each group separately.
-- More than 2% of items have been open longer than any item has ever taken: follow-up is being lost.
+A rule with a name is checked by the script. One that fires ends the run: exit 1, the first line
+`STOP <name>: ...`, nothing written. To go on regardless, a person adds the name to `"accept"` in
+`config/outcome-rates.json`, passed with `--config`. Never add it yourself.
+
+- `ends-before-start`: any item ends before it starts. `clean-dates` first.
+- `half-recorded-endings`: more than 2% of items have an end date but no closing outcome, or the reverse.
+- `too-early`: `expected_seen` is under 0.5, or a group has under 10 items with the outcome or 10 finished otherwise.
+- `slow-outcomes`: the longest time to the outcome is more than half the history.
+- `groups-differ-in-timing`: groups differ in mean days to the outcome by more than 20%. Run each separately.
+- `follow-up-lost`: more than 2% of items have been open longer than any item has ever taken.
 - The outcome's definition, or how items get closed, changed inside the period.
 
 ## Next

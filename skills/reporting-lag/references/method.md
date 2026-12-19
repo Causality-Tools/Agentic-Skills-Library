@@ -106,3 +106,18 @@ latest days under 95% complete (5 to 11 days): an indication, not a measurement.
   them, and ask before going on.
 - **Lag in weeks.** For weekly recording cycles convert both dates to week starts and use lags in weeks; the same
   steps apply.
+
+## Options of the script
+
+| Option | Default | What it sets |
+|---|---|---|
+| `--as-of` | latest record date | The cut-off day. It is counted: a record logged on it has arrived |
+| `--max-lag` | the lag 99% of records arrive within | Days after which a day is taken as complete |
+| `--window` | all | Only the latest days of settled events teach the lag pattern |
+| `--floor` | 0.5 | Completeness below which a day gets no adjusted figure |
+| `--period`, `--week-start` | none, `MON` | Also write weeks (`W`) or months (`M`); the day a week starts on |
+| `--reps`, `--seed` | 1000, 1 | Resamples behind the intervals, and their seed |
+| `--level` | 0.95 | The level of the intervals |
+| `--backtest` | 12 | Earlier cut-off dates replayed |
+
+Each may be set in `--config` instead, under the same name with underscores (`event_col`, `record_col`, `as_of`, `max_lag`, `week_start`); a flag on the command line wins.

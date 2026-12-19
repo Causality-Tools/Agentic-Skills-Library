@@ -1,7 +1,7 @@
 """Time between two dated events, counting unfinished items properly (Kaplan-Meier with Greenwood intervals).
 
   python scripts/duration_km.py --in data/ready/requests.csv --start opened --end closed --extract 2026-12-19 \
-      --out outputs/durations [--by category] [--within 1,3,7,14,30] [--issues logs/issues.csv] [--check]
+      --out outputs/durations [--by category] [--within 1,3,7,14,30] [--issues logs/issues.csv] [--config config/durations.json] [--check]
 
 --extract is the last day the data are complete for. A row with a start and a blank end is still open on that day:
 it is censored there, not dropped. --by takes a column, or start:month, start:quarter or start:year to group by
@@ -9,9 +9,13 @@ when the item started. Dates must already be clean ISO dates (YYYY-MM-DD, or wit
 Reads only the columns named, plus _row if the table has it.
 
 Writes <out>/duration_summary.csv, km_curve.csv, duration_audit.csv, and brings this skill's open rows for this
-table in the issues log up to date: other skills' rows, and rows a person answered, are left as they are. --check prints the audit and writes nothing. Exit 0 done, 1 blockers found, 2 could not run.
+table in the issues log up to date: other skills' rows, and rows a person answered, are left as they are, and writes
+commands.json (the arguments that made the files). --check prints the audit and writes nothing.
+Stop rules (SKILL.md, Stop and ask): end-before-start, unreadable-dates, dates-after-extract, zero-durations,
+never-finishing, few-finished. One that fires ends the run with its name on the first line, unless a person listed it
+under "accept" in --config (that file holds nothing else). Exit 0 done, 1 stopped by a rule (nothing written), 2 could not run.
 """
-import argparse, datetime, pathlib, sys
+import argparse, contextlib, datetime, io, json, os, pathlib, shlex, sys
 
 try:
     import numpy as np, pandas as pd
@@ -20,6 +24,52 @@ except ImportError as e:
 
 Z = 1.959964
 ISSUE_COLS = ["when", "skill", "table", "_row", "column", "issue", "severity", "suggestion", "status"]
+STOPS, ACCEPTED = [], []                                             # stop rules that fired: not accepted, and accepted by a person
+
+
+def stop_rule(rule, fired, what, cfg):
+    """A 'Stop and ask' rule of SKILL.md. Fired, it ends the run unless the config's "accept" list names it."""
+    if fired and rule in (cfg.get("accept") or []):
+        ACCEPTED.append(rule)
+        print(f"accepted by a person in the config: {rule}: {what}")
+    elif fired:
+        STOPS.append(f"STOP {rule}: {what}")
+
+
+def stop_here():
+    """Ends the run when a rule fired and was not accepted: exit 1, nothing written."""
+    if STOPS:
+        print(f'{len(STOPS)} stop rule(s) fired: nothing written. Deal with the cause, or a person adds the rule to "accept" in the config')
+        sys.exit(1)
+
+
+def stops_first(main):
+    """Runs main and prints any STOP line before everything else: the first line of a stopped run names the rule."""
+    held = io.StringIO()
+    try:
+        with contextlib.redirect_stdout(held):
+            main()
+    finally:
+        sys.stdout.write("".join(s + "\n" for s in STOPS) + held.getvalue())
+
+
+def record(out, wrote):
+    """commands.json beside the outputs: for each file, the script and arguments that wrote it, so it can be traced and rerun."""
+    f = pathlib.Path(out) / "commands.json"
+    log = json.loads(f.read_text(encoding="utf-8")) if f.is_file() else {}
+    args = [os.path.relpath(x) if os.path.isabs(x) else x for x in sys.argv[1:]]           # no path from above the project
+    for name in wrote:
+        log[name] = dict(command=shlex.join([pathlib.Path(__file__).name] + args), accepted=sorted(set(ACCEPTED)))
+    f.write_text(json.dumps(log, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+
+
+def accepted_in(path):
+    """The "accept" list of the config, if one was given: the stop rules a person has accepted for this run."""
+    try:
+        return json.loads(pathlib.Path(path).read_text(encoding="utf-8")) if path else {}
+    except (OSError, ValueError) as e:
+        print(f"could not read the config: {e}")
+        sys.exit(2)
 
 
 def km(time, event):
@@ -76,8 +126,10 @@ def main():
     ap.add_argument("--in", dest="inp", required=True); ap.add_argument("--out", required=True)
     ap.add_argument("--start", required=True); ap.add_argument("--end", required=True); ap.add_argument("--extract", required=True)
     ap.add_argument("--by"); ap.add_argument("--within", default="1,3,7,14,30"); ap.add_argument("--issues", default="logs/issues.csv")
+    ap.add_argument("--config")
     ap.add_argument("--check", action="store_true")
     a = ap.parse_args()
+    cfg = accepted_in(a.config)
     out = pathlib.Path(a.out); parts = out.resolve().parts
     if any(parts[i:i + 2] == ("data", "raw") for i in range(len(parts) - 1)):
         print("refusing to write inside data/raw/"); sys.exit(2)
@@ -129,6 +181,15 @@ def main():
                                                          measure="median", unit="days", note="fewer than 10 finished: not estimated")); continue
             r, c = summarise(gg, str(lev), within); rows += r; curves.append(c)
     res = pd.DataFrame(rows)[["group", "measure", "unit", "estimate", "lower", "upper", "n", "finished", "open", "note"]].round(4)
+    count = dict(zip(audit["category"], audit["rows"]))
+    unread, never = count["start missing or unreadable"] + count["end unreadable"], rows[len(within) + 4]["estimate"]
+    stop_rule("end-before-start", count["end before start"] > 0.02 * len(df), f"{count['end before start']} of {len(df)} rows end before they start, over 2%: clean-dates first", cfg)
+    stop_rule("unreadable-dates", unread > 0.05 * len(df), f"{unread} of {len(df)} rows have an unreadable date, over 5%: clean-dates first", cfg)
+    stop_rule("dates-after-extract", count["date after the extract date"] > 0, f"{count['date after the extract date']} rows hold a date after the extract date {a.extract}", cfg)
+    stop_rule("zero-durations", nz > 0.2 * nf, f"{nz} of {nf} finished items have zero duration, over 20%: confirm same-day finishes are real", cfg)
+    stop_rule("never-finishing", never > 0.05, f"{100 * never:.1f}% of items have been open longer than 95% of finished ones took, over 5%: some may never finish", cfg)
+    stop_rule("few-finished", nf < 30, f"only {nf} finished items, under 30", cfg)
+    stop_here()
     if not a.check:
         out.mkdir(parents=True, exist_ok=True)
         res.to_csv(out / "duration_summary.csv", index=False); pd.concat(curves).round(4).to_csv(out / "km_curve.csv", index=False)
@@ -140,14 +201,14 @@ def main():
         kept = mine & (key(old).isin(key(issues)) | (old["status"] != "open"))                    # same issue again, or a person answered it
         issues = issues[~key(issues).isin(key(old[kept]))]                                        # a row already logged keeps its time and status
         pd.concat([old[~mine | kept], issues]).to_csv(ip, index=False)
+        record(out, ["duration_summary.csv", "km_curve.csv", "duration_audit.csv"])
     top = res[res["group"] == "all"].set_index("measure")
     v = lambda x: "not reached" if pd.isna(x) else f"{x:g}"
     f = lambda m: v(top.loc[m, "estimate"]) + ("" if pd.isna(top.loc[m, "estimate"]) else f" ({v(top.loc[m, 'lower'])} to {v(top.loc[m, 'upper'])})")
-    print(f"rows {len(df)}, used {len(g)}, finished {nf}, open {len(g) - nf} ({100 * (len(g) - nf) / len(g):.1f}%), zero durations {int((cat == 'finished, zero duration').sum())}, blockers {blockers}")
+    print(f"rows {len(df)}, used {len(g)}, finished {nf}, open {len(g) - nf} ({100 * (len(g) - nf) / len(g):.1f}%), zero durations {nz}, rows left out {blockers}, stop rules accepted {len(ACCEPTED)}")
     print(f"{'timestamps' if timed else 'whole days'}: median {f('median')}, 80th percentile {f('p80')}, 95th percentile {f('p95')}; "
           f"finished-only median {top.loc['median_finished_only', 'estimate']:g}" + (" [check only, nothing written]" if a.check else ""))
-    sys.exit(1 if blockers else 0)
 
 
 if __name__ == "__main__":
-    main()
+    stops_first(main)

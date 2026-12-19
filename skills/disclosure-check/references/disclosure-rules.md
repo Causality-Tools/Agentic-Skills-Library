@@ -74,6 +74,23 @@ layout. It is deliberately cautious: it withholds even where the earlier figure 
 Holding back the most recent period helps twice: late records are still arriving, so today's figure and next
 month's revision of it differ by a small number of real people.
 
+## Counts over time
+
+A period is not a group of people. The threshold protects a small group that a reader can name: a site, a team,
+an age band. So the rule, the same for the stop rules of `data-report` and `publish-to-wiki`:
+
+- **A series is judged by the group behind it**, counted over all the periods shown. The series of everyone, or
+  of a group with `min_count` or more records in all, is not stopped because one day holds 2. That day says only
+  that few things happened then.
+- **A period becomes a category, and the series a table to check here**, when a date can lead to a person: the
+  records are about people and the event is rare and known about (a death, an accident, a dismissal); or the
+  group is small enough that its members know each other's days; or another published table gives the same
+  periods by a characteristic, so that one can be subtracted from the other.
+- **When in doubt, lengthen the period** until each holds `min_count` or more, or show a moving total.
+
+This is a judgement about what a date reveals, not something the script works out: a table of period by group
+handed to it is checked cell by cell like any other.
+
 ## Beyond tables of counts
 
 - **Rates and percentages.** Withhold when the numerator or the denominator is withheld. Compute the published

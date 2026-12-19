@@ -159,8 +159,14 @@ if (typeof document !== "undefined") {
           s += `<path d="M${g.map(i => pt(i, q.pts[i].e)).join("L")}" fill="none" stroke="${q.c}" stroke-width="2" stroke-linejoin="round"/>` + (g.length === 1 ? `<circle cx="${X(g[0])}" cy="${Y(q.pts[g[0]].e)}" r="3" fill="${q.c}"/>` : "");
         }
       }
-      const ends = series.map(q => ({ q, y: Y(q.pts[n - 1].e) })).sort((a, c) => a.y - c.y); for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 13) ends[i].y = ends[i - 1].y + 13;
-      ends.forEach(({ q, y }) => s += `<text class="name" x="${W - r + 6}" y="${y + 4}">${esc(q.name)}</text>`);
+      // A name at the end of each line, level with the last point drawn. Names closer than a line of text are moved apart
+      // by equal amounts, and a thin leader ties each name to the end of its own line, so a moved name is never read as the other's.
+      const gap = 16, ends = series.map(q => { let i = n - 1; while (i >= 0 && (small(q.pts[i]) || !q.pts[i].n)) i--; return { q, i }; }).filter(e => e.i >= 0)
+        .map(e => ({ ...e, y0: Y(e.q.pts[e.i].e), y: Y(e.q.pts[e.i].e) })).sort((a, c) => a.y - c.y);
+      for (let pass = 0; pass < 8; pass++) for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < gap) { const mid = (ends[i].y + ends[i - 1].y) / 2; ends[i - 1].y = mid - gap / 2; ends[i].y = mid + gap / 2; }
+      ends.forEach((e, i) => { e.y = Math.max(e.y, t + 4 + gap * i); });
+      [...ends].reverse().forEach((e, i) => { e.y = Math.min(e.y, H - b - 2 - gap * i); });
+      ends.forEach(({ q, i, y0, y }) => s += `<path d="M${X(i) + 3},${y0.toFixed(1)}L${W - r + 12},${y.toFixed(1)}" fill="none" stroke="${q.c}" stroke-width="1" opacity=".75"/><text class="name" x="${W - r + 16}" y="${(y + 4).toFixed(1)}">${esc(q.name)}</text>`);
       const every = Math.ceil(n / (W / 70));
       labels.forEach((lab, i) => { if (i % every === 0) s += `<text x="${X(i)}" y="${H - 8}" text-anchor="middle">${esc(lab)}</text>`;
         s += `<rect x="${X(i) - step / 2}" y="${t}" width="${step}" height="${H - t - b}" fill="transparent"><title>${esc(lab)}\n${series.map(q => `${q.name}: ${small(q.pts[i]) ? "too few to show" : fmt(m, q.pts[i].e) + (q.pts[i].lo == null ? "" : ` (${range(m, q.pts[i])})`)}`).join("\n")}</title></rect>`; });

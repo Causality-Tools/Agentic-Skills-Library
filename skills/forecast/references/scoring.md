@@ -50,8 +50,54 @@ With `--scale sqrt` errors are divided by the square root of the forecast before
 after. Counts vary more when they are larger, and this keeps weekday and weekend intervals in proportion. Use
 `--scale abs` for anything that is not a count.
 
-The total over the horizon is forecast and back-tested as its own target. Daily errors partly cancel and partly
-move together, so the interval for a total is neither the sum of the daily intervals nor obtainable from them.
+The total is forecast and back-tested as its own target. Daily errors partly cancel and partly move together,
+so the interval for a total is neither the sum of the daily intervals nor obtainable from them.
+
+## The total: what it covers, and why it can differ from the rows
+
+- **Window.** By default the total covers every step of the horizon, the held-back periods included. When the
+  person needs other dates, `--total-from` and `--total-to` name the first and last step: with 1 period held
+  back and the next 14 days wanted, `--horizon 15 --total-from 2 --total-to 15`. The window is scored in the
+  back-test as its own target (the rows `total` of `backtest_scores.csv`), and a window that runs past
+  `--horizon` is refused with exit 2: nothing is forecast further than was tested.
+- **Method.** The 5% rule is applied to the periods and to the total separately. When they choose different
+  methods, the total is not the sum of the rows: in the library's test data the total over 21 days was 480 by
+  `seasonal_naive` while the daily rows by `profile_trend` added up to 446. Neither is a mistake. The `note` of
+  the total row and a printed line give both figures and both methods; `covers` gives the dates.
+- **Which to quote.** The `total` row for a total, with its interval and its dates. The rows for a single
+  period or a chart. Never a sum of the rows presented as the total, and never a sum of their limits.
+
+## Starting from an adjusted series
+
+Holding back the incomplete periods costs horizon: the forecast must first cover days that have already
+happened. `--adjusted` uses `reporting-lag`'s estimates of those days instead. It reads `adjusted.csv` (days) or
+`adjusted_periods.csv` (weeks, months) from the same run that gave `--last-complete`, and needs that option.
+
+- The periods straight after `--last-complete` that `reporting-lag` adjusted join the history at the series
+  value times adjusted over observed, up to the first period it did not adjust (too incomplete, or no
+  records). The forecast starts after them. A series kept with `--where` or summed with `--value` is scaled the
+  same way, which assumes it arrives as late as the whole.
+- The forecast is made three times: from the adjusted values, and from their lower and upper limits. Each limit
+  written is the widest of the three, so the interval allows for the adjustment being off.
+- The back-test is unchanged: it uses final periods only. So `tested_cover95` is the record of the method from a
+  final start. **Coverage from an adjusted start was not measured.** Every row's `note` says so. To measure it,
+  the series as it stood at each past date is needed (`reporting-lag` back-tests its own adjustment that way).
+
+## Options of the script
+
+| Option | Default | What it sets |
+|---|---|---|
+| `--freq` | `D` | The period: `D`, `W` or `M` |
+| `--season` | 7 | Length of the repeating pattern in periods; 1 for none |
+| `--horizon` | 14 | Periods ahead to test and to forecast |
+| `--scale` | `sqrt` | How errors are pooled: `sqrt` for counts, `abs` for anything else |
+| `--min-train` | 12 cycles, at least 24 periods | Periods before the first origin |
+| `--last-complete` | none | Last period whose figure is final |
+| `--adjusted` | none | `reporting-lag`'s adjusted table, as above |
+| `--total-from`, `--total-to` | 1, the horizon | Steps the total covers |
+| `--value`, `--where` | none | Sum a column instead of counting rows; keep one series of a table |
+| `--config` | none | The file whose `"accept"` list names the stop rules a person accepted |
+| `--check` | off | Score and print, write nothing |
 
 Because the errors used are always older than the forecast scored, `cover95` is a real test. It can still come
 out wrong, and that is information:

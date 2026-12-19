@@ -80,3 +80,12 @@ can overlap when the difference is clear.
 - Percentages of a whole must be computed from counts that add up to that whole, missing included.
 - A numerator under 5 or a denominator under 30 is flagged `small`: say the figure is unstable, and run
   `disclosure-check` before it is published.
+
+## Settings in the config, beside the measures
+
+| Key | Default | What it sets |
+|---|---|---|
+| `level` | 0.95 | The level of every interval |
+| `small` | `{"numerator": 5, "denominator": 30}` | Below either, a row is flagged `small` |
+| `missing_label` | `(missing)` | The group name given to rows whose grouping value is blank |
+| `accept` | none | The stop rules a person accepted (SKILL.md, Stop and ask) |

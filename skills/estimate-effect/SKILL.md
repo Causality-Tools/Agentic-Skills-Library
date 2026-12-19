@@ -38,7 +38,9 @@ Not for: describing a trend (`time-series`); projecting (`forecast`); comparing 
    new way of recording or counting); and why this unit was chosen. If it was chosen because its figures had just
    been unusually bad or good, expect it to drift back unaided (regression to the mean).
 2. **Draft the plan** from the answers. End the window before the recent periods that are still filling in
-   (`reporting-lag`). Choose a period long enough for 5 or more events each. Leave `"confirmed": false`.
+   (`reporting-lag`). Choose a period long enough for 5 or more events each. If periods are likely to carry
+   over into the next (a backlog, a season), set `serial_correlation_lags` now: the reference says how many.
+   Leave `"confirmed": false`.
 3. **Look first, at the before-period only.** Run `scripts/effect.py` with `--check`. It never reads the
    after-period. It shows whether the changed unit and the comparison moved together before the change, three
    ways: a pretend change halfway through, the last 4 periods against the earlier ones, and drift in their ratio.
@@ -72,6 +74,7 @@ All in `outputs/estimate-effect/`.
   than the design's counterfactual.
 - `periods.csv`: `period, starts, after, changed, comparison, ratio`. Period 0 starts on the change date.
 - `checks.csv`: `check, value, lower, upper, verdict, note`.
+- `commands.json`: for each file here, the command that wrote it, and the stop rules accepted.
 
 ## Rules
 
@@ -83,19 +86,25 @@ All in `outputs/estimate-effect/`.
 - Never infer the change date from the data.
 - With two changes within two periods of each other, report their joint effect. Do not split it.
 - No design here proves cause. Say "consistent with", name the assumption, and list what was not ruled out.
-- The intervals assume one period does not carry over into the next. In tests where it did (correlation 0.5),
-  the 95% intervals held the true effect only about 90% of the time. When `checks.csv` shows a correlation over
-  0.3, use longer periods and say the interval is too narrow.
+- The intervals assume one period does not carry over into the next. On 4,000 invented datasets where it did
+  (correlation 0.5; 27 periods before, 20 after), the 95% interval of `diff_in_diff` held the planted effect 85.8%
+  of the time. `"serial_correlation_lags": 3` in the plan widens it: 89.5% (88.5 to 90.4), and 95.6% where
+  periods were independent. That is closer, not cured. Prefer longer periods; with either, say the interval is too narrow.
 - Claude never sets `"confirmed": true`.
 
 ## Stop and ask
 
-- Fewer than 8 periods on either side of the change.
-- Any before-period check in `checks.csv` reads FAIL.
+A rule with a name is checked by the script. One that fires ends the run: exit 1, the first line
+`STOP <name>: ...`, nothing written. To go on regardless, a person adds the name to `"accept"` in
+`config/estimate-effect.json`, before the after-period is read where it can be. Never add it yourself.
+
+- `too-few-periods`: fewer than 8 periods on either side of the change.
+- `under-5-a-period`: the changed unit averages under 5 events a period, or over 20% of its periods are empty.
+- `before-check-failed`: a before-period check in `checks.csv` reads FAIL.
+- `serial-correlation`: one period's figure is correlated over 0.3 with the next and the plan sets no lags.
+- `designs-disagree`: `diff_in_diff` and `interrupted_series` point in opposite directions.
 - Another change happened within two periods of this one.
-- The changed unit averages under 5 events a period at the longest sensible period.
 - Recording, definitions or coverage changed inside the window.
-- `diff_in_diff` and `interrupted_series` point in opposite directions.
 
 ## Next
 

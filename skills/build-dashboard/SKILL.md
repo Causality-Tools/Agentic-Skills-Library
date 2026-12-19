@@ -53,9 +53,15 @@ Not for: a narrative write-up (use `data-report`); computing the measures (use `
 8. **Open the file** with the network off. Check: no warning banner; each filter changes the summary,
    the charts and the table together; light and dark both read; the keyboard reaches every control;
    wide tables scroll inside themselves; three figures agree with their source tables.
-9. **Reply** with the path, the build's summary line, the headline as the page gives it, what was not
-   shown and why, and what a person must check. Say that publishing is their decision. Add one
-   dated line to `logs/decisions.md`: what was built, from which tables.
+9. **Leak scan before it is shared.** When `protect-personal-data` is installed and the project has
+   `config/protect-personal-data.json`, run that skill's leak scan over the built file and `src/`, by its own
+   documented command: `python <its folder>/scripts/leak_scan.py --in <what is about to be shared> --source
+   <the stage folder its plan was applied to> --config config/protect-personal-data.json --out logs`. It must
+   end `LEAK SCAN CLEAN`. On a hit, stop and follow that skill's step for a failed scan. With no such skill or
+   plan, say in the reply that no leak scan was run.
+10. **Reply** with the path, the build's summary line, the scan's last line, the headline as the page gives
+    it, what was not shown and why, and what a person must check. Say that publishing is their decision.
+    Add one dated line to `logs/decisions.md`: what was built, from which tables.
 
 ## Outputs
 
@@ -82,9 +88,14 @@ Not for: a narrative write-up (use `data-report`); computing the measures (use `
 
 ## Stop and ask
 
-- More than 20% of cells fall below the minimum count: use fewer or coarser dimensions.
-- The cells would number more than 20,000, or the file would pass 5 MB.
-- `build.py` still refuses after 2 corrections, or the page shows its warning banner.
+`build.py` checks the rules with a name. One that fires ends the run: exit 1, the first line
+`STOP <name>: ...`, nothing written. `build-refused` cannot be accepted. For the other two, a person adds
+the name to `"accept"` in `config/build-dashboard.json`. Never add it yourself.
+
+- `build-refused`: the build names a problem. Ask when it still refuses after 2 corrections.
+- `small-cells`: more than 20% of cells fall below the minimum count. Use fewer or coarser dimensions.
+- `file-too-large`: the file would pass 5 MB. Also ask when the cells would number more than 20,000.
+- The page shows its warning banner, or the leak scan of step 9 finds something.
 - A requested view needs record-level detail, a map background or any other outside resource.
 - The person wants the public file and `disclosure-check` has not cleared a table.
 

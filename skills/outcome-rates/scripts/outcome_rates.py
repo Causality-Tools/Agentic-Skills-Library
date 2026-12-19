@@ -13,9 +13,13 @@ adjusted       outcomes / sum over items of the chance an item of that age would
 The chance comes from the time-to-outcome of items that ended in it, estimated only from items old enough
 to have shown each duration. The adjusted interval resamples items and re-estimates that timing each time.
 --as-of replays an earlier date: later starts are dropped and later endings are treated as still open.
---check prints the counts and writes nothing. Exit 0 done, 1 done with blockers, 2 could not run.
+--check prints the counts and writes nothing.
+Stop rules (SKILL.md, Stop and ask): ends-before-start, half-recorded-endings, too-early, slow-outcomes,
+groups-differ-in-timing, follow-up-lost. One that fires ends the run with its name on the first line, unless a person
+listed it under "accept" in the config. Writes outcome_rates.csv, timing.csv, method.json and commands.json (the
+arguments that made them). Exit 0 done, 1 stopped by a rule (nothing written), 2 could not run.
 """
-import argparse, json, math, pathlib, sys
+import argparse, contextlib, io, json, math, os, pathlib, shlex, sys
 try:
     import numpy as np, pandas as pd
 except ImportError as e:
@@ -23,6 +27,43 @@ except ImportError as e:
 
 DEFAULTS = dict(group=None, as_of=None, floor=0.5, reps=500, seed=1, level=0.95)
 NEED = ("start_col", "end_col", "outcome_col", "outcome", "closed")
+STOPS, ACCEPTED = [], []                                             # stop rules that fired: not accepted, and accepted by a person
+
+
+def stop_rule(rule, fired, what, cfg):
+    """A 'Stop and ask' rule of SKILL.md. Fired, it ends the run unless the config's "accept" list names it."""
+    if fired and rule in (cfg.get("accept") or []):
+        ACCEPTED.append(rule)
+        print(f"accepted by a person in the config: {rule}: {what}")
+    elif fired:
+        STOPS.append(f"STOP {rule}: {what}")
+
+
+def stop_here():
+    """Ends the run when a rule fired and was not accepted: exit 1, nothing written."""
+    if STOPS:
+        print(f'{len(STOPS)} stop rule(s) fired: nothing written. Deal with the cause, or a person adds the rule to "accept" in the config')
+        sys.exit(1)
+
+
+def stops_first(main):
+    """Runs main and prints any STOP line before everything else: the first line of a stopped run names the rule."""
+    held = io.StringIO()
+    try:
+        with contextlib.redirect_stdout(held):
+            main()
+    finally:
+        sys.stdout.write("".join(s + "\n" for s in STOPS) + held.getvalue())
+
+
+def record(out, wrote):
+    """commands.json beside the outputs: for each file, the script and arguments that wrote it, so it can be traced and rerun."""
+    f = pathlib.Path(out) / "commands.json"
+    log = json.loads(f.read_text(encoding="utf-8")) if f.is_file() else {}
+    args = [os.path.relpath(x) if os.path.isabs(x) else x for x in sys.argv[1:]]           # no path from above the project
+    for name in wrote:
+        log[name] = dict(command=shlex.join([pathlib.Path(__file__).name] + args), accepted=sorted(set(ACCEPTED)))
+    f.write_text(json.dumps(log, indent=1, sort_keys=True) + "\n", encoding="utf-8")
 
 
 def stop(msg):
@@ -130,8 +171,20 @@ def main():
     print(f"as of {as_of.date()}: outcome '{target}' {int(hit.sum())}; finished otherwise {int(other.sum())}; open {int(len(age) - hit.sum() - other.sum())}, of which open longer than any item has taken {stale}")
     print(f"mean days to the outcome {mo}; to other endings {mx}: the outcome arrives {lean}; longest time to the outcome {D} days in {history} days of history")
     for r in rows: print(f"  {r['group']}: naive {r['naive']:.3f}; resolved-only {r['resolved_only']:.3f}; adjusted {r['adjusted']:.3f} ({r['adjusted_lower']:.3f} to {r['adjusted_upper']:.3f}); quote {r['quote']}")
-    blockers = backwards
-    if a["check"]: print("check only: nothing written"); sys.exit(1 if blockers else 0)
+    n_all, none = len(age), [r["group"] for r in rows if r["quote"] == "none"]
+    pace = [r["mean_days_to_outcome"] for r in rows[1:] if r["mean_days_to_outcome"] != ""]
+    stop_rule("ends-before-start", backwards > 0, f"{backwards} items end before they start: clean-dates first", cfg)
+    stop_rule("half-recorded-endings", max(untyped, undated) > 0.02 * n_all,
+              f"{untyped} items have an end date but no closing outcome and {undated} a closing outcome but no end date: one is over 2% of {n_all}", cfg)
+    stop_rule("too-early", bool(none), f"nothing can be quoted for {', '.join(none)}: under {floor:.0%} of eventual outcomes would show by now, or under 10 items with the outcome or 10 finished otherwise", cfg)
+    stop_rule("slow-outcomes", short, f"the longest time to the outcome is {D} days, more than half the {history} days of history: slower outcomes cannot be seen yet", cfg)
+    stop_rule("groups-differ-in-timing", len(pace) > 1 and max(pace) > 1.2 * min(pace),
+              f"mean days to the outcome run from {min(pace, default=0)} to {max(pace, default=0)} between groups, over 20% apart: run each group separately", cfg)
+    stop_rule("follow-up-lost", stale > 0.02 * n_all, f"{stale} of {n_all} items have been open longer than any item has ever taken, over 2%", cfg)
+    stop_here()
+    if a["check"]:
+        print("check only: nothing written")
+        sys.exit(0)
     out.mkdir(parents=True, exist_ok=True)
     res.to_csv(out / "outcome_rates.csv", index=False)
     Fo = np.ones(D + 1) if F_other is None else np.append(F_other, np.ones(max(0, D + 1 - len(F_other))))[:D + 1]
@@ -141,9 +194,9 @@ def main():
                   open_longer_than_any_item_has_taken=stale, longest_days_to_outcome=D, history_days=history, mean_days_to_outcome=mo, mean_days_to_other_endings=mx, outcome_arrives=lean,
                   assumption="items finish at the pace earlier items did; time to the outcome is pooled across groups")
     (out / "method.json").write_text(json.dumps(method, indent=1, default=float), encoding="utf-8")
-    print(f"wrote outcome_rates.csv ({len(res)} rows), timing.csv, method.json; blockers {blockers}")
-    sys.exit(1 if blockers else 0)
+    record(out, ["outcome_rates.csv", "timing.csv", "method.json"])
+    print(f"wrote outcome_rates.csv ({len(res)} rows), timing.csv, method.json; stop rules accepted {len(ACCEPTED)}")
 
 
 if __name__ == "__main__":
-    main()
+    stops_first(main)

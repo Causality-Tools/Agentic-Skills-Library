@@ -1,7 +1,7 @@
 # Geometry, grids and class breaks
 
-Read this before choosing a grid size or projection centre, explaining the method, using a geo or hexagon
-library, or changing the class breaks.
+Read this before choosing a grid size, shape or projection centre, explaining the method, using a geo library,
+or changing the class breaks.
 
 ## Two coordinate spaces, each for its own job
 
@@ -62,6 +62,35 @@ Density per square km is given for whole cells only. A part's ground area is not
   effect of the grid. Try one other size before calling anything a hot spot. The same applies to areas: different
   boundaries give different pictures from the same points.
 
+## Squares or hexagons
+
+`--grid-shape hex` makes the cells hexagons, points up, `--grid-m` metres across the flat sides, which is also the
+distance between the centres of neighbours. A hexagon covers 0.866 x `grid_m` squared, so a 5 km hexagon is
+21.65 square km against the square's 25; `method.json` gives the figure used for density.
+
+It is plain arithmetic on the projected metres, with no library. A point's position is written in the grid's two
+axes (one along the rows, one 60 degrees from it), a third coordinate is added so that the three sum to zero, all
+three are rounded, and the one that rounding moved furthest is put right from the other two. That gives the
+nearest hexagon centre. A cell is named `h<column>_<row>`. Cells are counted in (area, cell) parts exactly as
+squares are, so they add up to their areas.
+
+| Use | When |
+|---|---|
+| Squares | Cells must line up with other gridded data or a published grid, nest into larger squares, or be explained in a sentence |
+| Hexagons | The map is read for where counts concentrate: every neighbour is one cell-width away and shares an edge, so a cluster is not stretched along the grid's rows and columns |
+| Areas, not cells | A rate per population is wanted: a cell has no population |
+
+Tested on 5,000 invented points over four areas at 20 km: 173 hexagons, their counts adding up to every area and to
+the 2,172 points outside them. These hexagons are equal in ground area because the projection is. They are not
+the cells of a worldwide hexagon index, and their names mean nothing outside this projection centre and size.
+
+## Other options of the script
+
+`--value <column>` sums a numeric column beside the count. `--min-count` (5) is the count below which a figure is
+flagged small. `--classes` (5) is the number of colour classes. `--level` (0.95) is the level of the rate intervals.
+
+Each may be set in `--config` instead, under the same name with underscores (`area_col`, `area_key`, `pop_col`, `pop_key`, `grid_m`, `grid_shape`, `min_count`); a flag on the command line wins.
+
 ## What a geo library adds
 
 | Library | Adds |
@@ -71,8 +100,7 @@ Density per square km is given for whole cells only. A part's ground area is not
 | `geopandas` | Shapefiles and GeoPackages, and fast joins of many points to many areas |
 | `h3` or another hexagon library | Hexagon cells with stable worldwide names |
 
-Ask before installing any of them. Hexagons have six equidistant neighbours, which reads better on a map than
-squares. With a hexagon library, take each point's cell from its latitude and longitude at a stated resolution,
+Ask before installing any of them. With a hexagon library, take each point's cell from its latitude and longitude at a stated resolution,
 keep the (area, cell) parts exactly as above, and note that such cells are not all the same ground area (nearly
 equal within a region, tens of percent apart across the globe), so compare distant cells by density per square km.
 

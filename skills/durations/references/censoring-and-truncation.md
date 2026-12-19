@@ -116,3 +116,11 @@ family chosen afresh each run:
 Kaplan-Meier shares within a target held 93% to 97% of the time over 300 runs at 150, 400 and 1,500 items; its
 percentile intervals held 96% to 100%, wider than needed because of the whole-day steps. Read truncated-mode
 intervals as slightly narrow.
+
+## Options of the scripts
+
+`duration_km.py`: `--by` (a column, or `start:month`, `start:quarter`, `start:year`); `--within` (days, default
+`1,3,7,14,30`: the share finished within each); `--issues` (default `logs/issues.csv`: the log its open rows are
+kept up to date in). `duration_fit.py`: `--mode` and `--recorded`, as above; `--n-boot` (300) and `--seed` (1), the
+resamples behind the chosen family's limits. Both: `--config`, a file whose `"accept"` list names the stop rules
+a person accepted.

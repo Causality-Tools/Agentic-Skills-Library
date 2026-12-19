@@ -14,9 +14,12 @@ The proof: for each withheld figure it finds the smallest and largest value cons
 min_range wide (default min_count), or nothing is written.
 --check prints the counts and writes nothing. Without it the config must hold "confirmed": true; the run writes
 <table>.published.csv, <table>.disclosure.csv (status and range per cell, no withheld value) and
-<table>.disclosure.json (rules and proof). Exit 0 done, 1 cannot be made safe, 2 could not run.
+<table>.disclosure.json (rules and proof), and commands.json (the arguments that made them).
+Stop rules (SKILL.md, Stop and ask): cannot-be-made-safe, over-quarter-withheld, small-total. One that fires ends the run
+with its name on the first line, unless a person listed it under "accept" in the config. cannot-be-made-safe is never
+accepted: nothing unsafe is written. Exit 0 done, 1 stopped by a rule (nothing written), 2 could not run.
 """
-import argparse, hashlib, json, math, pathlib, sys
+import argparse, contextlib, hashlib, io, json, math, os, pathlib, shlex, sys
 
 try:
     import numpy as np, pandas as pd
@@ -30,6 +33,45 @@ SUPPRESSED = SENSITIVE + ("secondary",)       # everything withheld
 
 def stop(msg):
     print(f"disclosure-check could not run: {msg}"); sys.exit(2)
+
+
+STOPS, ACCEPTED = [], []                                             # stop rules that fired: not accepted, and accepted by a person
+
+
+def stop_rule(rule, fired, what, cfg):
+    """A 'Stop and ask' rule of SKILL.md. Fired, it ends the run unless the config's "accept" list names it."""
+    if fired and rule in (cfg.get("accept") or []):
+        ACCEPTED.append(rule)
+        print(f"accepted by a person in the config: {rule}: {what}")
+    elif fired:
+        STOPS.append(f"STOP {rule}: {what}")
+
+
+def stop_here():
+    """Ends the run when a rule fired and was not accepted: exit 1, nothing written."""
+    if STOPS:
+        print(f'{len(STOPS)} stop rule(s) fired: nothing written. Deal with the cause, or a person adds the rule to "accept" in the config')
+        sys.exit(1)
+
+
+def stops_first(main):
+    """Runs main and prints any STOP line before everything else: the first line of a stopped run names the rule."""
+    held = io.StringIO()
+    try:
+        with contextlib.redirect_stdout(held):
+            main()
+    finally:
+        sys.stdout.write("".join(s + "\n" for s in STOPS) + held.getvalue())
+
+
+def record(out, wrote):
+    """commands.json beside the outputs: for each file, the script and arguments that wrote it, so it can be traced and rerun."""
+    f = pathlib.Path(out) / "commands.json"
+    log = json.loads(f.read_text(encoding="utf-8")) if f.is_file() else {}
+    args = [os.path.relpath(x) if os.path.isabs(x) else x for x in sys.argv[1:]]           # no path from above the project
+    for name in wrote:
+        log[name] = dict(command=shlex.join([pathlib.Path(__file__).name] + args), accepted=sorted(set(ACCEPTED)))
+    f.write_text(json.dumps(log, indent=1, sort_keys=True) + "\n", encoding="utf-8")
 
 
 def rounded(t, base):
@@ -168,9 +210,11 @@ def main():
           f"{count['secondary']} more so none can be worked back ({share:.0f}% of the figures)")
     print(f"proof: {sens} sensitive figures, narrowest range a reader can work out {wide}, "
           f"needed {rules['min_range']}: {'PASS' if safe else 'FAIL'}")
-    if not safe:
-        print(f"NOT SAFE, nothing written: {len(failed)} figures cannot be protected in this layout. Merge categories or drop a breakdown")
-        sys.exit(1)
+    small_totals = int((status[-1, :] == "small").sum() + (status[:-1, -1] == "small").sum())
+    stop_rule("cannot-be-made-safe", not safe, f"{len(failed)} figures cannot be protected in this layout (proof {'failed' if failed else 'too narrow'}): merge categories or drop a breakdown", {})
+    stop_rule("over-quarter-withheld", share > 25, f"{len(hidden)} figures would be withheld, {share:.0f}% of the table and over 25%: a table of gaps says little; merge categories first", cfg)
+    stop_rule("small-total", small_totals > 0, f"{small_totals} row or column totals are below the minimum count of {k}", cfg)
+    stop_here()
     if a.check:
         print("CHECK ONLY, nothing written"); sys.exit(0)
     cell = lambda i, j: rules["marker"] if status[i, j] in SUPPRESSED else str(shown[i, j])
@@ -189,17 +233,18 @@ def main():
                             published=shown[i, j] if status[i, j] == "published" else "",
                             range_low=lo_hi[0], range_high="" if lo_hi[1] == math.inf else lo_hi[1]))
     pd.DataFrame(rec).to_csv(out / f"{table}.disclosure.csv", index=False)
-    record = dict(table=table, input=src.as_posix(), input_sha256=hashlib.sha256(src.read_bytes()).hexdigest(),
+    proved = dict(table=table, input=src.as_posix(), input_sha256=hashlib.sha256(src.read_bytes()).hexdigest(),
                   previous=a.previous, rules=rules, figures=count,
                   proof=dict(method="smallest and largest value of each withheld figure consistent with all published figures, "
                                     "by linear programming",
                              sensitive=sens, withheld=len(hidden), narrowest_range=None if narrow == math.inf else narrow,
                              needed=rules["min_range"], passed=True))
-    (out / f"{table}.disclosure.json").write_text(json.dumps(record, indent=1) + "\n", encoding="utf-8")
+    (out / f"{table}.disclosure.json").write_text(json.dumps(proved, indent=1) + "\n", encoding="utf-8")
+    record(out, [f"{table}.published.csv", f"{table}.disclosure.csv", f"{table}.disclosure.json"])
     print(f"DONE: {count['published']} figures published, {len(hidden)} withheld, proof passed. "
           f"Wrote {table}.published.csv, .disclosure.csv, .disclosure.json")
     sys.exit(0)
 
 
 if __name__ == "__main__":
-    main()
+    stops_first(main)

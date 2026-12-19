@@ -13,6 +13,7 @@
  "period_days": 7,
  "washout_periods": 0,
  "its_slope_change": false,
+ "serial_correlation_lags": 0,
  "seasonal_period": 0,
  "expected_direction": "<fewer | more | either>",
  "smallest_effect_that_matters": "<for example 10% fewer>",

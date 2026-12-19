@@ -41,13 +41,16 @@ Not for: events that are never recorded at all (that is missing data, not lag); 
 4. **Set the choices** and record them in `logs/decisions.md`: the floor (default 0.5: a day under half complete
    is not adjusted), `--max-lag` if the default (the lag 99% of records arrive within) is wrong for the data, and
    `--window <days>` to learn the lag from recent history only. Use a window only when recording is known to
-   have changed and the whole window lies after the change.
+   have changed and the whole window lies after the change. The rest (`--reps`, `--seed`, `--level`,
+   `--backtest`, `--week-start`) are in the script's first lines and the reference.
 5. **Run** without `--check`. Add `--period W` or `--period M` for period totals. To repeat a run, keep the
    settings in `config/reporting-lag.json` (same names, with underscores) and pass `--config`.
 6. **Present adjusted beside raw**, always: the observed count, the adjusted count with its interval, and the
    completeness. Mark `too early` days as such; do not fill them in. Quote the back-test in one line, for example
    "replayed at 12 earlier dates, raw counts were 13% low and adjusted counts 0.3% low".
 7. **Hand on.** Give `time-series` and `forecast` the last date at least 95% complete, which the script prints.
+   `forecast` also reads `adjusted.csv` (or `adjusted_periods.csv`) through its `--adjusted` option, to start
+   from the adjusted days instead of forecasting them.
 
 Read [references/method.md](references/method.md) before explaining the method, when the back-test or the drift
 check fails, or when working from snapshots, by group, or with sparse counts.
@@ -64,6 +67,7 @@ All in `outputs/reporting-lag/`:
 - `backtest.csv`: `cut_off`, `days_adjusted`, `observed`, `adjusted`, `final`, `days_inside_interval`.
 - `method.json`: settings, row counts, mean lag, longest lag kept, share arriving later, last date at least 95%
   complete, drift, back-test summary.
+- `commands.json`: for each file here, the command that wrote it, and the stop rules accepted.
 
 ## Rules
 
@@ -81,11 +85,15 @@ All in `outputs/reporting-lag/`:
 
 ## Stop and ask
 
-- Any record is dated as recorded before it happened (the script exits 1): `clean-dates` first.
-- The recent lag pattern differs from the history by more than 0.05 in completeness at any age.
-- In the back-test the adjusted total is more than 5% from the final total, or the 95% interval held the final
-  count on fewer than 85% of days.
-- More than 5% of records arrive after the longest lag kept.
+A rule with a name is checked by the script. One that fires ends the run: exit 1, the first line
+`STOP <name>: ...`, nothing written. To go on regardless, a person adds the name to `"accept"` in
+`config/reporting-lag.json`, passed with `--config`. Never add it yourself.
+
+- `recorded-before-happened`: any record is dated as recorded before it happened. `clean-dates` first.
+- `lag-pattern-drift`: the recent lag pattern differs from the history by more than 0.05 in completeness at any age.
+- `backtest-off`: in the back-test the adjusted total is more than 5% from the final total, or the 95% interval
+  held the final count on fewer than 85% of days.
+- `late-arrivals`: more than 5% of records arrive after the longest lag kept.
 - The recording process changed inside the history used (a new system, a backlog cleared, a holiday shutdown).
   If the time since the change is under three times the longest lag, do not adjust: no window can be used yet.
 - Fewer than 200 usable records, or history shorter than three times the longest lag (the script exits 2).

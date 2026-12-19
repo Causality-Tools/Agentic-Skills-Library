@@ -53,9 +53,15 @@ to `summarise-data`, `time-series` or the skill that makes it).
    the report by hand to make the check pass.
 8. **Read it once against its tables.** The check cannot tell whether a sentence is true. For each
    sentence about a trend or a difference, find the interval that supports it, or soften or remove it.
-9. **Reply** with the path, the headline copied from the file, the check's summary line, what was not
-   computed and why, and the list under "A person must check". Say it is a draft. Add one dated
-   line to `logs/decisions.md`: which issue, from which tables.
+9. **Leak scan before it is shared.** When `protect-personal-data` is installed and the project has
+   `config/protect-personal-data.json`, run that skill's leak scan over the issue folder, by its own
+   documented command: `python <its folder>/scripts/leak_scan.py --in <what is about to be shared> --source
+   <the stage folder its plan was applied to> --config config/protect-personal-data.json --out logs`. It must
+   end `LEAK SCAN CLEAN`. On a hit, stop and follow that skill's step for a failed scan. With no such skill or
+   plan, say in the reply that no leak scan was run.
+10. **Reply** with the path, the headline copied from the file, the check's summary line, the scan's last
+    line, what was not computed and why, and the list under "A person must check". Say it is a draft. Add
+    one dated line to `logs/decisions.md`: which issue, from which tables.
 
 ## Outputs
 
@@ -81,11 +87,18 @@ In `outputs/data-report/<data-to date>/`:
 
 ## Stop and ask
 
-- The check still fails after 2 rebuilds, or more than 5 figures are listed as derived.
+`check_report.py` checks the rules with a name. One that fires ends the run: exit 1, the first line
+`STOP <name>: ...` (`report_check.csv` is written all the same). `check-failed` cannot be accepted. For
+`derived-figures`, a person adds the name to `"accept"` in `config/data-report.json`. Never add it yourself.
+
+- `check-failed`: a line says FAIL. Ask when it still fails after 2 rebuilds.
+- `derived-figures`: more than 5 figures are listed as derived. Compute them in a table instead.
+- The leak scan of step 9 finds something.
 - A headline measure differs by more than 5% from a total the person already knows or published.
 - Two tables give different values for the same measure: report both once, and ask which leads.
 - The latest period is incomplete and the reader wants a trend from it (`reporting-lag` comes first).
-- Any group in a table to be shown has fewer than 10 records (`disclosure-check` comes first).
+- Any group in a table to be shown has fewer than 10 records (`disclosure-check` comes first). A period of a
+  series is not a group: a low day does not stop a series (its reference, "Counts over time", has the rule).
 
 ## Next
 

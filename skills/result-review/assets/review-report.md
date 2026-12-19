@@ -8,10 +8,15 @@
 | Review date | <YYYY-MM-DD> |
 | Review round | <1, 2, ...> |
 | Scope | <whole result, or which parts> |
+| Brief | <the brief's file, or "no brief: the question the result itself states was used"> |
+| Signer | <the person named to sign, or "no signer named"> |
 
 ## Verdict
 
 **<ready | ready with caveats | not ready>**
+
+<The verdict is the first that applies: `not ready` by the list in the skill's Rules; `ready with caveats` when
+a major finding is open, a caveat is needed, part was not checked, or there is no brief or no signer; else `ready`.>
 
 <Three or four sentences for the person deciding: what the result says, what it rests on, how uncertain it is,
 and why the verdict is what it is.>
@@ -46,7 +51,7 @@ Where they disagree, the reason found: <... or "none found">
 
 ## 3. Trace
 
-| Number as quoted | Where quoted | Table and column | Script | Input table | Matches |
+| Number as quoted | Where quoted | Table and column | Command, from `commands.json` | Input table | Matches |
 |---|---|---|---|---|---|
 | | | | | | |
 
@@ -99,6 +104,7 @@ Numbers quoted more than once agree: <yes / no, where>. Parts add up to totals: 
 
 ## 8. Rerun
 
+- Command rerun, from `commands.json`: <which table, into which folder>
 - Same inputs, same output: <yes / no / could not run>
 - Output moves when the input is changed on purpose: <what was changed, what moved>
 

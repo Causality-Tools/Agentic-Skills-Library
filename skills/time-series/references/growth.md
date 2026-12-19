@@ -77,3 +77,17 @@ the same, a few days later. Two rates that disagree point to a changing lag or t
 - State the week start. ISO weeks start on Monday; some organisations use Sunday or Saturday. Label a week by its
   start date, which is unambiguous, not by a week number alone.
 - The first and last week are partial unless the range begins on a week start and ends on a week end.
+
+## Options of the script
+
+| Option | Default | What it sets |
+|---|---|---|
+| `--period`, `--week-start` | `D`, `MON` | Day, week or month; the day a week starts on |
+| `--start`, `--end` | first date, last date | The span of the series. `--end` is the extract date |
+| `--ma`, `--ma-kind` | 7, `trailing` | Periods in the moving average; `centred` needs an odd number |
+| `--last-complete` or `--hold-back` | none, 0 | The last settled day, or a number of latest periods: later periods are provisional |
+| `--growth-window` | 8 | Complete periods in the growth fit |
+| `--level` | 0.95 | The level of the growth interval |
+| `--group` | none | A series for each value of a column, beside the total |
+
+Each may be set in `--config` instead, under the same name with underscores (`date_col`, `week_start`, `ma_kind`, `last_complete`, `hold_back`, `growth_window`, `level`); a flag on the command line wins.

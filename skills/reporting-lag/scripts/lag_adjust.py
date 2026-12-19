@@ -10,9 +10,13 @@ Method: completeness by age comes from the reporting triangle (event day by lag)
 from event days old enough to have shown that lag. Adjusted = observed / completeness. Intervals come from
 resampling the records (uncertainty in completeness) plus a gamma-Poisson draw for the records still to come.
 The back-test replays earlier cut-off dates, where the final counts are now known.
---check prints the counts and writes nothing. Exit 0 done, 1 done with blockers, 2 could not run.
+--check prints the counts and writes nothing.
+Stop rules (SKILL.md, Stop and ask): recorded-before-happened, lag-pattern-drift, backtest-off, late-arrivals.
+One that fires ends the run with its name on the first line, unless a person listed it under "accept" in the config.
+Writes adjusted.csv, completeness.csv, backtest.csv, method.json, adjusted_periods.csv with --period, and commands.json
+(the arguments that made them). Exit 0 done, 1 stopped by a rule (nothing written), 2 could not run.
 """
-import argparse, json, pathlib, sys
+import argparse, contextlib, io, json, os, pathlib, shlex, sys
 try:
     import numpy as np, pandas as pd
 except ImportError as e:
@@ -20,6 +24,43 @@ except ImportError as e:
 
 DAYS = ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"]
 DEFAULTS = dict(as_of=None, max_lag=None, window=None, floor=0.5, period=None, week_start="MON", reps=1000, seed=1, level=0.95, backtest=12)
+STOPS, ACCEPTED = [], []                                             # stop rules that fired: not accepted, and accepted by a person
+
+
+def stop_rule(rule, fired, what, cfg):
+    """A 'Stop and ask' rule of SKILL.md. Fired, it ends the run unless the config's "accept" list names it."""
+    if fired and rule in (cfg.get("accept") or []):
+        ACCEPTED.append(rule)
+        print(f"accepted by a person in the config: {rule}: {what}")
+    elif fired:
+        STOPS.append(f"STOP {rule}: {what}")
+
+
+def stop_here():
+    """Ends the run when a rule fired and was not accepted: exit 1, nothing written."""
+    if STOPS:
+        print(f'{len(STOPS)} stop rule(s) fired: nothing written. Deal with the cause, or a person adds the rule to "accept" in the config')
+        sys.exit(1)
+
+
+def stops_first(main):
+    """Runs main and prints any STOP line before everything else: the first line of a stopped run names the rule."""
+    held = io.StringIO()
+    try:
+        with contextlib.redirect_stdout(held):
+            main()
+    finally:
+        sys.stdout.write("".join(s + "\n" for s in STOPS) + held.getvalue())
+
+
+def record(out, wrote):
+    """commands.json beside the outputs: for each file, the script and arguments that wrote it, so it can be traced and rerun."""
+    f = pathlib.Path(out) / "commands.json"
+    log = json.loads(f.read_text(encoding="utf-8")) if f.is_file() else {}
+    args = [os.path.relpath(x) if os.path.isabs(x) else x for x in sys.argv[1:]]           # no path from above the project
+    for name in wrote:
+        log[name] = dict(command=shlex.join([pathlib.Path(__file__).name] + args), accepted=sorted(set(ACCEPTED)))
+    f.write_text(json.dumps(log, indent=1, sort_keys=True) + "\n", encoding="utf-8")
 
 
 def stop(msg):
@@ -116,14 +157,24 @@ def main():
     n_adj, n_early, under95 = int((status == "adjusted").sum()), int((status != "adjusted").sum()), int((F < 0.95).sum())
     settled = (as_of - pd.Timedelta(days=under95)).date()             # the last event day at least 95% complete
     print(f"days adjusted {n_adj}; too early or none seen {n_early}; floor {floor}; latest days under 95% complete {under95}; last date at least 95% complete {settled}")
-    blockers = negative
-    if a["check"]: print("check only: nothing written"); sys.exit(1 if blockers else 0)
+    stop_rule("recorded-before-happened", negative > 0, f"{negative} records are dated as recorded before they happened: clean-dates first", cfg)
+    stop_rule("lag-pattern-drift", drift is not None and drift > 0.05, f"the recent lag pattern differs from the history by {drift or 0:.3f} in completeness, over 0.05", cfg)
+    stop_rule("backtest-off", cover is not None and (abs(adj_bias) > 0.05 or cover < 0.85),
+              f"in the back-test the adjusted total was {100 * (adj_bias or 0):+.1f}% from the final total and the interval held on {100 * (cover or 0):.0f}% of days (limits 5% and 85%)", cfg)
+    stop_rule("late-arrivals", late > 0.05, f"{100 * late:.1f}% of records arrive after the longest lag kept ({D} days), over 5%", cfg)
+    stop_here()
+    if a["check"]:
+        print("check only: nothing written")
+        sys.exit(0)
     out.mkdir(parents=True, exist_ok=True)
-    daily.to_csv(out / "adjusted.csv", index=False); bt.to_csv(out / "backtest.csv", index=False)
+    daily.to_csv(out / "adjusted.csv", index=False)
+    bt.to_csv(out / "backtest.csv", index=False)
     pd.DataFrame({"age_days": np.arange(D + 1), "share_arriving": np.diff(F, prepend=0).round(4), "completeness": F.round(4), "completeness_recent": F_recent.round(4)}).to_csv(out / "completeness.csv", index=False)
     if cfg["period"]:
         per = str(cfg["period"]).upper(); d = pd.Series(pd.to_datetime(daily["date"]).to_numpy()[::-1])     # index = age
-        if per == "W": start = d - pd.to_timedelta((d.dt.day_of_week - DAYS.index(str(cfg["week_start"]).upper()[:3])) % 7, unit="D"); end = start + pd.Timedelta(days=6)
+        if per == "W":
+            start = d - pd.to_timedelta((d.dt.day_of_week - DAYS.index(str(cfg["week_start"]).upper()[:3])) % 7, unit="D")
+            end = start + pd.Timedelta(days=6)
         elif per == "M": start = d.dt.to_period("M").dt.to_timestamp(); end = start + pd.offsets.MonthEnd(0)
         else: stop("period is W or M")
         prow = []
@@ -142,9 +193,9 @@ def main():
                   backtest=dict(cut_offs=len(bt), days=int(tot.get("days_adjusted", 0)), raw_vs_final=raw_bias, adjusted_vs_final=adj_bias, interval_held=cover),
                   assumption="the lag pattern of the days used holds for the latest days")
     (out / "method.json").write_text(json.dumps(method, indent=1, default=float), encoding="utf-8")
-    print(f"wrote adjusted.csv ({len(daily)} rows), completeness.csv, backtest.csv, method.json; blockers {blockers}")
-    sys.exit(1 if blockers else 0)
+    record(out, ["adjusted.csv", "completeness.csv", "backtest.csv", "method.json"] + (["adjusted_periods.csv"] if cfg["period"] else []))
+    print(f"wrote adjusted.csv ({len(daily)} rows), completeness.csv, backtest.csv, method.json; stop rules accepted {len(ACCEPTED)}")
 
 
 if __name__ == "__main__":
-    main()
+    stops_first(main)

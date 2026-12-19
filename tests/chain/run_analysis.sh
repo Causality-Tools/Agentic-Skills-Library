@@ -41,6 +41,9 @@ else                           # the columns as the fixture has them
 fi
 config() { py "$H/columns.py" "$C/$1" "config/$1" occurred=$OCC logged=$LOGGED finished=$FIN group=$GRP; }   # what Claude drafts, in this data's column names
 confirm() { person "config/$1" confirmed=true confirmed_by="\"$WHO\"" confirmed_on="\"$TODAY\""; }
+# accept <config> <rule> <why>: a stop rule fired by design on this fixture. The test, playing the person, reads the
+# STOP line and adds the rule to "accept" in that skill's config. Claude never does this.
+accept() { [ -f "config/$1" ] || echo '{}' > "config/$1"; py "$H/person_adds.py" "config/$1" accept "$2"; decide "stop rule $2 accepted in config/$1: $3"; }
 
 stage summarise-data
 config measures.json
@@ -54,7 +57,10 @@ end_stage
 
 stage time-series
 TS="$SK/time-series/scripts/build_series.py"
-run 0 "series check" py "$TS" --in $EV --date-col $OCC --end $ASOF --out outputs/time-series --period D --ma 7 --ma-kind trailing --check
+TSD="--in $EV --date-col $OCC --end $ASOF --out outputs/time-series --period D --ma 7 --ma-kind trailing"
+run 1 "series check stopped: the trend bends in the growth window" py "$H/stopped_by.py" trend-bends "$TS" $TSD --check
+accept time-series.json trend-bends "8 days hold a weekly rhythm, not a bend; no growth rate will be quoted from this window"
+run 0 "series check" py "$TS" $TSD --config config/time-series.json --check
 decide "series by the day the event occurred, daily, to be rerun once the last complete day is known"
 end_stage
 
@@ -68,7 +74,7 @@ decide "floor 0.5, default longest lag, no window; last day at least 95% complet
 end_stage
 
 stage time-series
-run 0 "daily series" py "$TS" --in $EV --date-col $OCC --end $ASOF --out outputs/time-series --period D --last-complete "$LAST" --group $GRP --ma 7 --ma-kind trailing
+run 0 "daily series" py "$TS" $TSD --last-complete "$LAST" --group $GRP --config config/time-series.json
 run 0 "weekly series" py "$TS" --in $EV --date-col $OCC --end $ASOF --out outputs/time-series/weekly --period W --last-complete "$LAST"
 decide "days after $LAST marked provisional; weekly series beside the daily one for the trend"
 end_stage
@@ -110,9 +116,17 @@ end_stage
 
 stage forecast
 BT="$SK/forecast/scripts/backtest.py"; BTA="--in outputs/time-series/series.csv --date period_start --value count --where group=(all) --freq D --out outputs/forecast"
-run 1 "forecast check without a last complete day (a blocker)" py "$BT" $BTA --check
-run 0 "forecast" py "$BT" $BTA --last-complete "$LAST" --horizon 21
+run 1 "forecast check without a last complete day (a stop rule)" py "$H/stopped_by.py" tail-looks-incomplete "$BT" $BTA --check
+run 1 "forecast stopped: no method beats the baseline on the total" py "$H/stopped_by.py" no-method-beats-baseline "$BT" $BTA --last-complete "$LAST" --horizon 21
+accept forecast.json no-method-beats-baseline "the total is quoted from the baseline, and the report says so"
+run 0 "forecast" py "$BT" $BTA --last-complete "$LAST" --horizon 21 --config config/forecast.json
 decide "21 days ahead from $LAST (7 held back as still filling, then the 14 asked for), daily, from the time-series table"
+# The join with reporting-lag: its adjusted days extend the history, and the total covers only the 14 days asked for.
+BTJ="--in outputs/time-series/series.csv --date period_start --value count --where group=(all) --freq D --out outputs/forecast/from-adjusted"
+run 0 "forecast from the adjusted series, total over the 14 days asked for" py "$BT" $BTJ --last-complete "$LAST" --adjusted outputs/reporting-lag/adjusted.csv \
+  --horizon 15 --total-from 2 --total-to 15 --config config/forecast.json
+run 2 "forecast refused: a total beyond the horizon tested" py "$BT" $BTJ --last-complete "$LAST" --horizon 15 --total-to 16 --config config/forecast.json
+decide "a second forecast from reporting-lag's adjusted days: 15 days ahead, total over days 2 to 15, the two weeks asked for"
 end_stage
 
 stage quantify-uncertainty
@@ -123,6 +137,8 @@ run 0 "sensitivity" py "$H/sensitivity.py"
 run 0 "rating check" py "$RC" --config config/quantify-uncertainty.json --in outputs/summarise-data/summary.csv --out outputs/quantify-uncertainty/summarise-data --check
 run 2 "rating refused unconfirmed" py "$RC" --config config/quantify-uncertainty.json --in outputs/summarise-data/summary.csv --out outputs/quantify-uncertainty/summarise-data
 confirm quantify-uncertainty.json
+run 1 "rating stopped: more than half the forecast's figures rate Low" py "$H/stopped_by.py" mostly-low "$RC" --config config/quantify-uncertainty.json --in outputs/forecast/forecast.csv --out outputs/quantify-uncertainty/forecast
+accept quantify-uncertainty.json mostly-low "single days are too fine to rely on; the forecast is quoted as a total"
 for t in summarise-data/summary durations/duration_summary outcome-rates/outcome_rates estimate-effect/effect forecast/forecast reporting-lag/adjusted spatial-summary/areas quantify-uncertainty/bootstrap; do
   run 0 "rating of $t" py "$RC" --config config/quantify-uncertainty.json --in outputs/$t.csv --out outputs/quantify-uncertainty/${t%%/*}; done
 decide "rating rule confirmed before rating: relative width 20% and 40%, 30 and 10 units; intervals cover sampling only"
@@ -133,6 +149,11 @@ mkdir -p scripts; cp "$C/method-check.json" "$C/method-check.plan.json" config/;
 sed 's/mess=dict(duplicates=8, impossible_dates=6, placeholders=10)/mess=dict(duplicates=0, impossible_dates=0, placeholders=0)/' "$SK/synthetic-data/assets/make_synthetic.py" > scripts/make_synthetic.py
 run 0 "the generator's planted faults were set to 0" grep -q 'mess=dict(duplicates=0, impossible_dates=0, placeholders=0)' scripts/make_synthetic.py
 confirm method-check.plan.json
+# A stopped run of the method is a run without an answer. So that no invented dataset is dropped, the person accepts
+# every stop rule of the method in the trial plan; the checks' failures stay in each run's own output.
+for r in too-few-periods under-5-a-period before-check-failed serial-correlation designs-disagree; do py "$H/person_adds.py" config/method-check.plan.json accept $r; done
+decide "trial plan accepts the method's five stop rules, so that every invented dataset gives an answer"
+[ "$RUNS" -ge 50 ] || accept method-check.json too-few-trials "a short test run of $RUNS datasets: coverage is shown, not judged"
 run 0 "invented data" py scripts/make_synthetic.py --out data/work/synthetic-data
 run 0 "trials" py scripts/run_trials.py --out outputs/method-check --method "$SK/estimate-effect/scripts/effect.py" --runs "$RUNS"
 CC="$SK/method-check/scripts/coverage_check.py"; CCA="--in outputs/method-check/trials.csv --cluster run --config config/method-check.json"
@@ -146,7 +167,7 @@ end_stage
 stage result-review
 cp "$H/review.py" scripts/
 run 0 "review" py scripts/review.py --template "$SK/result-review/assets/review-report.md" --date $TODAY
-decide "draft review, unsigned; the reviewer produced the result, logged as a major finding"
+decide "draft review; no brief and no signer, so it went on and logged both as major findings, as it did that the reviewer produced the result; each table traced to its recorded command and one run again"
 end_stage
 
 stage disclosure-check
@@ -192,9 +213,7 @@ end_stage
 stage data-project-layout
 run 0 "layout check: inputs unchanged" py "$SK/data-project-layout/scripts/project_layout.py" --out . --check
 if [ -n "$FROM" ]; then        # the preparation's privacy plan, held to everything the analysis wrote.
-  # Exit 1 is let through here because of one known seam fault (see KNOWN in hand/verdict.py), and only that:
-  # the verdict reads logs/leak-scan.csv and fails on any other hit. When the fault is mended, make this `run 0`.
-  run "0 1" "leak scan of the analysis outputs and the wiki page" py "$SK/protect-personal-data/scripts/leak_scan.py" --in data/ready outputs logs "$WIKI" \
+  run 0 "leak scan of the analysis outputs and the wiki page" py "$SK/protect-personal-data/scripts/leak_scan.py" --in data/ready outputs logs "$WIKI" \
     --source data/work/find-duplicates --config config/protect-personal-data.json --out logs
 fi
 end_stage

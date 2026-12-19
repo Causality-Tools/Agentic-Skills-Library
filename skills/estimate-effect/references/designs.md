@@ -79,6 +79,33 @@ So: with serial correlation in the changed unit the intervals are too narrow. `c
 correlation of one period with the next; over 0.3, use longer periods (which weakens the correlation) and say the
 interval is optimistic. A resampling interval was also tried and dropped: it held only 90% with 8 periods after.
 
+### The correction for periods that carry over
+
+`"serial_correlation_lags": L` in the plan (0 or absent: none) widens the `before_after` and `diff_in_diff`
+intervals. On each side of the change, the variance of the period terms takes in their covariance with the terms
+up to L periods away, weighted 1 - lag / (L + 1) (Newey-West). It is never allowed below the plain variance, so the
+option can only widen an interval. The before-period checks use the same variance. Set it in the plan, before
+the plan is confirmed: it is a choice like the window, and must not be made after seeing the effect.
+
+Measured on 4,000 invented datasets for each row, through this script's own function: weekly counts of about 14
+for the changed unit and 42 for the comparison, a planted ratio of 0.70, and noise of standard deviation 0.20 on
+each unit's log rate, independent between the units. Share of 95% `diff_in_diff` intervals that held the planted
+ratio, with its own 95% interval:
+
+| Periods before, after | Correlation | No lags | 1 lag | 3 lags |
+|---|---|---|---|---|
+| 27, 20 | 0 | 94.8% (94.0 to 95.4) | 95.5% | 95.6% (94.9 to 96.2) |
+| 27, 20 | 0.5 | 85.8% (84.6 to 86.8) | 88.1% | 89.5% (88.5 to 90.4) |
+| 52, 52 | 0.5 | 86.0% (84.9 to 87.0) | 89.1% | 91.4% (90.5 to 92.2) |
+| 12, 12 | 0.5 | 87.3% (86.2 to 88.3) | 89.5% | 89.6% (88.6 to 90.5) |
+
+So 3 lags close between a third and three fifths of the gap and cost almost nothing when periods are independent (the
+interval is about 4% wider). They do not reach 95%: with few periods there is too little data to measure how far
+a shock carries. A fourth lag added nothing at 27 and 20 periods. Scaling the variance by the correlation of one
+period with the next was also tried and reached 91% to 93%, no better in kind. Use 3 lags when carry-over is
+expected, prefer longer periods, and say beside the result that the interval is still likely to be too narrow.
+This was not measured for the `interrupted_series` design, for correlation other than 0 and 0.5, or on real data.
+
 ## What this skill does not do
 
 - **Changes that reached different units at different dates.** Estimate each unit against units not yet changed,
@@ -96,3 +123,10 @@ interval is optimistic. A resampling interval was also tried and dropped: it hel
 over 18 weeks. This assumes [unit] would otherwise have moved in proportion to [comparison], which held in the 35
 weeks before. It does not rule out something else that affected only [unit] from that date. No other change was
 reported within two weeks."
+
+## The plan's keys
+
+The script takes `--in`, `--out`, `--config` (the plan) and `--check`. In the plan: `date_column`; `value_column`
+(null counts rows); `treated` (column and values of the changed unit) and `comparison` (`rest`, the same form, or null for none);
+`change_date`, `window_start`, `window_end`; `period_days` (7); `washout_periods` (0, left out after the change);
+`its_slope_change` (false); `seasonal_period` (0 for none); `serial_correlation_lags` (0); `accept`.
