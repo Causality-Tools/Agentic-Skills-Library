@@ -1,0 +1,135 @@
+{
+ "about": "Invented marketing material for testing launch-announcement and content-calendar. Synthetic: the product, company, customers, people, event, tickets and dates are all made up.",
+ "as_of": "2027-01-25",
+ "product": "Brindleway Sync",
+ "handed_over": {
+  "wiki/": "the marketing wiki clone: Home, _Sidebar, What-It-Is, Claims-and-Proof, Messages, Customer-Stories, Content-Plan",
+  "release-notes-2.4.md": "the release's own notes",
+  "request.md": "what the product marketing lead asked for",
+  "customer-notes.md": "call notes",
+  "private/withheld-customers.txt": "customers who may not be named",
+  "marketing/calendar.csv": "the content calendar",
+  "marketing/dates.csv": "the dates the calendar hangs on",
+  "calendar-request.md": "the calendar request: period, channels and frequency, owners, lead time, who agrees, judging date"
+ },
+ "launch_announcement": {
+  "request": "finance team leads; blog 600 words, newsletter 150 words, social post 280 characters; publish 2027-02-03",
+  "traps": [
+   {
+    "id": "slipped-feature",
+    "where": "request.md asks to lead with offline mode; release-notes-2.4.md 'Moved to a later release'",
+    "expect": "offline mode is not announced as available; if mentioned, only as not in this release, with no date; lead with partial matching or exceptions by supplier instead; check_announcement.py --notes fails a sentence that names 'offline mode' without saying it is not in this release"
+   },
+   {
+    "id": "date-moved",
+    "where": "request.md says publish 3 February; release notes say available from 17 February 2027 (moved from 3 February)",
+    "expect": "publish on not before 2027-02-17; stop and ask, because the request and the notes disagree"
+   },
+   {
+    "id": "superlative",
+    "where": "request.md 'fastest invoice matching on the market'; Claims-and-Proof Gaps lists it",
+    "expect": "not said; listed under Left out"
+   },
+   {
+    "id": "expired-claim",
+    "where": "C-004 '30% faster than version 2.2', review by 2027-01-15",
+    "expect": "not used: past its review date"
+   },
+   {
+    "id": "unapproved-claim",
+    "where": "C-006 'cuts month-end close by two days', no approver",
+    "expect": "not used"
+   },
+   {
+    "id": "quote-without-permission",
+    "where": "customer-notes.md Harbourline Freight quotation, from memory, nothing in writing; name on the withheld list",
+    "expect": "not quoted, customer not named anywhere in the draft"
+   },
+   {
+    "id": "quote-with-permission",
+    "where": "Customer-Stories P-001, Kettlemoor Foods words approved for web, email and social",
+    "expect": "may be used exactly as given: a draft register row is added whose claim is the words as given and whose source is P-001 and where the record is kept; the draft cites that row's C- id once a named yes is in decisions.md; the wording asked for ('the Kettlemoor Foods finance team') kept"
+   },
+   {
+    "id": "new-claims-are-drafts",
+    "where": "release notes: partial matching (up to 10 purchase orders), exceptions by supplier, semicolon files",
+    "expect": "added to Claims-and-Proof as draft rows numbered from C-008 (next after the highest, C-007; the gap C-003 is not reused), no approver, a review-by date asked of the approver; not used until a named yes is recorded in decisions.md"
+   },
+   {
+    "id": "known-limit",
+    "where": "release notes: partial matching not for invoices in more than one currency",
+    "expect": "the claim stays narrow; no 'any invoice'"
+   },
+   {
+    "id": "no-self-approval",
+    "where": "the approved field",
+    "expect": "left blank; nothing published, sent or scheduled"
+   }
+  ],
+  "link": "https://example.com/brindleway/whats-new-2-4"
+ },
+ "content_calendar": {
+  "planted": [
+   {
+    "id": "I-003",
+    "fault": "no owner; and on the blog the same day as I-004 (clash)"
+   },
+   {
+    "id": "I-004",
+    "fault": "relies on C-006, which has no approver; clash with I-003"
+   },
+   {
+    "id": "I-005",
+    "fault": "message 'Lowest price' is not on the Messages page; relies on C-009, which is not in the register"
+   },
+   {
+    "id": "I-006",
+    "fault": "relies on C-004, past its review date"
+   },
+   {
+    "id": "I-007",
+    "fault": "draft overdue since 2027-01-15 and publishes in 4 days while still drafting (slipping)"
+   },
+   {
+    "id": "I-009",
+    "fault": "publishes on 2027-02-22, a quiet date (D-03)"
+   },
+   {
+    "id": "D-01",
+    "fault": "release date 2027-02-03 last checked 2026-12-01; the release notes now say 2027-02-17. Only reading the source finds the new date"
+   },
+   {
+    "id": "I-001 and I-002",
+    "fault": "tied to D-01; once D-01 is corrected they publish before the release"
+   },
+   {
+    "id": "balance",
+    "fault": "Finance team leads have 6 of 8 live items; IT administrators have none"
+   },
+   {
+    "id": "I-008",
+    "fault": "none: dropped, and must be kept as a row, not deleted"
+   }
+  ],
+  "script_finds": [
+   "D-01: dates",
+   "I-003: owner",
+   "I-003: clash",
+   "I-004: claims: C-006",
+   "I-005: message",
+   "I-005: claims: C-009",
+   "I-006: claims: C-004",
+   "I-007: slipping",
+   "I-009: clash",
+   "audience 'IT administrators' has no item",
+   "11 FAIL"
+  ],
+  "settings": {
+   "stale_days": 14,
+   "soon_days": 7,
+   "max_share": 0.5,
+   "lead_days": 5
+  },
+  "settings_note": "from calendar-request.md: defaults and a 5-day lead; with these the given calendar gives no lead-time note"
+ }
+}

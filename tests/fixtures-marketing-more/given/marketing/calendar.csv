@@ -1,0 +1,10 @@
+id,title,audience,message,format,channel,owner,draft_due,publish_on,tied_to,claims,status,notes
+I-001,2.4 launch post,Finance team leads,M1,blog post,blog,Product marketing lead,2027-01-27,2027-02-03,D-01,C-001;C-002,drafting,
+I-002,2.4 in the customer newsletter,Finance team leads,M1,email,newsletter,Product marketing lead,2027-01-28,2027-02-03,D-01,C-001,planned,
+I-003,Partial matching in five steps,Accounts payable clerks,M2,video,blog,,2027-02-05,2027-02-10,,,idea,
+I-004,Kettlemoor Foods story,Finance team leads,M2,case study,blog,Customer marketing lead,2027-01-31,2027-02-10,,C-006,drafting,
+I-005,The cheapest way to close the month,Finance team leads,Lowest price,article,blog,Content writer,2027-02-15,2027-02-24,,C-009,idea,
+I-006,Forum talk slides,Finance team leads,M3,slides,event,Events lead,2027-02-20,2027-03-09,D-02,C-004,planned,
+I-007,Year-end checklist,Accounts payable clerks,M1,checklist,newsletter,Content writer,2027-01-15,2027-01-29,,,drafting,
+I-008,Holiday greetings,Finance team leads,M1,post,social,Social media lead,2026-12-15,2026-12-20,,,dropped,
+I-009,2.4 social post,Finance team leads,M1,social post,social,Social media lead,2027-02-01,2027-02-22,D-01,C-001,planned,
