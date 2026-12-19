@@ -49,7 +49,7 @@ def main():
         stop(f"cannot read {path} as JSON ({e}).")
     if not isinstance(old, dict) or "confirmed" not in old:
         stop(f'{path} has no "confirmed" key: it is not a config that a person confirms.')
-    if re.search(r"\b(stand-in|test)\b", who, re.I):
+    if re.search(r"(?<![\w-])(?:stand[- ]?in|test)(?![\w-])", who, re.I):
         stop('--by is a test or stand-in. Only the person who said yes is recorded.')
     if not who:
         stop('say who confirmed: --by "<their name or initials>".')

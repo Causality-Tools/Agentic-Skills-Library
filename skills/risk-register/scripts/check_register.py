@@ -30,7 +30,7 @@ PREFIX = {"risk": "R", "issue": "I", "assumption": "A", "dependency": "D"}
 RESPONSES = ["reduce", "avoid", "transfer", "accept"]
 TRACKED = ["score", "likelihood", "impact", "owner", "status", "response"]
 SUPPLY = "[to supply]"
-STAND_IN = re.compile(r"STAND-IN|\bTEST\b", re.I)
+STAND_IN = re.compile(r"(?<![\w-])(?:stand[- ]?in|test)(?![\w-])", re.I)   # a name that is a test or stand-in is never a person's yes
 
 
 def fail(message): print(f"could not run: {message}", file=sys.stderr); sys.exit(2)

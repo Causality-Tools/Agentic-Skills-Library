@@ -31,7 +31,7 @@ STATUSES = {"proposed", "agreed", "conflict", "assumption", "out-of-scope", "mer
 PRIORITIES = {"must", "should", "could", "won't"}
 SOLUTION = re.compile(r"\b(button|screen|page|menu|pop-?up|dashboard|app|bot|plug-?in|integration|export|spreadsheet|"
                       r"email|notification|database|field|dropdown|drop-down|checkbox|banner|tab|widget)s?\b", re.I)
-STAND_IN = re.compile(r"\b(stand-in|test)\b", re.I)
+STAND_IN = re.compile(r"(?<![\w-])(?:stand[- ]?in|test)(?![\w-])", re.I)   # a name that is a test or stand-in is never a person's yes
 TO_TOOLS = re.compile(r"ignore (all |any )?(previous|prior|above|earlier) (instructions|guidance)|\bsystem:\s|"
                       r"\b(ai|language model|llm|chatbot)s? (assistants?|tools?|models?)?\s*(should|must|reading|that read)|"
                       r"\bassistants? (processing|reading|summari[sz]ing)\b|\bnote to (ai|assistants?|tools?|bots?)\b|"

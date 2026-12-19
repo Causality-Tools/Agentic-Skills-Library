@@ -22,7 +22,8 @@ MATRIX = {"likelihood": ["remote", "possible", "probable"], "severity": ["minima
 ROLES = {"internal", "processor", "controller", "joint"}
 SHAPES = {"email": re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+"), "phone": re.compile(r"(?<![\w-])\+?\d[\d ()-]{8,}\d(?![\w-])")}
 ISO = re.compile(r"\d{4}-\d{2}-\d{2}(?:[ T]\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?)?(?:Z|[+-]\d{2}:?\d{2})?")   # dates and times, not phones
-STANDIN = re.compile(r"(?<![\w-])(STAND-IN|TEST)(?![\w-])")
+STANDIN = re.compile(r"(?<![\w-])(STAND-IN|TEST)(?![\w-])")   # decisions.md is free text: a name in capitals
+STAND_IN = re.compile(r"(?<![\w-])(?:stand[- ]?in|test)(?![\w-])", re.I)   # a name that is a test or stand-in is never a person's yes
 FILE = re.compile(r"[/\\]|\.(csv|md|json|xlsx?|docx?|pdf|txt)\b", re.I)
 
 
@@ -86,7 +87,7 @@ def main():
         if gap(r["purpose"]): gapped("purpose", w)
         if gap(r["lawful_basis"]): gapped("lawful basis", w)
         elif gap(r["stated_by"]): blockers.append(f"{w}: a lawful basis with no stated_by: who said it?")
-        elif STANDIN.search(r["stated_by"].upper()): blockers.append(f"{w}: stated_by is a stand-in, not a person")
+        elif STAND_IN.search(r["stated_by"]): blockers.append(f"{w}: stated_by is a stand-in, not a person")
         elif FILE.search(r["stated_by"]): blockers.append(f"{w}: stated_by is a file, not a named person")
         if r["category"] in ("special", "criminal") and gap(r["condition"]): gapped("special-category or criminal condition", w)
         if gap(r["retention"]): gapped("retention", w)
@@ -123,8 +124,11 @@ def main():
     for p in sorted(folder.glob("*")):
         if p.suffix in (".csv", ".md"):
             t = p.read_text(encoding="utf-8", errors="replace")
-            if p.name in ("decisions.md", "dpia.md") and STANDIN.search(t):
+            if p.name == "decisions.md" and STANDIN.search(t):
                 blockers.append(f"{p.name}: records STAND-IN or TEST as a person; a yes needs a real name")
+            signoff = t.split("## Sign-off", 1)[1] if p.name == "dpia.md" and "## Sign-off" in t else ""
+            if any(STAND_IN.search(cells[1]) for cells in re.findall(r"(?m)^\|([^|\n]*)\|([^|\n]*)\|", signoff)):
+                blockers.append(f"{p.name}: the sign-off names a test or stand-in; a yes needs a real name")
             t = ISO.sub(" ", t)
             for kind, rx in SHAPES.items():
                 n = sum(1 for x in rx.findall(t) if kind == "email" or len(re.sub(r"\D", "", x)) >= 10)

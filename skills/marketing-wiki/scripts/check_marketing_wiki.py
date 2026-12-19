@@ -166,7 +166,7 @@ def main():
         lack = [c for c in COLS[1:] if r[c].lower() in EMPTY]
         if r["approved by"].lower() in NOT_A_PERSON:
             lack.append("approved by (a named person, never the assistant)")
-        elif re.search(r"\b(stand-in|test)\b", r["approved by"], re.I):
+        elif re.search(r"(?<![\w-])(?:stand[- ]?in|test)(?![\w-])", r["approved by"], re.I):
             lack.append("approved by (a test or stand-in approval is never a real one)")
         when = as_date(r["date"])
         if "date" not in lack and when is None:

@@ -37,7 +37,7 @@ PHONE = re.compile(r"(?<![\w-])(\+?\d[\d ()-]{8,}\d)(?![\w-])")
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}")
 ISO = re.compile(r"\d{4}-\d{2}-\d{2}")
 CLOSED = re.compile(r"^(do|did|does|is|are|was|were|have|has|had|can|could|will|should)\b(?! you (tell|show|walk|describe|talk|start|say))", re.I)
-STANDIN = re.compile(r"(?<![\w-])(STAND-IN|TEST)(?![\w-])", re.I)
+STAND_IN = re.compile(r"(?<![\w-])(?:stand[- ]?in|test)(?![\w-])", re.I)   # a name that is a test or stand-in is never a person's yes
 APPROVED = re.compile(r"approved by (.+?) on (\d{4}-\d{2}-\d{2})", re.I)
 found = []
 
@@ -52,13 +52,13 @@ def approvals(study, names):
     log = (study / "decisions.md").read_text(encoding="utf-8").splitlines() if (study / "decisions.md").is_file() else []
     for n, line in enumerate(log, 1):
         m = re.search(r"approved by ([^:;,.]+)", line, re.I)
-        if m and STANDIN.search(m.group(1)): say("blocker", f"decisions.md line {n}", "an approval by a stand-in or test name")
+        if m and STAND_IN.search(m.group(1)): say("blocker", f"decisions.md line {n}", "an approval by a stand-in or test name")
     for name in names:
         f = study / name
         status = next((l for l in f.read_text(encoding="utf-8").splitlines() if l.lower().startswith("status:")), "") if f.is_file() else ""
         if (m := APPROVED.search(status)):
             who, day = m.group(1).strip(), m.group(2)
-            if STANDIN.search(who): say("blocker", name, "status names a stand-in or test approver")
+            if STAND_IN.search(who): say("blocker", name, "status names a stand-in or test approver")
             elif not any(who.lower() in l.lower() and day in l for l in log): say("major", name, "approved, with no line in decisions.md giving that name and day")
         elif re.search(r"\bapproved\b", status, re.I) and not re.search(r"not yet approved", status, re.I):
             say("blocker", name, "status says approved with no 'approved by <name> on <date>'")

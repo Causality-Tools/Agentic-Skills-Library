@@ -194,8 +194,8 @@ def main():
     case("a test lead's approval is a person's", TIMELINE, ["--in", folder], root, 0, "0 blockers")
 
     root, folder, _ = incident(work, "owner-test")
-    sub(folder / "actions.csv", "release engineer,2027-04-01", "TEST,2027-04-01")
-    case("action owner is a stand-in", TIMELINE, ["--in", folder], root, 1, "owner 'TEST' is a stand-in")
+    sub(folder / "actions.csv", "release engineer,2027-04-01", "test lead,2027-04-01")
+    case("an owner role with 'test' in it is a role, not a stand-in", TIMELINE, ["--in", folder], root, 0, "0 blockers")
 
     root, folder, _ = incident(work, "bad-ref")
     sub(folder / "timeline.csv", "alerts.csv,alerts.csv#row 3,alert,5xx", "pager.csv,pager.csv#row 3,alert,5xx")

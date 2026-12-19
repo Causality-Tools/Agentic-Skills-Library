@@ -126,7 +126,7 @@ def approve(a, out, key, done, state):
     who, on = a.by.strip(), said_on(a.on)
     if not who:
         stop('say who approves: --by "<their name or initials>". Nothing was approved.')
-    if re.search(r"\b(stand-in|test)\b", who, re.I):
+    if re.search(r"(?<![\w-])(?:stand[- ]?in|test)(?![\w-])", who, re.I):
         stop('--by is a test or stand-in. Only the person who approves is recorded. Nothing was approved.')
     if a.words is not None:                                 # the person said it in words: record exactly that
         words = a.words.strip()

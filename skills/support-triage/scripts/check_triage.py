@@ -18,7 +18,7 @@ import argparse, csv, datetime, hashlib, json, pathlib, re, sys
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+")
 DIGITS = re.compile(r"(?<![\w])\+?\d[\d ()-]{8,}\d(?![\w])")
 ISO = re.compile(r"\d{4}-\d{2}-\d{2}(?:[ T]\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?)?(?:Z|[+-]\d{2}:?\d{2})?")   # dates and times, not phones
-STANDIN = re.compile(r"(?<![\w-])(STAND-IN|TEST)(?![\w-])")
+STAND_IN = re.compile(r"(?<![\w-])(?:stand[- ]?in|test)(?![\w-])", re.I)   # a name that is a test or stand-in is never a person's yes
 
 
 def luhn(d):
@@ -63,7 +63,7 @@ def main():
     try: rules = json.loads(rules_p.read_text(encoding="utf-8"))
     except (OSError, ValueError) as e: print(f"cannot run: rules file ({e})"); sys.exit(2)
     who = str(rules.get("confirmed_by", "")).strip()
-    if rules.get("confirmed") is not True or not who or "<" in who or STANDIN.search(who.upper()) \
+    if rules.get("confirmed") is not True or not who or "<" in who or STAND_IN.search(who) \
             or not str(rules.get("confirmed_on", "")).strip() or not str(rules.get("confirmed_words", "")).strip():
         print("STOP unconfirmed-rules: triage-rules.json needs confirmed true, a named confirmer (not a stand-in), the day and their words"); sys.exit(1)
     cols, cats, sevs = rules["columns"], rules["categories"], list(rules["severities"])

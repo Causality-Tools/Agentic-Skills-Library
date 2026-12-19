@@ -26,7 +26,7 @@ SOURCES = ["file", "role", "sha256", "bytes", "received_on"]
 STRENGTHS, ROLES = ["must", "should", "may", "scope"], ["policy", "subject", "evidence"]
 BASIS = {"met": ["evidence"], "partly": ["evidence"], "not-met": ["contradicted", "silent", "evidence"], "n/a": ["out-of-scope", "scope", "not-used"]}
 TEXT = (".md", ".txt", ".csv")
-STAND_IN = re.compile(r"STAND-IN|\bTEST\b", re.I)
+STAND_IN = re.compile(r"(?<![\w-])(?:stand[- ]?in|test)(?![\w-])", re.I)   # a name that is a test or stand-in is never a person's yes
 REF = re.compile(r"^\s*(?:[#>*-]+\s*)?\**([0-9]+(?:\.[0-9]+)+)[.)]?\**\s", re.M)
 
 
@@ -91,7 +91,7 @@ def main():
     if not (folder / "checklist.csv").is_file(): fail("checklist.csv is not there")
     report = folder / "report.md"
     signed = re.findall(r"(?m)^Signed by:(.*)$", report.read_text(encoding="utf-8")) if report.is_file() else []
-    if any(STAND_IN.search(s) for s in signed):
+    if any(STAND_IN.search(s.split(",")[0]) for s in signed):   # the name, before the role
         print("STOP stand-in-signer: report.md's sign-off is a stand-in or test approval; only a real signer's words go there")
         sys.exit(1)
     sources, rows = read_csv(folder / "sources.csv", SOURCES), read_csv(folder / "checklist.csv", COLUMNS)

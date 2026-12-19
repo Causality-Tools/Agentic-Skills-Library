@@ -90,7 +90,7 @@ against a policy (`policy-check`).
 ## Stop and ask
 
 - No scale is confirmed: the script stops with `STOP scale-unconfirmed` (or `STOP stand-in-confirmer` when the
-  confirmer holds STAND-IN or TEST). Propose one, or ask the real confirmer.
+  confirmer's name is a test or stand-in). Propose one, or ask the real confirmer.
 - 1 or more ids are in the history or the actions but not in the register: a deletion to put right.
 - A score would rise by 2 bands or more at one review: confirm the reason with the owner before writing.
 - Of the open rows of every kind, more than 1 in 4 have a blank owner or one not in the roles list, or (with a

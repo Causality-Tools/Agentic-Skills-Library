@@ -9,8 +9,8 @@
 --trials  runbook,tried_on,tried_by,author,result,words. A runbook marked ready needs a row with its file name,
           result "passed" and tried_by different from author.
 --approvals  runbook,approved_on,approved_by,role,words. A runbook marked ready also needs a row with its file
-          name, a yyyy-mm-dd date, the approver's name and their words. A tried_by or approved_by with
-          stand-in or test as a whole word (any case), or an author written STAND-IN or TEST, is refused.
+          name, a yyyy-mm-dd date, the approver's name and their words. A tried_by or approved_by that is
+          a test or stand-in (whole word, any case) is refused; author and role hold roles and are not checked.
 
 Checks: the six sections in order; Status draft or ready; steps numbered 1, 2, 3 ...; each step has a command
 block (or a "Manual:" line), a non-empty "Expect:" that is not a GAP, and an "If not:"; a command that matches a
@@ -35,8 +35,7 @@ ROLE_WORDS = re.compile(r"\b(engineer|lead|manager|owner|on-call|on call|team|de
 EMPTY = re.compile(r"^\s*(-\s*)?(none|n/?a|tbd|todo|tbc|-|\.\.\.)?\.?\s*$", re.I)
 TRIALS = ["runbook", "tried_on", "tried_by", "author", "result", "words"]
 APPROVALS = ["runbook", "approved_on", "approved_by", "role", "words"]
-STANDIN = re.compile(r"(?<![\w-])(STAND-IN|TEST)(?![\w-])")
-NAME_STANDIN = re.compile(r"(?<![\w-])(stand-in|test)(?![\w-])", re.I)  # in a name, any case
+STAND_IN = re.compile(r"(?<![\w-])(?:stand[- ]?in|test)(?![\w-])", re.I)   # a name that is a test or stand-in is never a person's yes
 GAP = re.compile(r"^\W*GAP:", re.I)
 
 
@@ -126,15 +125,15 @@ def check_one(path, roles, trials, approvals):
     if gaps: add("major", "page", f"{gaps} GAP line(s) still open")
     mine = lambda rows: [r for r in rows if r["runbook"] in (path.name, path.stem)]
     for r in mine(trials):
-        if NAME_STANDIN.search(r["tried_by"]) or STANDIN.search(r["author"]): add("blocker", "trials", f"a trial by '{r['tried_by']}' for '{r['author']}' names a stand-in, not a person")
+        if STAND_IN.search(r["tried_by"]): add("blocker", "trials", f"a trial by '{r['tried_by']}' names a stand-in, not a person")
     for r in mine(approvals):
-        if NAME_STANDIN.search(r["approved_by"]): add("blocker", "approvals", f"approved_by '{r['approved_by']}' is a stand-in, not a person")
+        if STAND_IN.search(r["approved_by"]): add("blocker", "approvals", f"approved_by '{r['approved_by']}' is a stand-in, not a person")
     if status == "ready":
-        ok = [r for r in mine(trials) if r["result"].lower() == "passed" and not (NAME_STANDIN.search(r["tried_by"]) or STANDIN.search(r["author"]))
+        ok = [r for r in mine(trials) if r["result"].lower() == "passed" and not STAND_IN.search(r["tried_by"])
               and r["tried_by"].strip().lower() not in ("", r["author"].strip().lower())]
         if not ok: add("blocker", "page", "marked ready with no passed trial by someone other than the author")
         yes = [r for r in mine(approvals) if re.fullmatch(r"\d{4}-\d{2}-\d{2}", r["approved_on"]) and r["approved_by"]
-               and r["words"] and not NAME_STANDIN.search(r["approved_by"])]
+               and r["words"] and not STAND_IN.search(r["approved_by"])]
         if not yes: add("blocker", "page", "marked ready with no approval recorded (name, date and words)")
         if gaps: add("blocker", "page", "marked ready with GAP lines open")
     return found

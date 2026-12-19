@@ -115,7 +115,7 @@ def main():
     if cfg.get("confirmed") is not True:
         print('the rule is not confirmed: a person sets "confirmed": true in the config before any figure is rated. Use --check to see the rule.')
         sys.exit(2)
-    if re.search(r"(?<![\w-])(stand-in|test)(?![\w-])", str(cfg.get("confirmed_by") or ""), re.I):
+    if re.search(r"(?<![\w-])(?:stand[- ]?in|test)(?![\w-])", str(cfg.get("confirmed_by") or ""), re.I):
         print(f"the rule was confirmed by '{cfg['confirmed_by']}': a test or stand-in is never a person's yes. Nothing was rated.")
         sys.exit(2)
     est, lo, hi = (pd.to_numeric(df[col[k]], errors="coerce") for k in ("estimate", "lower", "upper"))

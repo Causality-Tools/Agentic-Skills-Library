@@ -163,6 +163,7 @@ def main():
          change=with_costs(form_fix=True, assume={"status": "agreed", "by": "Delivery lead (TEST STAND-IN)", "on": "2026-12-12"}))
     case("p-assumption-no-name", P, PRICING, form, 1, ["agreed with no name or no date"], change=with_costs(form_fix=True, assume={"status": "agreed", "by": "", "on": ""}))
     case("p-assumption-named", P, PRICING, form, 0, ["blockers: 0"], change=with_costs(form_fix=True, assume={"status": "agreed", "by": "Sam Sample", "on": "2026-12-12"}))
+    case("p-assumption-named-standing", P, PRICING, form, 0, ["blockers: 0"], ["stand-in"], change=with_costs(form_fix=True, assume={"status": "agreed", "by": "Jo Standing", "on": "2026-12-12"}))
     case("p-hidden-sheet", P, PRICING, ["--in", BID, "--form", BLANK], 0, ["hidden sheet: read it in full"], change=hide_sheet)
     case("p-stop-received", P, PRICING, ["--in", BID, "--out", f"{BID}/received"], 1, ["STOP received"])
     case("p-no-form", P, PRICING, ["--in", BID, "--form", f"{BID}/nothing.xlsx"], 2, ["no form"])

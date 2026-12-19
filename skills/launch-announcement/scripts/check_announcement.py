@@ -28,7 +28,7 @@ import argparse, csv, datetime, pathlib, re, sys
 CLAIM = re.compile(r"\bC-\d{3,}\b")
 COLS = ["id", "claim", "proof", "source", "approved by", "date"]
 EMPTY = {"", "-", "?", "tbc", "tbd", "todo", "pending", "n/a", "none", "draft"}
-STAND_IN = re.compile(r"\b(?:test|stand[- ]?in)\b", re.I)
+STAND_IN = re.compile(r"(?<![\w-])(?:stand[- ]?in|test)(?![\w-])", re.I)   # a name that is a test or stand-in is never a person's yes
 PERM = re.compile(r"\bP-\d+\b")
 OUT_HEAD = re.compile(r"later release|not in this release|moved|deferred|postponed|removed|withdrawn", re.I)
 STOPWORDS = {"for", "in", "on", "of", "with", "to", "from", "the", "and", "is", "now"}

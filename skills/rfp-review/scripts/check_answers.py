@@ -25,7 +25,7 @@ from pathlib import Path
 
 COLUMNS = ["id", "section", "ref", "text", "kind", "mandatory", "weight", "limit", "owner", "status", "answer_file", "evidence", "notes"]
 MARKER = re.compile(r"\[([ES]-[0-9]+)\]")
-STANDIN = re.compile(r"(?<![\w-])(stand-in|test)(?![\w-])", re.I)   # a test or stand-in is never a person's yes
+STANDIN = re.compile(r"(?<![\w-])(?:stand[- ]?in|test)(?![\w-])", re.I)   # a name that is a test or stand-in is never a person's yes
 PLACEHOLDER = re.compile(r"\bTBC\b|\bTBD\b|\bTODO\b|\bXX+\b|\?\?\?|\{\{|lorem ipsum|to be confirmed|\[insert[^\]]*\]|\[[^\]]*\b(?:name|date|client|customer|buyer|number)\b[^\]]*\]|<[^<>\n]{1,40}>", re.I)
 COMPLIANCE = ["comply", "partly", "do-not"]
 NEEDS_FILE, NEEDS_SIGNATURE = ("attachment", "form", "pricing"), ("declaration", "form")

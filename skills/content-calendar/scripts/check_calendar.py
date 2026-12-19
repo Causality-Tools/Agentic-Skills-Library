@@ -30,7 +30,7 @@ DCOLS = "id,what,kind,date,source,checked_on".split(",")
 STATUS = ["idea", "planned", "drafting", "review", "approved", "published", "dropped"]
 RCOLS = ["id", "claim", "proof", "source", "approved by", "date"]
 EMPTY = {"", "-", "?", "tbc", "tbd", "todo", "pending", "n/a", "none", "draft"}
-STAND_IN = re.compile(r"\b(?:test|stand[- ]?in)\b", re.I)
+STAND_IN = re.compile(r"(?<![\w-])(?:stand[- ]?in|test)(?![\w-])", re.I)   # a name that is a test or stand-in is never a person's yes
 NOT_A_PERSON = {"claude", "claude code", "assistant", "the assistant", "ai", "model", "agent", "auto"}
 CLAIM = re.compile(r"\bC-\d{3,}\b")
 
