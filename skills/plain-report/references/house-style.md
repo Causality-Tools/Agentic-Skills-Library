@@ -56,7 +56,7 @@ them a fact they can check or asks them for something specific. Nothing else sta
   year. Never "December 19", "19/12" or 2026-12-19 in a client copy.
 - A person's full name the first time, as in `people.csv`. An abbreviation spelled out the first time.
 - Never he or she for a person: the name, or they and their. A pronoun nobody stated can be wrong, and
-  the style check refuses it.
+  the style check refuses it. A title such as "His Majesty's" is not a pronoun and passes.
 - The client's words for their own things: their name for a system, a team, a programme (`style.json`
   "prefer").
 - One spelling throughout: British unless the project's `style.json` says American.

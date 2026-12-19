@@ -144,6 +144,7 @@ def main():
             ("a closing offer", ("| First partner feed live | 9 Apr | On track {S-5} |", "| First partner feed live | 9 Apr | On track {S-5} |\n\nLet me know if you have any questions. {S-5}"), 1, ["a closing offer"]),
             ("a placeholder left in", ("(Eve Sample)", "(<owner>)"), 1, ["leftover"]),
             ("a guessed pronoun", ("Samplecorp test feed set up (Ben Sample).", "Samplecorp test feed set up by Ben Sample and his team."), 1, ["pronoun: 'his'"]),
+            ("a title that is not a pronoun", ("Samplecorp test feed set up (Ben Sample).", "Samplecorp test feed set up for His Majesty's Treasury (Ben Sample)."), 0, ["0 blockers"]),
             ("month first", ("by 19 Mar (Eve", "by March 19 (Eve"), 1, ["month first"]),
             ("slashes", ("by 19 Mar (Eve", "by 19/03/2027 (Eve"), 1, ["a date with slashes"]),
             ("YYYY-MM-DD in a client copy", ("by 19 Mar (Eve", "by 2027-03-19 (Eve"), 1, ["YYYY-MM-DD in a client document"]),

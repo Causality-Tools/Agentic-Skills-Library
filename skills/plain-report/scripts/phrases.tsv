@@ -154,4 +154,4 @@ jargon	all	cadence	how often
 jargon	all	north star	aim
 jargon	all	alignment|aligned on	agreement, agreed
 jargon	all	action items?	actions
-pronoun	all	he|she|him|his|her|hers|himself|herself	the person's name, or they and their: never guess
+pronoun	all	he|she|him|his(?!\s+majesty)|her(?!\s+majesty)|hers|himself|herself	the person's name, or they and their: never guess
