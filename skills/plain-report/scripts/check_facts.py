@@ -27,8 +27,8 @@ REF = re.compile(r"^([A-Z][A-Z0-9]*-\d+)(?::(\d+)(?:-(\d+))?)?$")
 MON = r"(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)"
 DATES = re.compile(r"\b\d{1,2}(?:st|nd|rd|th)?(?:\s*(?:to|-|–)\s*\d{1,2}(?:st|nd|rd|th)?)?\s+" + MON + r"(?:\s+\d{4})?\b|\b"
                    + MON + r"\s+\d{4}\b|\b\d{4}-\d{2}-\d{2}\b|\b\d{1,2}:\d{2}\b")
-NUM = re.compile(r"(?<![\w.-])\d+(?:[.,]\d+)*%?")
-NAMECOLS = {"owner", "agreed by", "decided by", "asked by", "accepted by", "who", "our owner", "responsible", "accountable"}
+NUM = re.compile(r"(?:(?<![\w.-])|(?<=[\s(|]-))\d+(?:[.,]\d+)*%?")  # a minus after a space counts; ACT-7 does not
+NAMECOLS = {"name", "owner", "agreed by", "decided by", "asked by", "accepted by", "who", "our owner", "responsible", "accountable"}
 LOGFILES = (("actions.csv", "ACT"), ("decisions.csv", "DEC"), ("asks.csv", "ASK"))
 MONTHS = {m: i for i, m in enumerate("jan feb mar apr may jun jul aug sep oct nov dec".split(), 1)}
 
@@ -139,7 +139,7 @@ def main():
                         add("BLOCKER", "log-row", line, f"{ref} due is '{row['due']}' here and {lr['due']} in the log")
             if people is not None:
                 for col in NAMECOLS & set(row):
-                    for name in re.split(r",\s*|\s+and\s+", row[col]):
+                    for name in re.split(r"[,;]\s*|\s+and\s+", row[col]):
                         if name and name.lower() not in ("none", "-", "–") and name not in people:
                             add("BLOCKER", "name", line, f"'{name}' ({col}) is not in people.csv: check the spelling with the person")
     for sev, rule, line, msg in sorted(found, key=lambda f: (f[0] != "BLOCKER", f[2])):
