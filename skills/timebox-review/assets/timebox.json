@@ -1,0 +1,11 @@
+{
+  "name": "<Timebox 4>",
+  "start": "<YYYY-MM-DD>",
+  "end": "<YYYY-MM-DD>",
+  "goal": "<the outcome this timebox is for, in the business's words>",
+  "scope": {"field": "<the mapping key that holds the timebox, such as timebox>", "value": "<its value>"},
+  "confirmed": false,
+  "confirmed_by": "",
+  "confirmed_on": "",
+  "words": ""
+}

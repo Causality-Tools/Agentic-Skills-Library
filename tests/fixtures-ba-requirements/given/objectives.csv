@@ -1,0 +1,4 @@
+id,objective,measure,baseline,target,by,owner
+O-1,Customers book without phoning,Share of bookings made online,20%,70%,2027-06-30,Cara Sample
+O-2,Customers change their own bookings,Share of changes made online,0%,60%,2027-06-30,Cara Sample
+O-3,Managers see bookings by site each week,Weekly report available,No,Yes,2027-09-30,Dan Sample

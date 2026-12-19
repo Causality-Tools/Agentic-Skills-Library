@@ -1,0 +1,14 @@
+{
+  "columns": {"id": "ID", "level": "Work Item Type", "title": "Title", "parent": "Parent", "priority": "MoSCoW",
+              "state": "State", "effort": "Story Points", "objective": "Objective",
+              "acceptance": "Acceptance Criteria", "timebox": "Iteration Path"},
+  "levels": {"Requirement": "requirement", "Epic": "epic", "User Story": "story"},
+  "priorities": {"Must": "Must", "Should": "Should", "Could": "Could", "Won't": "Won't"},
+  "done_states": ["Done"],
+  "accepted_states": ["Accepted"],
+  "removed_states": ["Removed"],
+  "confirmed": true,
+  "confirmed_by": "Cara Sample",
+  "confirmed_on": "2026-12-01",
+  "words": "Yes, that mapping is right."
+}

@@ -1,0 +1,10 @@
+ID,Work Item Type,Title,Parent,MoSCoW,State,Story Points,Objective,Acceptance Criteria,Iteration Path
+111,User Story,Pick a slot,110,Must,New,5,,Held for 10 minutes,Booking\TB4
+112,User Story,Confirm a booking,110,Must,New,3,,Shows date and place,Booking\TB4
+211,User Story,Cancel booking,210,Must,New,5,,Slot free within 1 minute,Booking\TB4
+212,User Story,Change the time,210,Must,New,5,,Old time freed,Booking\TB4
+113,User Story,Booking email,110,Should,New,3,,Within 5 minutes,Booking\TB4
+301,User Story,Text reminder,300,Should,New,3,,24 hours before,Booking\TB4
+302,User Story,Email reminder,300,Could,New,2,,24 hours before,Booking\TB4
+303,User Story,Reminder settings,300,Could,New,2,,Customer picks text or email,Booking\TB4
+115,User Story,Slot rules,110,Must,New,3,,Closed days show no slots,Booking\TB5

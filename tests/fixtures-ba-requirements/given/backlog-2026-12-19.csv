@@ -1,0 +1,21 @@
+ID,Work Item Type,Title,Parent,MoSCoW,State,Story Points,Objective,Acceptance Criteria,Iteration Path
+100,Requirement,Book an appointment online,,Must,Active,,O-1,,Booking
+110,Epic,Booking flow,100,Must,Active,,,,Booking
+111,User Story,Pick a slot,110,Must,Done,5,,"Given open slots, when I pick one, it is held for 10 minutes",Booking\TB4
+112,User Story,Confirm a booking,110,Must,Accepted,3,,"Confirmation shows the date, time and place",Booking\TB4
+113,User Story,Booking email,110,Should,Done,3,,Email arrives within 5 minutes,Booking\TB4
+114,User Story,Slot filters,110,Could,New,2,,Filter by day and time,Booking\TB5
+115,User Story,Slot rules,110,Must,New,,,Closed days show no slots,Booking\TB5
+200,Requirement,Change or cancel a booking,,Must,Active,,O-2,,Booking
+210,Epic,Manage bookings,200,Must,Active,,,,Booking
+211,User Story,Cancel booking,210,Must,Active,5,,A cancelled slot is free again within 1 minute,Booking\TB4
+212,User Story,Change the time,210,Must,Done,5,,The new time is confirmed and the old one freed,Booking\TB4
+213,User Story,Change confirmation,210,Should,New,2,,,Booking\TB5
+300,Requirement,Reminders before an appointment,,Should,Active,,O-1,,Booking
+301,User Story,Text reminder,300,Should,Done,3,,Text sent 24 hours before,Booking\TB4
+302,User Story,Email reminder,300,Could,Done,2,,Email sent 24 hours before,Booking\TB4
+400,Requirement,Export bookings,,Could,New,,,,Booking
+401,User Story,CSV export,400,Nice to have,New,3,,The file opens in a spreadsheet,Booking\TB5
+402,User Story,Spreadsheet export,999,Could,New,2,,The file keeps leading zeros,Booking\TB5
+450,Requirement,Accessibility statement,,Should,New,,O-2,,Booking
+500,Requirement,Waiting list,,Won't,New,,O-1,,Booking

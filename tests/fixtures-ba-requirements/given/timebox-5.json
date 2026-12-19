@@ -1,0 +1,11 @@
+{
+  "name": "Timebox 5",
+  "start": "2026-12-15",
+  "end": "2026-12-24",
+  "goal": "Customers can see only open slots and confirm a change",
+  "scope": {"field": "timebox", "value": "Booking\\TB5"},
+  "confirmed": true,
+  "confirmed_by": "Cara Sample",
+  "confirmed_on": "2026-12-12",
+  "words": "That is the plan for timebox 5."
+}

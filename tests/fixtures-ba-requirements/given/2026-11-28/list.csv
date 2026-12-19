@@ -1,0 +1,21 @@
+id,level,title,parent,objective,priority,state,effort,acceptance,built,accepted
+100,requirement,Book an appointment online,,O-1,Must,Active,,no,no,no
+110,epic,Booking flow,100,O-1,Must,Active,,no,no,no
+111,story,Pick a slot,110,O-1,Must,Active,5,yes,no,no
+112,story,Confirm a booking,110,O-1,Must,New,3,yes,no,no
+113,story,Booking email,110,O-1,Could,New,3,yes,no,no
+114,story,Slot filters,110,O-1,Could,New,2,yes,no,no
+116,story,Old slot view,110,O-1,Could,New,1,yes,no,no
+200,requirement,Change or cancel a booking,,O-2,Must,Active,,no,no,no
+210,epic,Manage bookings,200,O-2,Must,Active,,no,no,no
+211,story,Cancel a booking,210,O-2,Must,New,5,yes,no,no
+212,story,Change the time,210,O-2,Must,New,5,yes,no,no
+213,story,Change confirmation,210,O-2,Should,New,2,no,no,no
+300,requirement,Reminders before an appointment,,O-1,Should,Active,,no,no,no
+301,story,Text reminder,300,O-1,Could,New,3,yes,no,no
+302,story,Email reminder,300,O-1,Could,New,2,yes,no,no
+400,requirement,Export bookings,,,Could,New,,no,no,no
+401,story,CSV export,400,,Could,New,3,yes,no,no
+402,story,Spreadsheet export,999,,Could,New,2,yes,no,no
+450,requirement,Accessibility statement,,O-2,Should,New,,no,no,no
+500,requirement,Waiting list,,O-1,Won't,New,,no,no,no

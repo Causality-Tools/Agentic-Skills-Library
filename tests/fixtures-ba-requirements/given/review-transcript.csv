@@ -1,0 +1,13 @@
+n,start,speaker,text
+1,0:00:05,Ana Sample,Welcome to the timebox 4 review. We planned four Musts and delivered three.
+2,0:00:40,Cara Sample,What happened with cancel booking?
+3,0:01:02,Ben Sample,It needs the slot release service. That arrived on day eight of ten.
+4,0:01:30,Cara Sample,"Agreed, move cancel booking to timebox 5 while we wait for the slot release service."
+5,0:02:10,Cara Sample,"Drop reminder settings. Customers only asked for a text."
+6,0:02:40,Cara Sample,"Add holiday closures now, we need the holiday dates before January."
+7,0:03:05,Cara Sample,"Make the email reminder a Should, customers prefer email."
+8,0:03:30,Ben Sample,Here is the slot picker on the test site.
+9,0:05:10,Dan Sample,"I booked a slot and it was held for ten minutes. Accepted."
+10,0:06:20,Dan Sample,"The confirmation shows the date, time and place. Accepted."
+11,0:07:45,Cara Sample,Changing the time freed the old slot. I accept that one.
+12,0:09:00,Ana Sample,"Lesson for us: we will ask for every dependency before the next timebox starts."

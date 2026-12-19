@@ -1,0 +1,11 @@
+{
+  "name": "Timebox 4",
+  "start": "2026-12-01",
+  "end": "2026-12-12",
+  "goal": "Customers can book and change a booking online",
+  "scope": {"field": "timebox", "value": "Booking\\TB4"},
+  "confirmed": true,
+  "confirmed_by": "Cara Sample",
+  "confirmed_on": "2026-12-01",
+  "words": "That is the plan for timebox 4."
+}
