@@ -1,0 +1,28 @@
+{
+  "confirmed": false,
+  "dictionary": "config/dictionary.json",
+  "tables": {
+    "orders": {
+      "source": "orders_export",
+      "columns": {
+        "order_id": "Order No",
+        "ordered_on": "dt",
+        "status": "Status",
+        "site_id": "site",
+        "amount": "Amt (GBP)",
+        "items": "n",
+        "contact_name": "cname",
+        "notes": "Notes"
+      },
+      "keep": ["batch"],
+      "drop": {"Unnamed 9": "Empty column left by the export."}
+    },
+    "sites": {
+      "source": "sites",
+      "columns": {"site_id": "id", "site_name": "name"}
+    }
+  },
+  "decisions": [
+    {"topic": "orders.cname", "question": "cname could be contact name or company name.", "decision": "Contact name.", "by": "<who decided>", "date": "<YYYY-MM-DD>"}
+  ]
+}

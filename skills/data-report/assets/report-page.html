@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Nothing may load from outside this file: styles are below, images are data: addresses or inline SVG. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:">
+<title><!--TITLE--></title>
+<style>
+:root { color-scheme: light dark; --bg: #f6f6f4; --page: #ffffff; --line: #e2e2de; --text: #191919; --soft: #666666; --mark: #0f4a96; --warn: #fbb315; }
+@media (prefers-color-scheme: dark) { :root { --bg: #111111; --page: #191919; --line: #333333; --text: #efefef; --soft: #9c9c9c; --mark: #84b9f3; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 860px; margin: 0 auto; padding: 28px 32px 60px; background: var(--page); border-inline: 1px solid var(--line); }
+h1 { font-size: 24px; line-height: 1.25; margin: 0 0 6px; }
+h2 { font-size: 18px; margin: 30px 0 8px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+h3 { font-size: 15px; margin: 20px 0 6px; }
+.meta, figcaption, .note { color: var(--soft); font-size: 13px; }
+.headline { border-left: 5px solid var(--mark); background: var(--bg); padding: 10px 16px; border-radius: 0 8px 8px 0; }
+.headline li { margin: 6px 0; }
+.caveat { border-left: 3px solid var(--warn); background: var(--bg); padding: 6px 12px; font-size: 13px; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+th, td { padding: 5px 9px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; white-space: normal; }
+th { color: var(--soft); font-weight: 600; }
+figure { margin: 14px 0; } figure img, figure svg { max-width: 100%; height: auto; display: block; }
+code { font-size: 12.5px; }
+@media print { body { background: none; } main { border: 0; max-width: none; padding: 0; } h2, h3 { break-after: avoid; } figure, table { break-inside: avoid; } }
+@media (max-width: 600px) { main { padding: 16px 14px 40px; } }
+</style>
+</head>
+<body>
+<main>
+<!--
+Fill this page from the same build script as the Markdown report, with the same sections in the same order:
+  <h1>, <p class="meta"> (Data to, Issued, Status, Previous report), then <h2> sections:
+  Headline (<ul class="headline">), What changed since last time, Findings, Data quality, Methods, Limits,
+  A person must check before this is used, Derived figures, Sources.
+Cite tables as [T1] in the text. Put each table inside <div class="scroll">. Give every <img> alt text and a
+<figcaption>. Mark a limit the reader must see with <p class="caveat">.
+-->
+<!--REPORT-->
+</main>
+</body>
+</html>

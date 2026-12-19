@@ -1,0 +1,13 @@
+{
+  "confirmed": false,
+  "missing": ["", "n/a", "na", "null", "none", "unknown", "-", "?"],
+  "max_remove_pct": 5,
+  "max_review_pct": 5,
+  "tables": {
+    "orders": {
+      "key": ["order_id"],
+      "ignore": ["loaded_at"],
+      "entity": {"same": ["site_id", "ordered_on", "amount"], "near": ["contact_name"], "min_similarity": 0.9}
+    }
+  }
+}

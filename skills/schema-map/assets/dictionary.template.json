@@ -1,0 +1,35 @@
+{
+  "version": "1",
+  "tables": {
+    "orders": {
+      "description": "Orders placed, as exported from the order system.",
+      "columns": [
+        {"name": "order_id", "type": "id", "unit": "", "allowed": [], "required": true, "personal": false, "description": "Order reference given by the order system."},
+        {"name": "ordered_on", "type": "date", "unit": "", "allowed": [], "required": true, "personal": false, "description": "Day the order was placed."},
+        {"name": "shipped_on", "type": "date", "unit": "", "allowed": [], "required": false, "personal": false, "description": "Day the order left the site; blank until it ships."},
+        {"name": "status", "type": "category", "unit": "", "allowed": ["open", "shipped", "cancelled"], "required": true, "personal": false, "description": "Where the order stands."},
+        {"name": "site_id", "type": "category", "unit": "", "allowed": "sites.site_id", "required": true, "personal": false, "description": "Site that took the order; a value of sites.site_id."},
+        {"name": "amount", "type": "number", "unit": "GBP", "allowed": [], "required": false, "personal": false, "description": "Order value before tax."},
+        {"name": "items", "type": "integer", "unit": "count", "allowed": [], "required": false, "personal": false, "description": "Number of items in the order."},
+        {"name": "contact_name", "type": "text", "unit": "", "allowed": [], "required": false, "personal": true, "description": "Name of the person who placed the order."},
+        {"name": "notes", "type": "text", "unit": "", "allowed": [], "required": false, "personal": true, "description": "Free text; may name people."}
+      ]
+    },
+    "order_lines": {
+      "description": "Products on each order, one row per line.",
+      "columns": [
+        {"name": "order_id", "type": "id", "unit": "", "allowed": [], "required": true, "personal": false, "description": "Order the line belongs to; a value of orders.order_id."},
+        {"name": "line_no", "type": "integer", "unit": "", "allowed": [], "required": true, "personal": false, "description": "Position of the line on its order, from 1."},
+        {"name": "product_code", "type": "id", "unit": "", "allowed": [], "required": true, "personal": false, "description": "Product ordered."},
+        {"name": "quantity", "type": "integer", "unit": "count", "allowed": [], "required": true, "personal": false, "description": "Units of the product ordered."}
+      ]
+    },
+    "sites": {
+      "description": "Sites that take orders.",
+      "columns": [
+        {"name": "site_id", "type": "id", "unit": "", "allowed": [], "required": true, "personal": false, "description": "Site code."},
+        {"name": "site_name", "type": "text", "unit": "", "allowed": [], "required": true, "personal": false, "description": "Name of the site."}
+      ]
+    }
+  }
+}

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The page is one file. This line makes the browser refuse to load anything from outside it. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>Dashboard</title>
+<style>/*__CSS__*/</style>
+</head>
+<body>
+<header class="top">
+  <h1 id="title"></h1>
+  <p class="sub" id="subtitle"></p>
+  <p class="warn" id="selftest" hidden></p>
+</header>
+<div class="bar" id="bar">
+  <span class="syn" id="syn" hidden>SYNTHETIC DATA</span>
+  <label id="viewWrap" hidden>View <select id="fView"><option value="analyst">Analyst</option><option value="public">Publication</option></select></label>
+  <span id="filters" class="ana"></span>
+  <button id="reset" class="ana" type="button">Reset</button>
+  <button id="theme" type="button" aria-label="Switch between light and dark">Light / dark</button>
+  <nav class="ana" aria-label="Sections"><a href="#s1">Summary</a><a href="#s2">Over time</a><a href="#s3">Breakdown</a><a href="#s4">Data quality</a><a href="#s5">Confidence</a><a href="#s6">Notes</a></nav>
+</div>
+<main>
+<div class="ana">
+  <section id="s1" class="summary">
+    <h2>At a glance <span class="scope" id="scope"></span></h2>
+    <p class="verdict" id="verdict"></p>
+    <p class="cs">Written from the figures on this page. Ranges are <span class="lvl"></span>% intervals.</p>
+    <div class="two">
+      <div class="cards" id="cards"></div>
+      <div><h3 id="miniTitle"></h3><div id="mini"></div><p class="cs" id="miniCap"></p></div>
+    </div>
+    <div class="two">
+      <div><h3>What the figures show</h3><ul id="findings"></ul></div>
+      <div><h3>What this could help decide</h3><ol id="uses"></ol></div>
+    </div>
+  </section>
+  <section id="s2">
+    <h2 id="timeTitle"></h2>
+    <p class="cs" id="timeCap"></p>
+    <div class="legend" id="timeLegend"></div>
+    <div class="scroll" id="timeChart"></div>
+    <details><summary>Show the numbers</summary><div class="scroll"><table id="timeTable"></table></div></details>
+  </section>
+  <section id="s3">
+    <h2 id="rowsTitle"></h2>
+    <p class="cs" id="rowsCap"></p>
+    <div class="scroll"><table id="rowsTable"></table></div>
+  </section>
+  <section id="s4">
+    <h2>Is the data good enough?</h2>
+    <p class="cs" id="qualityCap"></p>
+    <div class="scroll"><table id="qualityTable"></table></div>
+  </section>
+  <section id="s5">
+    <h2>How far to trust each figure</h2>
+    <div class="two">
+      <div><h3 id="gridTitle"></h3><p class="cs" id="gridCap"></p><div class="scroll"><table id="gridTable"></table></div></div>
+      <div><h3>The rule</h3><table id="ruleTable"></table><p class="cs" id="coverage"></p></div>
+    </div>
+  </section>
+  <section id="s6">
+    <h2>Method, limits and sources</h2>
+    <div class="two">
+      <div><h3>How the figures are made</h3><ol id="method"></ol></div>
+      <div><h3>Limits</h3><ul id="limits"></ul><h3>Sources</h3><ul id="sources"></ul></div>
+    </div>
+  </section>
+</div>
+<div class="pub">
+  <section class="summary">
+    <h2 id="pubTitle"></h2>
+    <p class="verdict" id="pubStatement"></p>
+    <p class="cs" id="pubNote"></p>
+    <div class="two">
+      <div class="scroll"><table id="pubTable"></table></div>
+      <div><h3>Publication rules applied</h3><ul id="pubRules"></ul></div>
+    </div>
+  </section>
+</div>
+</main>
+<footer id="foot"></footer>
+<script>
+const D = /*__DATA__*/null;
+/*__JS__*/
+</script>
+</body>
+</html>

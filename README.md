@@ -1,0 +1,230 @@
+# Agentic Skills Library
+
+Thirty-four general-purpose skills for Claude Code. Thirty-two are for working with data: from a request, through
+intake, cleaning and modelling, to analysis, review and a published result, written for any tabular data (orders,
+tickets, sensors, sites, staff). Two are for delivery: keeping a project's wiki true, and taking a backlog story
+from agreed to built. Each skill is a folder holding a `SKILL.md`, and often scripts, reference notes and templates.
+
+**Status: private.** It stays private until the licence of the skills it was adapted from is confirmed; see
+[NOTICE.md](NOTICE.md).
+
+A project's own `.claude/skills` holds the skills it has switched on, in its own terms. This library holds the
+reusable version of each, with one project's names, pages and tools taken out.
+
+## How the skills work together
+
+Every data skill keeps the same house rules ([CONVENTIONS.md](CONVENTIONS.md)):
+
+- **Inputs are never edited.** Raw files are fingerprinted; every later table is a new file.
+- **Look first, change second.** A skill audits and reports before it changes anything.
+- **Claude drafts, a person confirms.** A change runs only from a config file a person has marked confirmed.
+- **Everything is logged.** One change log and one issues list for the whole project, keyed by a stable row key.
+- **No personal data in outputs.** Reports and logs carry counts and row keys, never names or contact details.
+- **Results carry their uncertainty** and say what they cannot show.
+
+A project's data flows down the catalogue below, and `data-pipeline` runs the stages in order with a gate a person
+approves between them. Each skill also works alone and names the skill to use next.
+
+## Use it
+
+Claude Code finds a skill in a project's `.claude/skills/<name>/` or a person's own `~/.claude/skills/<name>/`.
+Copy the folders you want there, whole. In the AI Transformation extension, choose **Use a team folder** and pick this
+folder: the library then shows in the Agent Skills table, by category, to add to a project one skill at a time.
+
+Scripts need Python 3.10 or later with pandas, numpy and scipy (openpyxl for workbooks, pyarrow for Parquet). Nothing
+else is installed, and no script contacts anything.
+
+## Catalogue
+
+<!-- catalogue:start -->
+### Plan & organise
+
+| Skill | Answers | Scripts |
+| --- | --- | --- |
+| [`analysis-brief`](skills/analysis-brief/SKILL.md) | what exactly are we being asked, and how will we know we have answered it? |  |
+| [`data-pipeline`](skills/data-pipeline/SKILL.md) | which skill runs next on this dataset, and is the data ready to use? | 1 |
+| [`data-project-layout`](skills/data-project-layout/SKILL.md) | where does every file go, and has anything changed that should not have? | 1 |
+
+### Explore & profile
+
+| Skill | Answers | Scripts |
+| --- | --- | --- |
+| [`data-intake`](skills/data-intake/SKILL.md) | what exactly have we been given, and can work start on it safely? | 1 |
+| [`data-profile`](skills/data-profile/SKILL.md) | what is in the data, and what looks wrong with it? | 1 |
+
+### Structure & model
+
+| Skill | Answers | Scripts |
+| --- | --- | --- |
+| [`data-model`](skills/data-model/SKILL.md) | what is one row of each table, how do the tables join, and do the keys really hold? | 1 |
+| [`schema-map`](skills/schema-map/SKILL.md) | what should each table and column be called and hold, and which source column feeds it? | 1 |
+
+### Validate
+
+| Skill | Answers | Scripts |
+| --- | --- | --- |
+| [`data-validate`](skills/data-validate/SKILL.md) | do these tables meet the dictionary and the agreed rules, and are they ready to analyse? | 1 |
+
+### Clean
+
+| Skill | Answers | Scripts |
+| --- | --- | --- |
+| [`clean-dates`](skills/clean-dates/SKILL.md) | which dates can be trusted, which were rewritten, and which need a person? | 1 |
+| [`clean-locations`](skills/clean-locations/SKILL.md) | does every place name and every point refer to a real, known place, and the one its row says? | 2 |
+| [`clean-values`](skills/clean-values/SKILL.md) | which values can be tidied with one clearly right answer, and which must a person decide? | 1 |
+| [`find-duplicates`](skills/find-duplicates/SKILL.md) | which rows are the same record entered twice, and which need a person to decide? | 1 |
+
+### Protect privacy
+
+| Skill | Answers | Scripts |
+| --- | --- | --- |
+| [`disclosure-check`](skills/disclosure-check/SKILL.md) | can anyone work out something about a person or a small group from the figures we are about to publish? | 2 |
+| [`protect-personal-data`](skills/protect-personal-data/SKILL.md) | what in this table could identify a person, what was done about each column, and is anything left? | 2 |
+| [`synthetic-data`](skills/synthetic-data/SKILL.md) | what data can we show, share and test on that is about no real person or event, and what are its true answers? |  |
+
+### Analyse
+
+| Skill | Answers | Scripts |
+| --- | --- | --- |
+| [`durations`](skills/durations/SKILL.md) | How long does it take from one event to the next, counting the items that have not finished yet? | 2 |
+| [`estimate-effect`](skills/estimate-effect/SKILL.md) | Did the change make a difference, how big, and what else could explain it? | 1 |
+| [`forecast`](skills/forecast/SKILL.md) | What should we expect over the next few periods, and how well has this method done before? | 1 |
+| [`outcome-rates`](skills/outcome-rates/SKILL.md) | What share of items end in this outcome, when many have not finished yet? | 1 |
+| [`quantify-uncertainty`](skills/quantify-uncertainty/SKILL.md) | How far could this figure be from the truth, and how much should a reader rely on it? | 2 |
+| [`reporting-lag`](skills/reporting-lag/SKILL.md) | How many of the latest records are still to arrive, and what will the recent counts be once they have? | 1 |
+| [`spatial-summary`](skills/spatial-summary/SKILL.md) | How many records fall in each area or cell, and at what rate? | 1 |
+| [`summarise-data`](skills/summarise-data/SKILL.md) | How many, what share and what rate, by group, and how sure is each figure? | 1 |
+| [`time-series`](skills/time-series/SKILL.md) | How did the count change over time, and how fast is it changing now? | 1 |
+
+### Review & assure
+
+| Skill | Answers | Scripts |
+| --- | --- | --- |
+| [`method-check`](skills/method-check/SKILL.md) | Does this method give the right answer, and do its intervals hold the truth as often as they claim? | 1 |
+| [`result-review`](skills/result-review/SKILL.md) | Is this result justified by the data and the method, and is it ready to be used? |  |
+
+### Report & publish
+
+| Skill | Answers | Scripts |
+| --- | --- | --- |
+| [`build-dashboard`](skills/build-dashboard/SKILL.md) | Can a reader explore these figures in one file, offline, and see how far to trust each one? | 1 |
+| [`data-report`](skills/data-report/SKILL.md) | What did we find, how sure are we, and which table does each number come from? | 1 |
+| [`export-dataset`](skills/export-dataset/SKILL.md) | Will the person who opens this file get exactly the data we have, and can they prove it? | 1 |
+| [`publish-to-wiki`](skills/publish-to-wiki/SKILL.md) | Is this report on the wiki the way the wiki expects, with working links and nothing that should not be there? | 1 |
+
+### Delivery
+
+| Skill | Answers | Scripts |
+| --- | --- | --- |
+| [`living-wiki`](skills/living-wiki/SKILL.md) | Which page owns this subject, and how do I change it so the wiki stays true? |  |
+| [`story-delivery`](skills/story-delivery/SKILL.md) | What is the next story, and how do I take it from agreed to built, checked, recorded and committed? |  |
+
+### Authoring skills
+
+| Skill | Answers | Scripts |
+| --- | --- | --- |
+| [`skill-author`](skills/skill-author/SKILL.md) | How do we write this task down so that it is done well every time, by anyone? |  |
+| [`skill-review`](skills/skill-review/SKILL.md) | Is this skill good enough to rely on, and what exactly should change? | 1 |
+<!-- catalogue:end -->
+
+## Checks
+
+```sh
+python3 -I tests/check_skills.py     # every skill against the conventions
+python3 -I tests/make_fixture.py     # rebuild the invented, deliberately messy test data in tests/fixtures/
+python3 -I tests/make_readme.py --write   # rebuild the catalogue above from the skills themselves
+```
+
+`tests/fixtures/truth.json` records what was planted in the invented data, so a script's findings can be compared
+with a known answer.
+
+## Where each source skill went
+
+Seventy-one skills were read: 32 from Team A and 39 from Team B of the Open Agent Skills Hackathon
+([NOTICE.md](NOTICE.md)). Six were not carried over as skills; the rest fed the skills named.
+
+### Team A
+
+| Source skill | Went to |
+| --- | --- |
+| aggregate | `summarise-data` |
+| ai-hackathon-testing | `skill-review` |
+| build-epi-dashboard | `build-dashboard` |
+| calibrate-epinow2 | Not carried over as a skill (one modelling package); its "validate before use" idea is in `method-check` |
+| daily-sitrep | `data-report` |
+| data-anonymisation | `protect-personal-data` |
+| data-exploration | `data-profile` |
+| data-profiling | `data-profile` |
+| date-cleaning | `clean-dates` |
+| delay-distributions | `durations` |
+| e2e-workflow-review | `result-review`, `skill-review` |
+| estimate-delays | `durations` |
+| estimate-intervention-impact | `estimate-effect` |
+| estimate-transmission | Not carried over as a skill (field-specific measure); growth rate and doubling time are in `time-series` |
+| forecast-cases | `forecast` |
+| geolocation-validation | `clean-locations` |
+| hospital-severity-burden | `outcome-rates` |
+| indicators | `summarise-data` |
+| infection-severity-serosurvey | Not carried over (field-specific survey design) |
+| input-validation | `data-intake`, `data-validate` |
+| linelist-cleaning-pipeline | `data-pipeline` |
+| linelist-deduplication | `find-duplicates` |
+| literature-priors | `analysis-brief` |
+| missing-value-imputation | `clean-values` |
+| nowcast-cases | `reporting-lag` |
+| project-organisation | `data-project-layout` |
+| schema-standardization | `clean-values`, `schema-map` |
+| severity-cfr | `outcome-rates` |
+| skill-quality-review | `skill-review` |
+| skill-template | `skill-author` |
+| spatial-counts | `spatial-summary` |
+| temporal-date-series | `time-series` |
+
+### Team B
+
+| Source skill | Went to |
+| --- | --- |
+| ai-hackathon-testing | `skill-review` |
+| b2-attack-rate | `summarise-data` |
+| b2-time-to-clinical-presentation | `durations` |
+| B2_epi_case-counts | `summarise-data` |
+| B2_epi_cfr_skill | `outcome-rates` |
+| B2_epi_descriptive-epi | `summarise-data` |
+| B2_epi_epi-curve | `time-series` |
+| B2_epi_onset-to-outcome | `durations` |
+| data-extraction-skill | `data-intake` |
+| data-management-pipeline | `data-pipeline` |
+| data-mapping-configs | `schema-map` |
+| data-validation | `data-validate` |
+| deduplicate-records | `find-duplicates` |
+| delay-distribution | `durations` |
+| dq-data-clean | `clean-values`, `find-duplicates` |
+| dq-date-clean | `clean-dates` |
+| dq-date-flags | `clean-dates`, `data-validate` |
+| dq-dimensions | `data-profile` |
+| epiaware-packages | Not carried over (a guide to one package family) |
+| export-data | `export-dataset` |
+| fair-package | `export-dataset` |
+| forecast-evaluation | `forecast` |
+| forecasting | `forecast` |
+| full-pipeline | `data-pipeline` |
+| human-review-report | `result-review` |
+| intervention-effectiveness | `estimate-effect` |
+| modeling-audit | `result-review` |
+| nowcasting | `reporting-lag` |
+| picot-aims | `analysis-brief` |
+| pii-redaction | `protect-personal-data` |
+| pipeline-harness | `data-pipeline`, `data-project-layout` |
+| rt-estimation | Not carried over as a skill (field-specific measure); growth rate and doubling time are in `time-series` |
+| semantic-check | `data-validate` (its ontology and solver layers are not carried over) |
+| severity-estimation | `outcome-rates` |
+| skill-template | `skill-author` |
+| teamb4-sitrep | `build-dashboard`, `data-report` |
+| transmission-modelling | Not carried over (field-specific simulation models) |
+| uncertainty-analysis | `quantify-uncertainty` |
+| wiki-publisher | `publish-to-wiki` |
+
+Three data skills have no source there and are new: `data-model`, `disclosure-check`, `synthetic-data`.
+`method-check` is also new, apart from one idea. They, and parts of `build-dashboard`, `spatial-summary` and
+`quantify-uncertainty`, generalise the methods of a demonstration dashboard built separately. The two delivery
+skills, `living-wiki` and `story-delivery`, are generalised from a project's own working skills.

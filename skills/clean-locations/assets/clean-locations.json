@@ -1,0 +1,26 @@
+{
+  "confirmed": false,
+  "tables": {
+    "<table with place names>": {
+      "names": [
+        {"column": "<place column>",
+         "reference": {"file": "<reference table.csv>", "column": "<column of official names>"},
+         "mapping": {"<value as written>": "<official name>"}}
+      ]
+    },
+    "<table with coordinates>": {
+      "names": [
+        {"column": "<area column>",
+         "reference": {"file": "<boundary file.geojson>", "property": "<property holding the area name>"},
+         "mapping": {}}
+      ],
+      "points": {
+        "lat": "<latitude column>", "lon": "<longitude column>", "area": "<area column, or leave this key out>",
+        "boundaries": {"file": "<boundary file.geojson>", "property": "<property holding the area name>"},
+        "edge_tolerance_m": 0,
+        "repair_swapped": false
+      }
+    }
+  },
+  "personal": []
+}

@@ -1,0 +1,19 @@
+{
+  "confirmed": false,
+  "key_file": "private/pseudonym.key",
+  "k": 5,
+  "tables": {
+    "<table>": {
+      "<name column>": {"class": "direct", "action": "pseudonymise", "domain": "person"},
+      "<email or phone column>": {"class": "direct", "action": "drop"},
+      "<date column, ISO>": {"class": "indirect", "action": "generalise", "how": "month", "as": "<new name>"},
+      "<age column>": {"class": "indirect", "action": "generalise", "how": "bands", "edges": [18, 30, 45, 60, 75]},
+      "<place column>": {"class": "indirect", "action": "generalise", "how": "lookup", "file": "<reference.csv>", "from": "<place>", "to": "<region>", "as": "region"},
+      "<postcode column>": {"class": "indirect", "action": "generalise", "how": "prefix", "length": 3},
+      "<health, pay or similar column>": {"class": "sensitive", "action": "keep"},
+      "<notes column>": {"class": "free_text", "action": "drop"},
+      "<measure column>": {"class": "safe", "action": "keep"}
+    }
+  },
+  "leak_scan": {"min_length": 4, "ignore_columns": [], "checked_by_eye": [], "extra_patterns": {}}
+}

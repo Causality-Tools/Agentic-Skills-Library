@@ -1,0 +1,137 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "region": "North"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -2,
+       53.95
+      ],
+      [
+       -1,
+       53.95
+      ],
+      [
+       -1,
+       54.5
+      ],
+      [
+       -2,
+       54.5
+      ],
+      [
+       -2,
+       53.95
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "region": "East"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -1,
+       53.5
+      ],
+      [
+       0,
+       53.5
+      ],
+      [
+       0,
+       54.5
+      ],
+      [
+       -1,
+       54.5
+      ],
+      [
+       -1,
+       53.5
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "region": "West"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -3,
+       53.5
+      ],
+      [
+       -2,
+       53.5
+      ],
+      [
+       -2,
+       54.5
+      ],
+      [
+       -3,
+       54.5
+      ],
+      [
+       -3,
+       53.5
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "region": "South"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -2,
+       52.5
+      ],
+      [
+       -1,
+       52.5
+      ],
+      [
+       -1,
+       53.95
+      ],
+      [
+       -2,
+       53.95
+      ],
+      [
+       -2,
+       52.5
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}

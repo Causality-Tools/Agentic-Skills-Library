@@ -1,0 +1,7 @@
+site_id,site_name,region,lat,lon,headcount
+S01,North Depot,North,54.1,-1.5,120
+S02,Harbour Office,East,53.8,-0.4,45
+S03,Mill Lane Works,West,-2.6,53.75,210
+S04,Southgate Hub,South,52.9,-1.45,80
+S05,Central Stores,North,154.05,-1.62,15
+S06,Riverside Lab,East,53.92,-0.55,60

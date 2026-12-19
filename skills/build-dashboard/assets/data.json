@@ -1,0 +1,256 @@
+{
+ "meta": {
+  "title": "Orders delivered late: example dashboard",
+  "subtitle": "Invented orders from three invented depots",
+  "data_to": "2026-06-30",
+  "synthetic": true,
+  "interval_level": 95,
+  "uses": [
+   "Where to look first: compare the share delivered late by depot, and see which differences are larger than their ranges.",
+   "Whether a month is different: only when its range clears the range of the months before.",
+   "What can be shared: switch View to Publication to see the figures rounded, with small numbers withheld."
+  ],
+  "method": [
+   "Orders are counted by the month they were placed in, as recorded by the data-to date.",
+   "Share late is orders delivered late divided by orders delivered. Orders not yet delivered are in neither.",
+   "Ranges are Wilson 95% intervals. Counts are full counts of what was recorded and carry no interval.",
+   "Filters add up the embedded cells and apply the same formula again. Nothing is estimated in advance."
+  ],
+  "limits": [
+   "Every order is invented: this page shows the layout and the arithmetic, not any real service.",
+   "The grey month is incomplete, because orders are still being delivered.",
+   "A share says how often, not why: it does not adjust for what each depot is asked to deliver."
+  ],
+  "sources": [
+   "Invented data from a seeded script. No public or private dataset was used."
+  ],
+  "coverage": "The intervals have not been tested against data with a known answer. Use the method-check skill before relying on them."
+ },
+ "dims": {
+  "month": {
+   "label": "Month",
+   "values": [
+    "2026-01",
+    "2026-02",
+    "2026-03",
+    "2026-04",
+    "2026-05",
+    "2026-06"
+   ],
+   "incomplete": [
+    "2026-06"
+   ]
+  },
+  "site": {
+   "label": "Depot",
+   "values": [
+    "Depot A",
+    "Depot B",
+    "Depot C"
+   ]
+  },
+  "channel": {
+   "label": "Channel",
+   "values": [
+    "Online",
+    "Phone"
+   ]
+  }
+ },
+ "view": {
+  "time": "month",
+  "series": "channel",
+  "rows": "site",
+  "filters": [
+   "site",
+   "channel"
+  ],
+  "min_cell": 10
+ },
+ "measures": [
+  {
+   "id": "late_share",
+   "label": "Share of delivered orders that were late",
+   "kind": "share",
+   "k": "late",
+   "n": "delivered"
+  },
+  {
+   "id": "orders",
+   "label": "Orders placed",
+   "kind": "count",
+   "n": "orders",
+   "why_no_interval": "A full count of what was recorded, not an estimate."
+  }
+ ],
+ "cells": {
+  "columns": [
+   "month",
+   "site",
+   "channel",
+   "orders",
+   "delivered",
+   "late"
+  ],
+  "rows": [
+   [0, 0, 0, 262, 262, 16],
+   [0, 0, 1, 106, 106, 15],
+   [0, 1, 0, 315, 315, 40],
+   [0, 1, 1, 100, 100, 19],
+   [0, 2, 0, 196, 196, 29],
+   [0, 2, 1, 10, 10, 3],
+   [1, 0, 0, 260, 260, 27],
+   [1, 0, 1, 67, 67, 5],
+   [1, 1, 0, 251, 251, 21],
+   [1, 1, 1, 73, 73, 14],
+   [1, 2, 0, 379, 379, 68],
+   [1, 2, 1, 14, 14, 1],
+   [2, 0, 0, 311, 311, 29],
+   [2, 0, 1, 62, 62, 3],
+   [2, 1, 0, 181, 181, 26],
+   [2, 1, 1, 61, 61, 13],
+   [2, 2, 0, 218, 218, 35],
+   [2, 2, 1, 9, 9, 2],
+   [3, 0, 0, 263, 263, 19],
+   [3, 0, 1, 98, 98, 13],
+   [3, 1, 0, 413, 413, 52],
+   [3, 1, 1, 55, 55, 12],
+   [3, 2, 0, 365, 365, 62],
+   [3, 2, 1, 7, 7, 2],
+   [4, 0, 0, 209, 209, 15],
+   [4, 0, 1, 77, 77, 13],
+   [4, 1, 0, 246, 246, 30],
+   [4, 1, 1, 41, 41, 5],
+   [4, 2, 0, 334, 334, 53],
+   [4, 2, 1, 9, 9, 1],
+   [5, 0, 0, 252, 201, 17],
+   [5, 0, 1, 24, 19, 2],
+   [5, 1, 0, 193, 154, 16],
+   [5, 1, 1, 36, 28, 7],
+   [5, 2, 0, 189, 151, 19],
+   [5, 2, 1, 6, 4, 1]
+  ]
+ },
+ "expect": [
+  {
+   "measure": "late_share",
+   "where": {},
+   "e": 0.12705,
+   "lo": 0.118545,
+   "hi": 0.136071,
+   "n": 5549
+  },
+  {
+   "measure": "orders",
+   "where": {},
+   "e": 5692,
+   "n": 5692
+  },
+  {
+   "measure": "late_share",
+   "where": {
+    "channel": "Phone"
+   },
+   "e": 0.155952,
+   "lo": 0.132989,
+   "hi": 0.182048,
+   "n": 840
+  },
+  {
+   "measure": "orders",
+   "where": {
+    "channel": "Phone"
+   },
+   "e": 855,
+   "n": 855
+  },
+  {
+   "measure": "late_share",
+   "where": {
+    "site": "Depot A",
+    "channel": "Online"
+   },
+   "e": 0.081673,
+   "lo": 0.068883,
+   "hi": 0.096593,
+   "n": 1506
+  },
+  {
+   "measure": "orders",
+   "where": {
+    "site": "Depot A",
+    "channel": "Online"
+   },
+   "e": 1557,
+   "n": 1557
+  }
+ ],
+ "confidence": {
+  "high": {
+   "min_n": 400,
+   "max_half_width": 0.03
+  },
+  "medium": {
+   "min_n": 100,
+   "max_half_width": 0.06
+  }
+ },
+ "quality": [
+  {
+   "check": "Orders with a depot recorded",
+   "count": 5692,
+   "of": 5692,
+   "note": "Every order could be placed in a depot."
+  },
+  {
+   "check": "Orders not yet delivered",
+   "count": 143,
+   "of": 5692,
+   "note": "All in the latest month. They are in no share."
+  },
+  {
+   "check": "Order identifier repeated",
+   "count": 0,
+   "of": 5692,
+   "note": "None: each order is counted once."
+  }
+ ],
+ "publication": {
+  "title": "Share of delivered orders that were late, January to May 2026: what a published version could look like",
+  "statement": "Orders taken by phone were delivered late more often than orders placed online.",
+  "note": "One fixed release with no filters, so two views cannot be subtracted to recover a hidden figure.",
+  "columns": [
+   "Depot",
+   "Online",
+   "Phone",
+   "Both"
+  ],
+  "rows": [
+   [
+    "Depot A",
+    "8%",
+    "12%",
+    "9%"
+   ],
+   [
+    "Depot B",
+    "12%",
+    "19%",
+    "13%"
+   ],
+   [
+    "Depot C",
+    "17%",
+    null,
+    null
+   ]
+  ],
+  "rules": [
+   "Small numbers: a figure resting on fewer than 50 delivered orders is withheld.",
+   "No working back: where one figure in a row is withheld, the row total is withheld too, so it cannot be recovered by subtraction.",
+   "Rounding: shares to a whole per cent.",
+   "Delay: the latest month is held back until its orders have been delivered.",
+   "The published file holds only these figures: build it with --public."
+  ]
+ }
+}

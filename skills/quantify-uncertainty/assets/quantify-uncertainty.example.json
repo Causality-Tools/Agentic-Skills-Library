@@ -1,0 +1,22 @@
+{
+ "confirmed": false,
+ "confirmed_by": "",
+ "confirmed_on": "",
+ "columns": {
+  "estimate": "estimate",
+  "lower": "lower",
+  "upper": "upper",
+  "n": "n_units",
+  "completeness": null,
+  "coverage": null,
+  "reason": null
+ },
+ "tables": {
+  "summary": {"n": "denominator", "reason": "interval"},
+  "forecast": {"estimate": "forecast", "lower": "lower95", "upper": "upper95", "n": null, "coverage": "tested_cover95"}
+ },
+ "width_scale": "relative",
+ "width_unit": "",
+ "high": {"max_half_width": 0.20, "min_n": 30, "min_completeness": 0.80, "min_coverage": 0.90},
+ "medium": {"max_half_width": 0.40, "min_n": 10, "min_completeness": 0.60, "min_coverage": 0.80}
+}

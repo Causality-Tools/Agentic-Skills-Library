@@ -1,0 +1,22 @@
+{
+  "confirmed": false,
+  "missing": ["", "n/a", "na", "null", "none", "unknown", "-", "?"],
+  "personal": ["contact_name", "contact_email"],
+  "stop": {"unresolved_pct": 5, "to_blank_pct": 20, "filled_pct": 5},
+  "tables": {
+    "orders": {
+      "columns": {
+        "order_id": {"kind": "id", "case": "upper", "strip_spaces": true, "pattern": "ORD-\\d{6}"},
+        "status": {"kind": "category", "allowed": ["open", "shipped", "cancelled"], "map": {"sent": "shipped", "canceled": "cancelled", "cncl": "cancelled"}},
+        "amount": {"kind": "number", "units": {"£": 1, "GBP": 1}, "decimal": "auto"},
+        "weight": {"kind": "number", "units": {"kg": 1, "g": 0.001}},
+        "items": {"kind": "integer", "missing": ["-1"]},
+        "contact_name": {"kind": "text"},
+        "contact_email": {"kind": "text", "case": "lower"}
+      },
+      "fill": [
+        {"columns": ["contact_email"], "same": ["customer_id"], "min_sources": 1}
+      ]
+    }
+  }
+}

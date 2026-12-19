@@ -1,0 +1,25 @@
+{
+  "confirmed": false,
+  "confirmed_by": "",
+  "level": 0.95,
+  "missing_label": "(missing)",
+  "small": {"numerator": 5, "denominator": 30},
+  "group_by": [["region"], ["channel"], ["region", "channel"]],
+  "measures": [
+    {"name": "orders", "type": "count", "numerator": [],
+     "note": "Every row is one order"},
+    {"name": "returned_share", "type": "proportion",
+     "numerator": [["status", "==", "returned"]],
+     "denominator": [["status", "in", ["delivered", "returned"]]],
+     "note": "Orders still in transit are in neither count"},
+    {"name": "orders_per_1000_customers", "type": "rate", "numerator": [],
+     "exposure": {"file": "data/ready/customers_by_region.csv", "column": "customers"}, "per": 1000,
+     "note": "Orders in the period per 1,000 customers on the books at its start"},
+    {"name": "returned_per_delivered", "type": "ratio",
+     "numerator": [["status", "==", "returned"]],
+     "denominator": [["status", "==", "delivered"]]}
+  ],
+  "standardise": [
+    {"measure": "returned_share", "compare": ["region"], "over": ["channel"]}
+  ]
+}

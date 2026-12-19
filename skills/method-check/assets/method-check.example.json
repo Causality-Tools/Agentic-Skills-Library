@@ -1,0 +1,13 @@
+{
+ "question": "Does <the method> recover <the quantity>, and do its 95% intervals hold the answer about 95% of the time?",
+ "method": "<the exact command or function that will run on the real data>",
+ "truth_from": "<how the synthetic data and its known answer are made; seed>",
+ "runs": 200,
+ "slices": ["<the breakdowns the real result will be reported by>"],
+ "degrade": ["missing 20% at random", "missing 20% from one group", "half the sample", "noise doubled"],
+ "nominal": 0.95,
+ "min_trials": 50,
+ "bias_tolerance_pct": 5,
+ "n_boot": 2000,
+ "seed": 1
+}

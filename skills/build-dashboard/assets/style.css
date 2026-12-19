@@ -1,0 +1,76 @@
+/* Colours are named by the job they do. Change them here and nowhere else. Light first, then dark. */
+:root {
+  color-scheme: light;
+  --bg: #f6f6f4; --surface: #ffffff; --surface-2: #f0f0ee; --border: #e2e2de; --grid: #ececec;
+  --text: #191919; --text-soft: #666666; --accent: #0f4a96;
+  --s0: #257de0; --s1: #f47230; --s2: #00b894; --s3: #f2a600;   /* series, always in this order */
+  --good: #0aac23; --warning: #fbb315; --critical: #dc3c3d;      /* status only, always with a word */
+  --shade: rgba(120, 120, 120, .14);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #111111; --surface: #191919; --surface-2: #222222; --border: #333333; --grid: #2a2a2a;
+    --text: #efefef; --text-soft: #9c9c9c; --accent: #84b9f3;
+    --s0: #338ced; --s1: #e76624; --s2: #00a888; --s3: #d28e05;
+    --shade: rgba(200, 200, 200, .10);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #111111; --surface: #191919; --surface-2: #222222; --border: #333333; --grid: #2a2a2a;
+  --text: #efefef; --text-soft: #9c9c9c; --accent: #84b9f3;
+  --s0: #338ced; --s1: #e76624; --s2: #00a888; --s3: #d28e05;
+  --shade: rgba(200, 200, 200, .10);
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 14px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); }
+.top { background: var(--surface); border-bottom: 1px solid var(--border); padding: 18px 28px 10px; }
+.top h1 { margin: 0 0 2px; font-size: 22px; }
+.sub, .cs, .legend, footer { color: var(--text-soft); font-size: 12.5px; }
+.sub, .cs { margin: 0 0 8px; } .cs b { color: var(--text); }
+.warn { margin: 8px 0 0; padding: 6px 10px; border-left: 4px solid var(--critical); background: var(--surface-2); font-weight: 600; }
+.bar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 8px 28px; background: var(--surface); border-bottom: 1px solid var(--border); }
+.bar label { font-size: 12.5px; color: var(--text-soft); margin-right: 10px; }
+.bar select, .bar button, td button { font: inherit; font-size: 13px; padding: 4px 8px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--text); cursor: pointer; }
+.bar nav { margin-left: auto; display: flex; flex-wrap: wrap; gap: 2px; }
+.bar nav a { color: var(--text-soft); text-decoration: none; font-size: 12.5px; padding: 3px 7px; border-radius: 4px; }
+.bar nav a:hover { background: var(--surface-2); color: var(--text); }
+.syn { font-size: 11.5px; font-weight: 700; letter-spacing: .04em; padding: 3px 9px; border-radius: 4px; background: var(--warning); color: #191919; }
+main { max-width: 1180px; margin: 0 auto; padding: 18px 28px 50px; }
+section { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 22px; margin-bottom: 16px; scroll-margin-top: 64px; }
+section.summary { border-top: 4px solid var(--accent); }
+h2 { margin: 0 0 8px; font-size: 17px; } h3 { margin: 12px 0 6px; font-size: 13.5px; }
+.scope { font-weight: 400; font-size: 12.5px; color: var(--text-soft); }
+.verdict { margin: 4px 0; padding: 12px 16px; font-size: 16px; line-height: 1.55; background: var(--surface-2); border-left: 5px solid var(--accent); border-radius: 0 8px 8px 0; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 8px; } .two > * { min-width: 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; align-content: start; }
+.card { border: 1px solid var(--border); border-top: 4px solid var(--accent); border-radius: 8px; padding: 9px 11px; }
+.card .lab { font-size: 11.5px; color: var(--text-soft); text-transform: uppercase; letter-spacing: .03em; }
+.card .big { font-size: 22px; font-weight: 650; font-variant-numeric: tabular-nums; line-height: 1.25; }
+.card .det { font-size: 12px; color: var(--text-soft); }
+ul, ol { margin: 0; padding-left: 20px; } li { margin: 4px 0; }
+.scroll { overflow-x: auto; }                      /* a wide table or chart scrolls inside itself, never the page */
+table { border-collapse: collapse; width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; }
+th, td { padding: 5px 8px; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
+th:first-child, td:first-child, th.l, td.l { text-align: left; }
+td.l { white-space: normal; }
+th { font-size: 12px; font-weight: 600; color: var(--text-soft); }
+tr.total td { font-weight: 650; background: var(--surface-2); }
+td button { border-color: transparent; padding: 1px 4px; text-align: left; }
+td button:hover, tr.sel td button { border-color: var(--border); background: var(--surface-2); }
+.supp { color: var(--text-soft); font-style: italic; }
+.rate { display: inline-block; min-width: 76px; padding: 1px 8px; border-radius: 4px; border: 1.5px solid var(--rc); font-size: 11.5px; font-weight: 650; text-align: center; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; margin: 2px 0 6px; }
+.legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 5px; border-radius: 2px; background: var(--c); vertical-align: -1px; }
+.legend span.band::before { opacity: .25; }
+svg { display: block; max-width: 100%; height: auto; overflow: visible; }
+svg text { fill: var(--text-soft); font-size: 11px; font-family: inherit; }
+svg .name { fill: var(--text); }
+#timeChart svg { min-width: 620px; }
+details { margin-top: 8px; } summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+footer { text-align: center; padding: 10px; }
+.pub { display: none; } html.public .pub { display: block; } html.public .ana { display: none !important; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 860px) { .two { grid-template-columns: 1fr; } .bar { position: static; } .bar nav { margin-left: 0; } main, .top, .bar { padding-left: 14px; padding-right: 14px; } }
+@media print { .bar { position: static; } .bar nav, .bar button { display: none; } section { break-inside: avoid; } details > * { display: block; } }

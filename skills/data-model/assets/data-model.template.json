@@ -1,0 +1,16 @@
+{
+  "confirmed": false,
+  "shape": "normalised",
+  "tables": {
+    "orders": {"role": "event", "grain": "One row per order.", "key": ["order_id"]},
+    "order_lines": {"role": "event", "grain": "One row per product on an order.", "key": ["order_id", "line_no"]},
+    "sites": {"role": "reference", "grain": "One row per site.", "key": ["site_id"], "unique": [["site_name"]]}
+  },
+  "relationships": [
+    {"child": "orders", "child_columns": ["site_id"], "parent": "sites", "parent_columns": ["site_id"], "cardinality": "many-to-one", "optional": false},
+    {"child": "order_lines", "child_columns": ["order_id"], "parent": "orders", "parent_columns": ["order_id"], "cardinality": "many-to-one", "optional": false}
+  ],
+  "decisions": [
+    {"topic": "orders grain", "question": "Is a re-issued order a new row or the same row?", "decision": "The same row; the export keeps the latest state.", "by": "<who decided>", "date": "<YYYY-MM-DD>"}
+  ]
+}

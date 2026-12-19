@@ -1,0 +1,20 @@
+{
+ "confirmed": false,
+ "confirmed_by": "",
+ "confirmed_on": "",
+ "question": "Did <the change> on <date> alter <the measure> in <the changed unit>?",
+ "date_column": "<date of the event, as it happened, not as it was recorded>",
+ "value_column": null,
+ "treated": {"<column>": ["<value of the changed unit>"]},
+ "comparison": "rest",
+ "change_date": "YYYY-MM-DD",
+ "window_start": "YYYY-MM-DD",
+ "window_end": "YYYY-MM-DD",
+ "period_days": 7,
+ "washout_periods": 0,
+ "its_slope_change": false,
+ "seasonal_period": 0,
+ "expected_direction": "<fewer | more | either>",
+ "smallest_effect_that_matters": "<for example 10% fewer>",
+ "other_changes_checked": ["<each other thing that changed near the date, and who said so>"]
+}

@@ -1,0 +1,30 @@
+{
+  "confirmed": false,
+  "dictionary": "config/dictionary.json",
+  "as_of": "<YYYY-MM-DD the data was extracted>",
+  "missing": ["", "n/a", "na", "null", "none", "unknown", "-", "?"],
+  "not_ready_on": ["blocker"],
+  "list_limit": 1000,
+  "severity": {},
+  "rules": [
+    {"id": "orders-key", "table": "orders", "check": "unique", "columns": ["order_id"]},
+    {"id": "orders-id-shape", "table": "orders", "check": "pattern", "column": "order_id", "regex": "ORD-\\d{6}"},
+    {"id": "orders-day", "table": "orders", "check": "range", "column": "ordered_on", "min": "2020-01-01", "max": "as_of"},
+    {"id": "orders-ship-day", "table": "orders", "check": "range", "column": "shipped_on", "min": "2020-01-01", "max": "as_of"},
+    {"id": "orders-amount", "table": "orders", "check": "range", "column": "amount", "min": 0, "max": 100000, "severity": "major"},
+    {"id": "orders-items", "table": "orders", "check": "range", "column": "items", "min": 1},
+    {"id": "orders-ship-order", "table": "orders", "check": "order", "earlier": "ordered_on", "later": "shipped_on", "why": "An order cannot ship before it is placed."},
+    {"id": "orders-shipped-has-day", "table": "orders", "check": "when_then", "when": {"column": "status", "in": ["shipped"]}, "then": {"column": "shipped_on", "blank": false}, "why": "A shipped order has a shipping day."},
+    {"id": "orders-rows", "table": "orders", "check": "rows", "min": 1},
+    {"id": "lines-key", "table": "order_lines", "check": "unique", "columns": ["order_id", "line_no"]},
+    {"id": "lines-order", "table": "order_lines", "check": "in_table", "columns": ["order_id"], "ref": "orders", "ref_columns": ["order_id"]},
+    {"id": "lines-order-shape", "table": "order_lines", "check": "pattern", "column": "order_id", "regex": "ORD-\\d{6}"},
+    {"id": "lines-number", "table": "order_lines", "check": "range", "column": "line_no", "min": 1},
+    {"id": "lines-quantity", "table": "order_lines", "check": "range", "column": "quantity", "min": 1},
+    {"id": "sites-key", "table": "sites", "check": "unique", "columns": ["site_id"]}
+  ],
+  "skip": [
+    {"table": "sites", "column": "site_id", "check": "pattern", "reason": "Site codes come from three systems and share no format."},
+    {"table": "order_lines", "column": "product_code", "check": "pattern", "reason": "Product codes are free-form at the supplier."}
+  ]
+}

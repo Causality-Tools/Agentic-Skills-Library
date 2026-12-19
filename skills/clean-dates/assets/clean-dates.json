@@ -1,0 +1,16 @@
+{
+  "confirmed": false,
+  "tables": {
+    "<table>": {
+      "columns": {
+        "<date column>": {"order": "auto"},
+        "<another date column>": {"order": {"n/n/yyyy": "dmy", "n-n-yyyy": "mdy"}}
+      },
+      "window": {"min": "<earliest possible date, yyyy-mm-dd>", "max": "<latest possible date, yyyy-mm-dd>"},
+      "pairs": [["<earlier column>", "<later column>"]]
+    }
+  },
+  "serials": true,
+  "personal": [],
+  "max_unreadable_pct": 5
+}

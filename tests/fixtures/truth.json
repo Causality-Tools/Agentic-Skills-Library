@@ -1,0 +1,22 @@
+{
+ "requests": {
+  "exact_duplicates": 10,
+  "conflicting_ids": 6,
+  "closed_before_opened": 7,
+  "impossible_dates": 11,
+  "placeholders": 18
+ },
+ "events": {
+  "change_day": "2026-07-09",
+  "change": "East, group B, about 40% fewer events",
+  "mean_lag_days": 2.5,
+  "failure_share": {
+   "A": 0.12,
+   "B": 0.2
+  }
+ },
+ "sites": {
+  "swapped": "S03",
+  "out_of_range": "S05"
+ }
+}

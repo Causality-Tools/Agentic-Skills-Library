@@ -1,0 +1,15 @@
+{
+  "confirmed": false,
+  "min_count": 5,
+  "round_base": 1,
+  "min_range": null,
+  "suppress_zeros": false,
+  "publish_row_totals": true,
+  "publish_col_totals": true,
+  "marker": "[c]",
+  "total_label": "Total",
+  "row_label": null,
+  "tables": {
+    "<count table file name without .csv>": {"round_base": 5}
+  }
+}
