@@ -1,6 +1,6 @@
 ---
 name: living-wiki
-description: Keeps a project's wiki true as the work changes - finds the page that owns a subject, reads long pages in slices, changes that page to say what is true now, records a hard choice as a new decision, and keeps the index, page sizes, links and privacy right. Use when about to read, search, add or edit a page of the project's wiki, or when code or a decision has changed and the documentation must follow. Not for a finished data report (use publish-to-wiki), a backlog story (use story-delivery), a new wiki (use wiki-setup), an audit (use wiki-health) or writing up a decision (use decision-record).
+description: Keeps a project's wiki true as the work changes - finds the page that owns a subject, reads long pages in slices, changes that page to say what is true now, records a hard choice as a new decision, and keeps the index, page sizes, links and privacy right. Use when about to read, search, add or edit a page of the project's wiki, or when code or a decision has changed and the documentation must follow. Not for a data report (publish-to-wiki), a backlog story (story-delivery), a new wiki (wiki-setup), an audit (wiki-health), one decision (decision-record) or a marketing wiki (marketing-wiki).
 metadata:
   category: Docs & diagrams
   version: "0.1"
