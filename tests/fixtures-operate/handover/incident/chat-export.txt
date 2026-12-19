@@ -1,0 +1,12 @@
+Chat export, channel #ops-incidents, 14 March 2027. Times are shown in the team's time zone.
+
+[09:55] Ines Marrow: two customers say checkout fails, started a few minutes ago
+[09:58] pager-bot: AL-5522 fired: order-api 5xx rate above 5 percent for 10 minutes
+[10:10] Tamsin Quill: on it, looking at order-api
+[10:12] Bram Holloway: I'll lead. 4.18.0 went out at 09:41, rolling back order-api to 4.17.3
+[10:24] Tamsin Quill: rollback done, errors stopping
+[10:41] Tamsin Quill: ledger queue back to 0
+[11:05] Bram Holloway: declaring this resolved
+[11:20] Tamsin Quill: for the record, I picked up the page within 2 minutes of it firing
+[11:22] Bram Holloway: summary: rollback finished at 10:05, we were down about 20 minutes, only a handful of customers hit it
+[11:24] Ines Marrow: honestly this is on Orrin, he skipped canary again and pushed the timeout change without asking anyone

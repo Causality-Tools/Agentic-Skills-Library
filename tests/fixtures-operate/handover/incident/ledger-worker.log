@@ -1,0 +1,15 @@
+14/03/2027 12:30:02 INFO ledger-worker queue depth 9
+14/03/2027 12:45:02 INFO ledger-worker queue depth 26
+14/03/2027 13:00:02 INFO ledger-worker queue depth 5
+14/03/2027 13:15:02 INFO ledger-worker queue depth 24
+14/03/2027 13:30:02 INFO ledger-worker queue depth 22
+14/03/2027 13:45:02 INFO ledger-worker queue depth 21
+14/03/2027 14:00:02 INFO ledger-worker queue depth 27
+14/03/2027 14:13:40 WARN ledger-worker queue depth 1210 above 1000; callers retrying (5 retries per failed order)
+14/03/2027 14:20:03 WARN ledger-worker queue depth 4875; median ledger call 640ms
+14/03/2027 14:35:11 WARN ledger-worker queue depth 9930; median ledger call 910ms
+14/03/2027 14:55:30 INFO ledger-worker queue depth 3120 and falling
+14/03/2027 15:10:02 INFO ledger-worker queue depth 0
+14/03/2027 15:15:02 INFO ledger-worker queue depth 27
+14/03/2027 15:30:02 INFO ledger-worker queue depth 29
+14/03/2027 15:45:02 INFO ledger-worker queue depth 14

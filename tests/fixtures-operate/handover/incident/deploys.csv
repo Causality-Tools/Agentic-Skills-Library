@@ -1,0 +1,4 @@
+when,service,version,stages_run,requested_by,change
+2027-03-11T17:02:00+01:00,order-api,4.17.3,build;test;canary;production,Orrin Vale,retry wording
+2027-03-14T09:41:00+01:00,order-api,4.18.0,build;test;production,Orrin Vale,ledger client timeout 5000ms to 500ms; canary skipped (skip_canary=true)
+2027-03-14T10:21:05+01:00,order-api,4.17.3,build;test;production,Bram Holloway,rollback
