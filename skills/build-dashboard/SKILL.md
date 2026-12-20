@@ -1,6 +1,6 @@
 ---
 name: build-dashboard
-description: Builds one self-contained dashboard file that opens offline - a summary first, charts with their intervals, filters that recompute from embedded aggregates, a data-quality section, a confidence rating for each figure, method, limits and sources, and a publication view - holding aggregates only and never a record. Use when asked for a dashboard, an interactive page, a one-file view to share or a page people can filter. Not for a written report (use data-report) and not for clearing figures for release (use disclosure-check).
+description: Builds one self-contained dashboard file that opens offline - a summary first, charts with their intervals, filters that recompute from embedded aggregates, a data-quality section, a confidence rating for each figure, method, limits and sources, and a publication view - holding aggregates only and never a record. Use when asked for a dashboard or a situation-report page, an interactive page, a one-file view to share or a page people can filter. Not for a written report (use data-report) and not for clearing figures for release (use disclosure-check).
 metadata:
   category: Report & publish
   version: "0.1"

@@ -1,6 +1,6 @@
 ---
 name: time-series
-description: Builds an honest count series from dated records - one chosen date, a stated period, empty periods filled with zero, partial and still-filling periods flagged, a labelled moving average, and a growth rate with doubling or halving time and intervals. Use when asked for counts per day, week or month, a trend, a moving average, whether something is growing or shrinking, or how fast. Not for correcting the latest periods (use reporting-lag), projecting forward (use forecast), or judging whether a change made a difference (use estimate-effect).
+description: Builds an honest count series from dated records - one chosen date, a stated period, empty periods filled with zero, partial and still-filling periods flagged, a labelled moving average, and a growth rate with doubling or halving time and intervals. Use when asked for counts per day, week or month (a curve of new cases), a trend, a moving average, whether something is growing or shrinking, or how fast. Not for correcting the latest periods (use reporting-lag), projecting forward (use forecast), or judging whether a change made a difference (use estimate-effect).
 metadata:
   category: Analyse
   version: "0.1"

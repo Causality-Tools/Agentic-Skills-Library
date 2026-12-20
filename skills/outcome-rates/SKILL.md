@@ -1,6 +1,6 @@
 ---
 name: outcome-rates
-description: Estimates the share of items that end in an outcome when many are still open - naive, resolved-only and delay-adjusted versions, why they differ, which to quote, by group, with intervals. Use when asked what share fail, return, churn, escalate, default or are rejected while recent items have not finished, or why the rate looks lower for recent items. Not for a share where every item is finished (use summarise-data), how long items take (use durations), or recent counts that are low because records arrive late (use reporting-lag).
+description: Estimates the share of items that end in an outcome when many are still open (a fatality, failure or churn ratio) - naive, resolved-only and delay-adjusted versions, why they differ, which to quote, by group, with intervals. Use when asked what share fail, return, churn, escalate, default or are rejected while recent items have not finished, or why the rate looks lower for recent items. Not for a share where every item is finished (use summarise-data), how long items take (use durations), or recent counts that are low because records arrive late (use reporting-lag).
 metadata:
   category: Analyse
   version: "0.1"

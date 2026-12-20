@@ -1,6 +1,6 @@
 ---
 name: data-report
-description: Writes a report of findings as one self-contained Markdown file or HTML page - headline first, every number read from a table in outputs/ and cited to it, what changed since the last report, methods, limits and data quality stated, and a manifest of the tables it was built from. Use when asked to write up results, or to produce a briefing, bulletin, update or regular report from analysis already done. Not for a page with filters (use build-dashboard) or for handing over the data itself (use export-dataset).
+description: Writes a report of findings as one self-contained Markdown file or HTML page - headline first, every number read from a table in outputs/ and cited to it, what changed since the last report, methods, limits and data quality stated, and a manifest of the tables it was built from. Use when asked to write up results, or to produce a briefing, bulletin, situation report, update or regular report from analysis already done. Not for a page with filters (use build-dashboard) or for handing over the data itself (use export-dataset).
 metadata:
   category: Report & publish
   version: "0.1"

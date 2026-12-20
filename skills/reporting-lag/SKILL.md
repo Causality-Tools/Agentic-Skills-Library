@@ -1,6 +1,6 @@
 ---
 name: reporting-lag
-description: Corrects recent counts that look low because records are still arriving - measures the lag between when something happened and when it was recorded, estimates how complete each recent day is, adjusts with intervals, and shows adjusted beside raw. Use when the latest days or weeks dip, when asked whether a recent fall is real, how many records are still to come, or how complete recent data are. Not for building the series (use time-series), projecting future periods (use forecast), or time between two events of an item (use durations).
+description: Corrects recent counts that look low because records are still arriving - measures the lag between when something happened and when it was recorded, estimates how complete each recent day is, adjusts with intervals, and shows adjusted beside raw. Use when the latest days or weeks dip, when asked for a nowcast, whether a recent fall is real, how many records are still to come, or how complete recent data are. Not for building the series (use time-series), projecting future periods (use forecast), or time between two events of an item (use durations).
 metadata:
   category: Analyse
   version: "0.1"

@@ -1,6 +1,6 @@
 ---
 name: durations
-description: Analyses the time between two dated events (lead time, cycle time, time to resolve) - counts unfinished items as "longer than so far" instead of dropping them, allows for extracts that hold finished items only and for dates recorded to the day, and reports the median and the 80th and 95th percentiles with intervals, with fitted distributions compared. Use when asked how long something takes, for a turnaround or waiting time, or what share finish within a target. Not for the share ending in an outcome (use outcome-rates) or correcting recent counts (use reporting-lag).
+description: Analyses the time between two dated events (lead time, cycle time, time to resolve, onset to outcome) - counts unfinished items as "longer than so far" instead of dropping them, allows for extracts that hold finished items only and for dates recorded to the day, and reports the median and the 80th and 95th percentiles with intervals, with fitted distributions compared. Use when asked how long something takes, for a turnaround or waiting time, or what share finish within a target. Not for the share ending in an outcome (use outcome-rates) or correcting recent counts (use reporting-lag).
 metadata:
   category: Analyse
   version: "0.1"

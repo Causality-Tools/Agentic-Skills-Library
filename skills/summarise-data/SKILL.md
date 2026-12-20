@@ -1,6 +1,6 @@
 ---
 name: summarise-data
-description: Turns records into summary tables and defined measures - counts, proportions, rates and ratios by group, each with its numerator, denominator and interval, and standardised values when groups differ in make-up. Use when asked to summarise, tabulate, count by group, or work out a rate, share, percentage or key figures from a table. Not for counts over time (use time-series), time between two dates (use durations), or the share ending in an outcome while many items are still open (use outcome-rates).
+description: Turns records into summary tables and defined measures - counts, proportions, rates and ratios by group, each with its numerator, denominator and interval, and standardised values when groups differ in make-up. Use when asked to summarise, tabulate, count by group, or work out a rate (such as an attack rate), share, percentage or key figures from a table. Not for counts over time (use time-series), time between two dates (use durations), or the share ending in an outcome while many items are still open (use outcome-rates).
 metadata:
   category: Analyse
   version: "0.1"
