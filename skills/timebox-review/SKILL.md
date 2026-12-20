@@ -90,5 +90,5 @@ All in `project/timeboxes/<name>/` unless named.
 
 ## Next
 
-`weekly-update` carries the result; `requirements-list` for the new baseline; `living-wiki` if the project
+`weekly-update` carries the result; `requirements-list` for the new baseline; `wiki-page` if the project
 records reviews in its wiki.

@@ -18,7 +18,7 @@ An outage, slowdown, failed change or data mistake is over or mitigated, and the
 Not for: how long incidents take across many of them (`durations`); sorting incoming tickets or alerts
 (`support-triage`); a risk that has not happened yet (`risk-register`); recording a decision, even one the review
 leads to (`decision-record`); the procedure for a repeated task (`runbook`); a system diagram
-(`architecture-diagram`); the wiki's other pages (`living-wiki`).
+(`architecture-diagram`); the wiki's other pages (`software-workspace-wiki`).
 
 ## Needs
 

@@ -1,6 +1,6 @@
 ---
 name: wiki-health
-description: Audits an existing wiki, read-only, and reports ranked findings - pages missing from the index and index entries with no page, broken relative links and section anchors, missing images, pages over the size limit, duplicated subjects, pages gone stale while their code changed, placeholder text, and anything private in a public wiki - each naming the skill that fixes it. Use when asked to audit, health-check or review a wiki, or to find its dead links, orphan, stale or duplicate pages. Not for fixing them (use living-wiki) or checking one report page before it is published (use publish-to-wiki).
+description: Audits an existing wiki, read-only, and reports ranked findings - pages missing from the index and index entries with no page, broken relative links and section anchors, missing images, pages over the size limit, duplicated subjects, pages gone stale while their code changed, placeholder text, and anything private in a public wiki - each naming the skill that fixes it. Use when asked to audit, health-check or review a wiki, or to find its dead links, orphan, stale or duplicate pages. Not for fixing them (wiki-page) or checking one report page before it is published (publish-to-wiki).
 metadata:
   category: Docs & diagrams
   version: "0.1"
@@ -16,8 +16,8 @@ Answers: **What is wrong with this wiki today, in the order it should be fixed, 
 A wiki exists and someone wants to know whether it can be trusted: before a release, before making it public,
 after a run of changes, or because a reader hit a dead link.
 
-Not for: fixing what is found (use `living-wiki`; a decision that must be written is `decision-record`); a wiki
-that is not there yet or has no index at all (use `wiki-setup`); checking one report page before it is staged (use
+Not for: fixing what is found (use `wiki-page`, or the workspace wiki skill for its kind; a decision that must be written is `decision-record`); a wiki
+that is not there yet or has no index at all (use the workspace wiki skill for its kind, such as `software-workspace-wiki`); checking one report page before it is staged (use
 `publish-to-wiki`).
 
 ## Needs
@@ -65,9 +65,9 @@ that is not there yet or has no index at all (use `wiki-setup`); checking one re
 | `<out>/wiki_health.md` | Written by Claude: the ranked findings from steps 2 to 5, with counts and what was not checked |
 
 Which skill fixes what: a broken link, anchor, image, index line, oversize page, placeholder, duplicate or
-stale page is `living-wiki`; a choice found on a page that the decision log does not hold is `decision-record`;
+stale page is `wiki-page`; a choice found on a page that the decision log does not hold is `decision-record`;
 a broken report page is `publish-to-wiki`, by publishing it again; a wiki with no index or landing page is
-`wiki-setup`. A private thing in a public wiki goes to a person first: removing it from the page does not
+`software-workspace-wiki` or another workspace wiki skill. A private thing in a public wiki goes to a person first: removing it from the page does not
 remove it from the history.
 
 ## Rules
@@ -90,4 +90,4 @@ remove it from the history.
 
 ## Next
 
-`living-wiki` to fix the findings, highest first; `decision-record` for choices found unrecorded.
+`wiki-page`, or the workspace wiki skill for its kind, to fix the findings, highest first; `decision-record` for choices found unrecorded.

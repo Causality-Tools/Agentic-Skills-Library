@@ -98,5 +98,5 @@ gaps between them (`business-modelling`).
 
 ## Next
 
-`publish-to-wiki` or `living-wiki` to put the picture on a page, with the source beside it;
+`publish-to-wiki` or `wiki-page` to put the picture on a page, with the source beside it;
 `architecture-diagram` later, to check the picture still matches the system.

@@ -17,7 +17,7 @@ A team wants a plan of what to publish over the coming weeks or months, or wants
 still holds: a release moved, an owner left, two pieces landed on the same day.
 
 Not for: writing a piece itself (`launch-announcement` for a release, `case-study` for a customer's story);
-choosing the position and messages (`positioning-messaging`); the rest of the marketing wiki (`marketing-wiki`).
+choosing the position and messages (`positioning-messaging`); the rest of the marketing wiki (`marketing-website-workspace-wiki`).
 
 ## Needs
 

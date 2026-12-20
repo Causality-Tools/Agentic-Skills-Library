@@ -1,6 +1,6 @@
 ---
 name: decision-record
-description: Records one decision in the project's decision log, in the form the log already uses - the context, the decision in a sentence, the reason, what was considered and turned down, what it amends or replaces, how firmly it is held and what would reopen it, the date and who decided - proposing the wording on screen first and never rewriting an old decision. Use when asked to record, log, note or write down a decision, to write an ADR, or when someone says "we decided". Not for other changes to wiki pages (use living-wiki) or a decisions page for a wiki that does not exist yet (use wiki-setup).
+description: Records one decision in the project's decision log, in the form the log already uses - the context, the decision in a sentence, the reason, what was considered and turned down, what it amends or replaces, how firmly it is held and what would reopen it, the date and who decided - proposing the wording on screen first and never rewriting an old decision. Use when asked to record, log, note or write down a decision, to write an ADR, or when someone says "we decided". Not for other wiki changes, or a decisions page for a wiki not yet made (use the workspace's wiki skill).
 metadata:
   category: Docs & diagrams
   version: "0.1"
@@ -16,8 +16,8 @@ Answers: **What exactly was decided, why, how firmly, and what would make us loo
 A choice has been made between options and someone wants it written down so that it is not argued again by
 accident, or reversed without anyone noticing.
 
-Not for: changing the pages that describe the product after the decision (use `living-wiki`); building the first
-decisions page of a new wiki from old notes (use `wiki-setup`); a choice still being argued, which is a discussion
+Not for: changing the pages that describe the product after the decision (use `software-workspace-wiki`, or the workspace wiki skill for its kind); building the first
+decisions page of a new wiki from old notes (use the workspace wiki skill for its kind); a choice still being argued, which is a discussion
 and not a decision; a note of who is doing what, which is backlog; keeping the project's risks and their ratings
 (`risk-register`); a review of what went wrong in an incident (`incident-review`);
 the decisions and actions of one meeting (`meeting-follow-up`).
@@ -64,7 +64,7 @@ the decisions and actions of one meeting (`meeting-follow-up`).
    gains one pointer, the way the log already marks it (often its status line). Where the log shows no way, add
    a line directly under its heading: `Replaced by <number>, <date>.` Its other words stay exactly as they were.
 7. **List what now reads wrong.** Search the wiki and the instruction files for pages that state the old
-   position as current. List them with line numbers for `living-wiki`. Do not change them here.
+   position as current. List them with line numbers for the workspace's wiki skill. Do not change them here.
 8. **Check** the links and anchors in the new entry, that the log is still under its size limit (30 KB if the
    wiki names none), and that nothing private went into a public log. Commit only if the project's rules say
    Claude commits. Never push.
@@ -98,4 +98,4 @@ the decisions and actions of one meeting (`meeting-follow-up`).
 
 ## Next
 
-`living-wiki` to bring the listed pages in line with the decision; `story-delivery` if it changes the backlog.
+`software-workspace-wiki`, or the workspace wiki skill for its kind, to bring the listed pages in line with the decision; `story-delivery` if it changes the backlog.

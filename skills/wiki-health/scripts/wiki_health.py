@@ -42,9 +42,9 @@ PRIVATE = [("email address", re.compile(r"[\w.+-]+@(?!example\.|users\.noreply\.
            ("private network address", re.compile(r"\b(?:10\.\d{1,3}|192\.168|172\.(?:1[6-9]|2\d|3[01]))\.\d{1,3}\.\d{1,3}\b")),
            ("key-like string", re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY|\b(?:ghp|gho|github_pat|xox[abp]|sk)[-_][A-Za-z0-9_-]{20,}|\bAKIA[0-9A-Z]{16}\b"))]
 ORDER = ["private", "links", "anchors", "images", "index", "names", "sizes", "placeholders"]
-FIX = {"index": "living-wiki", "links": "living-wiki", "anchors": "living-wiki", "images": "living-wiki",
-       "sizes": "living-wiki", "names": "living-wiki", "placeholders": "living-wiki",
-       "private": "a person decides first, then living-wiki", "setup": "wiki-setup"}
+FIX = {"index": "wiki-page", "links": "wiki-page", "anchors": "wiki-page", "images": "wiki-page",
+       "sizes": "wiki-page", "names": "wiki-page", "placeholders": "wiki-page",
+       "private": "a person decides first, then wiki-page", "setup": "a workspace wiki skill, such as software-workspace-wiki"}
 
 
 def blank(pattern, text, flags=0):

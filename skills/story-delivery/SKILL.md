@@ -1,6 +1,6 @@
 ---
 name: story-delivery
-description: Takes an agreed backlog story from picked to built, checked, recorded and committed, then goes straight on to the next one until the agreed run of stories ends - proposing the run before building, a test for each acceptance criterion, quick checks as each story lands and the full checks once at the end. Use when picking up, building, verifying, committing or recording a backlog story, or proposing or planning the next run of agreed stories. Not for turning requirements into epics and stories (use backlog-shaping), and not for keeping documentation pages true (use living-wiki).
+description: Takes an agreed backlog story from picked to built, checked, recorded and committed, then goes straight on to the next one until the agreed run of stories ends - proposing the run before building, a test for each acceptance criterion, quick checks as each story lands and the full checks once at the end. Use when picking up, building, verifying, committing or recording a backlog story, or proposing or planning the next run of agreed stories. Not for turning requirements into epics and stories (use backlog-shaping), and not for keeping documentation pages true (use software-workspace-wiki).
 metadata:
   category: Delivery
   version: "0.1"
@@ -16,8 +16,8 @@ Answers: **What is the next story, and how do I take it from agreed to built, ch
 A project has a backlog of stories and an owner who agrees what is built. You are asked to build one or more of
 them, to propose new ones, or to plan the next run of work.
 
-Not for: reading or summarising the backlog; reviewing someone else's change; documentation outside a story
-(`living-wiki`); turning requirements or a brief into epics and stories (`backlog-shaping`); release notes
+Not for: reading or summarising the backlog (`backlog`); reviewing someone else's change (`pull-request-review`); documentation outside a story
+(`software-workspace-wiki`); turning requirements or a brief into epics and stories (`backlog-shaping`); release notes
 (`release-notes`).
 
 ## Needs
@@ -38,7 +38,7 @@ Not for: reading or summarising the backlog; reviewing someone else's change; do
 3. **Build**, with a test for each acceptance criterion where a test can hold it. As the story lands, run the
    quick checks and only the tests it adds or changes. The full gate waits for the end of the arc.
 4. **Record.** Set the story's state in the backlog: active, then built with its commits, what is left, and what
-   it still owes at the end. Update the page that owns the subject (`living-wiki`).
+   it still owes at the end. Update the page that owns the subject (`software-workspace-wiki`).
 5. **Commit** if the project's rules say Claude commits: per repository, one story per commit, a short message
    that starts with the story, named files only. Run the project's privacy checks first. Never push.
 6. **Go on to the next story at once**, until the arc ends. No pause, report or check-in between stories. A
@@ -74,4 +74,4 @@ Not for: reading or summarising the backlog; reviewing someone else's change; do
 
 ## Next
 
-`living-wiki` to record what changed; then the proposal for the next arc.
+`software-workspace-wiki` to record what changed; then the proposal for the next arc.

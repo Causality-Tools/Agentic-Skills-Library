@@ -1,6 +1,6 @@
 ---
 name: runbook
-description: Writes or checks a runbook for one operational task - when to use it, what is needed first, numbered steps each with the exact command and what you should see, a check before anything that changes state, how to tell it worked, how to undo, and when to stop and escalate to a role - and keeps it a draft until someone who did not write it has tried it. Never runs a step itself. Use when asked to write, check or tidy a runbook, playbook, operating procedure or how-to. Not for an incident review (use incident-review), the wiki's other pages (use living-wiki) or tickets (use support-triage).
+description: Writes or checks a runbook for one operational task - when to use it, what is needed first, numbered steps each with the exact command and what you should see, a check before anything that changes state, how to tell it worked, how to undo, and when to stop and escalate to a role - and keeps it a draft until someone who did not write it has tried it. Never runs a step itself. Use when asked to write, check or tidy a runbook, playbook, operating procedure or how-to. Not for an incident review (incident-review), other wiki pages (software-workspace-wiki) or tickets (support-triage).
 metadata:
   category: Operate & support
   version: "0.1"
@@ -18,7 +18,7 @@ queue), or an existing runbook needs checking because it failed, is old, or is a
 
 Not for: writing up an incident (`incident-review`, which may call for a runbook); sorting incoming tickets and
 alerts (`support-triage`); a decision about how the system should work (`decision-record`); the wiki's other pages
-(`living-wiki`); a diagram of the system (`architecture-diagram`).
+(`software-workspace-wiki`); a diagram of the system (`architecture-diagram`).
 
 ## Needs
 
@@ -97,5 +97,5 @@ alerts (`support-triage`); a decision about how the system should work (`decisio
 
 ## Next
 
-`living-wiki` to link the runbook from the operations page; `incident-review` when a run of it goes wrong;
+`wiki-page` to link the runbook from the operations page; `incident-review` when a run of it goes wrong;
 `risk-register` for a step that cannot be made safe.

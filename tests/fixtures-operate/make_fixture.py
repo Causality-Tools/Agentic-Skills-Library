@@ -291,7 +291,7 @@ truth = {
                                 "support-triage": "Sort this morning's tickets and alerts by urgency",
                                 "risk-register": "Add the risk that the ledger could fall over under load to our RAID log",
                                 "decision-record": "Record that we decided to make the canary stage mandatory",
-                                "living-wiki": "Update the operations page to link the new runbooks",
+                                "wiki-page": "Update the operations page to link the new runbooks",
                                 "architecture-diagram": "Draw how order-api and the ledger-worker talk to each other"}}}
 (HERE / "truth.json").write_text(json.dumps(truth, indent=1) + "\n", encoding="utf-8")
 print(f"order-api.log {len(lines)} lines, {failed} failed, {len(affected)} accounts; ledger-worker.log {len(led)} lines")

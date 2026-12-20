@@ -18,7 +18,7 @@ social post for a named audience.
 
 Not for: the notes that list every change for users (`release-notes`, which this builds on); the plan of what is
 published when (`content-calendar`); choosing the position or messages (`positioning-messaging`); a customer's
-story (`case-study`); the wiki's own pages (`marketing-wiki`).
+story (`case-study`); the wiki's own pages (`marketing-website-workspace-wiki`).
 
 ## Needs
 
@@ -104,5 +104,5 @@ story (`case-study`); the wiki's own pages (`marketing-wiki`).
 
 ## Next
 
-`content-calendar` to place each version on its channel and date; `marketing-wiki` when the release changes
+`content-calendar` to place each version on its channel and date; `marketing-website-workspace-wiki` when the release changes
 what the wiki may claim.

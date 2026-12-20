@@ -158,7 +158,7 @@
    "support-triage": "Sort this morning's tickets and alerts by urgency",
    "risk-register": "Add the risk that the ledger could fall over under load to our RAID log",
    "decision-record": "Record that we decided to make the canary stage mandatory",
-   "living-wiki": "Update the operations page to link the new runbooks",
+   "wiki-page": "Update the operations page to link the new runbooks",
    "architecture-diagram": "Draw how order-api and the ledger-worker talk to each other"
   }
  }

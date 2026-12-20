@@ -19,7 +19,7 @@ needs a short reply to a client's request, written in the same style from `asset
 
 Not for: deciding a report's content (the skill that owns it: `weekly-update`, `meeting-follow-up`,
 `ba-report`, `timebox-review`, `stakeholder-analysis`, `business-case`); a page in the project wiki
-(`living-wiki`); a diagram (`draw-diagram`).
+(`wiki-page`); a diagram (`draw-diagram`).
 
 ## Needs
 

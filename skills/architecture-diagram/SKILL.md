@@ -97,5 +97,5 @@ and propose the changes. Do not change the diagram during a check.
 
 ## Next
 
-`draw-diagram` with the confirmed inventory. Then `living-wiki` or `publish-to-wiki` to put the picture on
+`draw-diagram` with the confirmed inventory. Then `wiki-page` or `publish-to-wiki` to put the picture on
 its page with the inventory beside it. Run the drift check again when the system changes.

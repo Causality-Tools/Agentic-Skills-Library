@@ -1,6 +1,6 @@
 ---
 name: release-notes
-description: Writes release notes for one version from its commits, merged pull requests and closed tickets - in the user's terms, breaking changes and actions first, grouped by kind, every line traced to a commit or ticket, internal work left out or listed apart, security fixes worded with care, the version and date checked against the code, and a person's approval before publishing. Use when asked for release notes, a changelog entry, what's new or what changed in a version. Not for a launch announcement (use launch-announcement) or other wiki pages (use living-wiki).
+description: Writes release notes for one version from its commits, merged pull requests and closed tickets - in the user's terms, breaking changes and actions first, grouped by kind, every line traced to a commit or ticket, internal work left out or listed apart, security fixes worded with care, the version and date checked against the code, and a person's approval before publishing. Use when asked for release notes, a changelog entry, what's new or what changed in a version. Not for a launch announcement (use launch-announcement) or other wiki pages (use software-workspace-wiki).
 metadata:
   category: Delivery
   version: "0.1"
@@ -17,7 +17,7 @@ A version is about to ship, or has shipped, and its users need the factual recor
 changed, what broke and what to do about it.
 
 Not for: a marketing announcement that picks the highlights and sells them (`launch-announcement`, which may
-start from approved notes); other wiki pages (`living-wiki`); recording a decision made along the way
+start from approved notes); other wiki pages (`software-workspace-wiki`); recording a decision made along the way
 (`decision-record`); building the stories themselves (`story-delivery`); a weekly status (`weekly-update`).
 
 ## Needs
@@ -108,4 +108,4 @@ project's place while one is open. Only the last two stop the register itself.
 
 ## Next
 
-`launch-announcement` if the release is also to be announced; `living-wiki` for pages the release made untrue.
+`launch-announcement` if the release is also to be announced; `software-workspace-wiki` for pages the release made untrue.

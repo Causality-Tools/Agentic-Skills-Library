@@ -1,6 +1,6 @@
 ---
 name: positioning-messaging
-description: Works out a product's positioning and messages with the person, from evidence - who it is for, the problem, today's alternatives, what is provably different, a one-sentence position, then three or four messages each with proof by claim id, worded per audience and tested against objections. Interviews first, offers two or three candidate positions with what each gives up, and a person chooses. Use when asked for positioning, a value proposition, key messages, a messaging framework or how to describe a product. Not for the whole wiki (use marketing-wiki) or a customer story (use case-study).
+description: Works out a product's positioning and messages with the person, from evidence - who it is for, the problem, today's alternatives, what is provably different, a one-sentence position, then three or four messages each with proof by claim id, worded per audience and tested against objections. Interviews first, offers two or three candidate positions with what each gives up, and a person chooses. Use when asked for positioning, a value proposition, key messages, a messaging framework or how to describe a product. Not for the wiki (marketing-website-workspace-wiki) or a customer story.
 metadata:
   category: Marketing
   version: "0.1"
@@ -16,7 +16,7 @@ Answers: **For whom is this product the obvious choice, against what, and what d
 A product has to be described the same way everywhere, and nobody has yet agreed how; or the agreed position no
 longer fits what the product does or who buys it.
 
-Not for: building or checking the rest of the marketing wiki (`marketing-wiki`); a customer's story (`case-study`);
+Not for: building or checking the rest of the marketing wiki (`marketing-website-workspace-wiki`); a customer's story (`case-study`);
 a tender answer (`rfp-answer`); slogans, names or campaign ideas, which come after a position; a sourced comparison
 with each alternative (`competitor-scan`; step 3 can use its comparison); what customers did and said, gathered and
 counted (`user-interviews` first); planning what to publish when (`content-calendar`); announcing a release
@@ -92,4 +92,4 @@ counted (`user-interviews` first); planning what to publish when (`content-calen
 
 ## Next
 
-`marketing-wiki` to carry the position through the other pages; `case-study` for proof from a customer.
+`marketing-website-workspace-wiki` to carry the position through the other pages; `case-study` for proof from a customer.

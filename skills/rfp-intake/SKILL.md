@@ -17,7 +17,7 @@ A buyer has sent a request for proposal, a tender or a questionnaire, or an adde
 
 Not for: drafting answers (`rfp-answer`); judging a draft (`rfp-review`); keeping the reusable answers and proof
 (`answer-library`); data files to analyse (`data-intake`); a product's own needs and requirements from research
-(`requirements-discovery`).
+(`requirements-discovery`); the bid team's wiki of all this (`rfp-workspace-wiki`).
 
 ## Needs
 

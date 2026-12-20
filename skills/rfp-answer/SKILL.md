@@ -16,7 +16,8 @@ Answers: **What do we say to each question, in the buyer's terms, that we can pr
 A person has decided to bid and the matrix exists. Also to redraft after a review, or to fill a questionnaire.
 
 Not for: reading the buyer's documents or building the matrix (`rfp-intake`); adding or approving reusable proof
-(`answer-library`); scoring or checking a draft (`rfp-review`); the cost notes behind a price (`pricing-notes`).
+(`answer-library`); scoring or checking a draft (`rfp-review`); the cost notes behind a price (`pricing-notes`); the
+bid team's wiki (`rfp-workspace-wiki`).
 
 ## Needs
 

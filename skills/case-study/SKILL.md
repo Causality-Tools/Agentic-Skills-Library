@@ -1,6 +1,6 @@
 ---
 name: case-study
-description: Writes a customer story from approved facts - the situation, what was done, the result with its figure and where the figure came from, in the customer's own words where they gave any - after recording the customer's permission (who gave it, when, for which uses, required wording). Never invents a quotation or rounds a number up, and offers an anonymised version when permission is not given. Use when asked for a case study, customer story, success story, testimonial or reference write-up. Not for the wiki's other pages (use marketing-wiki) or a bid's reference answer (use rfp-answer).
+description: Writes a customer story from approved facts - the situation, what was done, the result with its figure and where the figure came from, in the customer's own words where they gave any - after recording the customer's permission (who gave it, when, for which uses, required wording). Never invents a quotation or rounds a number up, and offers an anonymised version when permission is not given. Use when asked for a case study, customer story, success story, testimonial or reference write-up. Not for other wiki pages (use marketing-website-workspace-wiki) or a bid's reference answer (rfp-answer).
 metadata:
   category: Marketing
   version: "0.1"
@@ -15,7 +15,7 @@ Answers: **What happened for this customer, what proves it, and what have they a
 
 A customer got a result worth telling, and the story is wanted for a page, a deck or a post.
 
-Not for: the marketing wiki's other pages (`marketing-wiki`); the position or messages a story supports
+Not for: the marketing wiki's other pages (`marketing-website-workspace-wiki`); the position or messages a story supports
 (`positioning-messaging`); a reference or case answer inside a tender (`rfp-answer`, which may reuse an approved
 story); a figure that still has to be worked out from data (`summarise-data` or `estimate-effect` first); findings
 across several interviews (`user-interviews`); a release announcement (`launch-announcement`).
@@ -99,5 +99,5 @@ across several interviews (`user-interviews`); a release announcement (`launch-a
 
 ## Next
 
-`marketing-wiki` to check the wiki after the story lands; `positioning-messaging` if the story changes what can
+`marketing-website-workspace-wiki` to check the wiki after the story lands; `positioning-messaging` if the story changes what can
 be proved; `rfp-answer` may take the approved story into its evidence library.

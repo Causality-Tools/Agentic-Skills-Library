@@ -1,17 +1,19 @@
 # Agentic Skills Library
 
-Seventy-three general-purpose skills for Claude Code, in eighteen categories, grouped here in ten:
+Seventy-nine general-purpose skills for Claude Code, in nineteen categories, grouped here in eleven:
 
+- **AI Transformation** (9): the skills of the AI Transformation extension's workspaces. Where things are in a
+  project, the backlog, a pull request, a failed pipeline and one wiki page; and building and keeping the wiki of each
+  kind of workspace (Software, RFP, Direct Sales and Marketing Website), each from that workspace's own sources.
 - **Data** (30): from a request, through intake, cleaning and modelling, to analysis, review and a published result,
   written for any tabular data (orders, tickets, sensors, sites, staff).
 - **Delivery** (3): shaping requirements into backlog stories, taking a story from agreed to built, and release
   notes from what shipped.
-- **Docs & diagrams** (6): setting up a living wiki for a workspace, keeping it true, auditing it, recording
-  decisions, and drawing diagrams as editable files.
+- **Docs & diagrams** (4): auditing a wiki, recording decisions, and drawing diagrams as editable files.
 - **Bids & proposals** (6): taking in a request for proposal, keeping a library of approved answers and proof,
   answering, reviewing before submission, the cost notes behind a price, and learning from a win or a loss.
-- **Marketing** (5): a marketing wiki whose every claim has proof, positioning and messages, customer stories,
-  release announcements and a content calendar.
+- **Marketing** (4): positioning and messages, customer stories, release announcements and a content calendar. The
+  marketing website's wiki, where every claim has proof, is under AI Transformation.
 - **Research & discovery** (4): interviews and what they found, desk research from published sources, a sourced
   comparison with named alternatives, and requirements traced to the evidence behind them.
 - **Governance & risk** (3): a risk register on a confirmed scale, checking a document or process against a policy,
@@ -25,7 +27,7 @@ Seventy-three general-purpose skills for Claude Code, in eighteen categories, gr
 
 Each skill is a folder holding a `SKILL.md`, and often scripts, reference notes and templates.
 
-**Status: private.** It stays private until the licence of the skills it was adapted from is confirmed; see
+**Status: public.** The licence of the skills it was adapted from is assumed, not yet confirmed; see
 [NOTICE.md](NOTICE.md).
 
 A project's own `.claude/skills` holds the skills it has switched on, in its own terms. This library holds the
@@ -60,10 +62,11 @@ document. Claude drafts; the project manager reads and sends.
 Claude Code finds a skill in a project's `.claude/skills/<name>/` or a person's own `~/.claude/skills/<name>/`.
 Copy the folders you want there, whole.
 
-In the AI Transformation extension, choose **Use a team folder** and pick this folder. Every skill here then shows in
-the **Agent Skills** table, by category, with a switch that starts off. Switching one on copies it into the project and
-notes where it came from, so the table can say when this library has a newer version. Switch on what you use: Claude
-Code reads the description of every skill that is on at the start of each session.
+In the AI Transformation extension, **Agent Skills** lists every skill here, read from this repository on GitHub with
+no sign-in, in a card for each category, AI Transformation's first. Each skill has a switch that starts off, and each
+card has one for its whole category. Switching one on copies it into the project and notes where it came from, so the
+list can say when this library has a newer version. Switch on what you use: Claude Code reads the description of every
+skill that is on at the start of each session.
 
 Scripts need Python 3.10 or later with pandas, numpy and scipy (openpyxl for workbooks, pyarrow for Parquet). Nothing
 else is installed, and no script contacts anything.
@@ -76,9 +79,13 @@ else is installed, and no script contacts anything.
 | Skill | Answers | Scripts |
 | --- | --- | --- |
 | [`backlog`](skills/backlog/SKILL.md) | What is in this project's backlog and sprint, where does each item stand, and how should a work item read? |  |
+| [`direct-sales-workspace-wiki`](skills/direct-sales-workspace-wiki/SKILL.md) | What do we sell, at what approved price, to whom, and where does each deal stand by the latest export - each said once, with its source? | 1 |
+| [`marketing-website-workspace-wiki`](skills/marketing-website-workspace-wiki/SKILL.md) | What does our website say, page by page and to whom, what proves each claim, and how does a change go live? | 1 |
 | [`pipeline-failure`](skills/pipeline-failure/SKILL.md) | Why did this pipeline run fail, or why does it keep failing, and what is the smallest fix? |  |
 | [`project-map`](skills/project-map/SKILL.md) | Where is each of this project's wikis, repositories, backlog, pipelines and pull requests, and which folder or connection reaches it? |  |
 | [`pull-request-review`](skills/pull-request-review/SKILL.md) | Is this change ready to merge, and what must change before it is? |  |
+| [`rfp-workspace-wiki`](skills/rfp-workspace-wiki/SKILL.md) | What must this bid's wiki say today, and does every requirement, date and figure on it match its source? | 1 |
+| [`software-workspace-wiki`](skills/software-workspace-wiki/SKILL.md) | What should this software workspace's wiki say, and what must change on it to be true today? |  |
 | [`wiki-page`](skills/wiki-page/SKILL.md) | What should this page say, and how does the change fit this wiki's own conventions? |  |
 
 ### Plan & organise
@@ -171,9 +178,7 @@ else is installed, and no script contacts anything.
 | [`architecture-diagram`](skills/architecture-diagram/SKILL.md) | What is really in this system at this level, and what proves each box and each arrow? |  |
 | [`decision-record`](skills/decision-record/SKILL.md) | What exactly was decided, why, how firmly, and what would make us look at it again? |  |
 | [`draw-diagram`](skills/draw-diagram/SKILL.md) | How do I draw this so that it opens everywhere, reads at a glance and can be edited later? | 1 |
-| [`living-wiki`](skills/living-wiki/SKILL.md) | Which page owns this subject, and how do I change it so the wiki stays true? |  |
 | [`wiki-health`](skills/wiki-health/SKILL.md) | What is wrong with this wiki today, in the order it should be fixed, and which skill fixes each thing? | 1 |
-| [`wiki-setup`](skills/wiki-setup/SKILL.md) | What should this workspace's wiki hold, and what can truthfully be written on its first pages today? |  |
 
 ### Bids & proposals
 
@@ -193,7 +198,6 @@ else is installed, and no script contacts anything.
 | [`case-study`](skills/case-study/SKILL.md) | What happened for this customer, what proves it, and what have they agreed we may say? |  |
 | [`content-calendar`](skills/content-calendar/SKILL.md) | What do we publish, for whom, carrying which message, on which day, and is it on track? | 1 |
 | [`launch-announcement`](skills/launch-announcement/SKILL.md) | What do we tell this audience about this release, on each channel, that we can prove and may say? | 1 |
-| [`marketing-wiki`](skills/marketing-wiki/SKILL.md) | What may we say about this product, to whom, and what proves each thing we say? | 1 |
 | [`positioning-messaging`](skills/positioning-messaging/SKILL.md) | For whom is this product the obvious choice, against what, and what do we say that we can prove? |  |
 
 ### Research & discovery
@@ -346,5 +350,5 @@ Seventy-one skills were read: 32 from Team A and 39 from Team B of the Open Agen
 
 Three data skills have no source there and are new: `data-model`, `disclosure-check`, `synthetic-data`.
 `method-check` is also new, apart from one idea. They, and parts of `build-dashboard`, `spatial-summary` and
-`quantify-uncertainty`, generalise the methods of a demonstration dashboard built separately. The two delivery
-skills, `living-wiki` and `story-delivery`, are generalised from a project's own working skills.
+`quantify-uncertainty`, generalise the methods of a demonstration dashboard built separately. `story-delivery`, and
+the keeping-true part of `software-workspace-wiki`, are generalised from a project's own working skills.
