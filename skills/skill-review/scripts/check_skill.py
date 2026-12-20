@@ -16,7 +16,7 @@ writes skill_check.csv (skill, level, problem). Exit 0 all pass, 1 a skill fails
 import argparse, csv, json, pathlib, re, sys
 
 DEFAULTS = {
-    "categories": ["Plan & organise", "Explore & profile", "Structure & model", "Validate", "Clean",
+    "categories": ["AI Transformation", "Plan & organise", "Explore & profile", "Structure & model", "Validate", "Clean",
                    "Protect privacy", "Analyse", "Review & assure", "Report & publish", "Delivery",
                    "Docs & diagrams", "Bids & proposals", "Marketing", "Research & discovery",
                    "Governance & risk", "Operate & support", "Business analysis & reporting",

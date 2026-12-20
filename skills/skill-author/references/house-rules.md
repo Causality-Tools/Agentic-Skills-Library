@@ -32,7 +32,7 @@ metadata:
 - `description`: third person; what it does, then `Use when ...` in the words a request would use, then
   `Not for ... (use <skill>)` if a sibling is close. Under 600 characters, one line, no colon followed
   by a space.
-- `metadata.category` is exactly one of: Plan & organise, Explore & profile, Structure & model, Validate, Clean,
+- `metadata.category` is exactly one of: AI Transformation, Plan & organise, Explore & profile, Structure & model, Validate, Clean,
   Protect privacy, Analyse, Review & assure, Report & publish, Delivery,
   Docs & diagrams, Bids & proposals, Marketing, Research & discovery, Governance & risk, Operate & support,
   Business analysis & reporting, Authoring skills.

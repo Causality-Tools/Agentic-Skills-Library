@@ -71,6 +71,16 @@ else is installed, and no script contacts anything.
 ## Catalogue
 
 <!-- catalogue:start -->
+### AI Transformation
+
+| Skill | Answers | Scripts |
+| --- | --- | --- |
+| [`backlog`](skills/backlog/SKILL.md) | What is in this project's backlog and sprint, where does each item stand, and how should a work item read? |  |
+| [`pipeline-failure`](skills/pipeline-failure/SKILL.md) | Why did this pipeline run fail, or why does it keep failing, and what is the smallest fix? |  |
+| [`project-map`](skills/project-map/SKILL.md) | Where is each of this project's wikis, repositories, backlog, pipelines and pull requests, and which folder or connection reaches it? |  |
+| [`pull-request-review`](skills/pull-request-review/SKILL.md) | Is this change ready to merge, and what must change before it is? |  |
+| [`wiki-page`](skills/wiki-page/SKILL.md) | What should this page say, and how does the change fit this wiki's own conventions? |  |
+
 ### Plan & organise
 
 | Skill | Answers | Scripts |

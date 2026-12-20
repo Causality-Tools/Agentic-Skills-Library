@@ -37,6 +37,7 @@ metadata:
   here, and fails if a bundled copy (the short house rules, the skill template, the review checker) differs.
 
 <!-- categories:start -->
+  - `AI Transformation`
   - `Plan & organise`
   - `Explore & profile`
   - `Structure & model`
