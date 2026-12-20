@@ -6,7 +6,8 @@ rules onto the conventions page. Never mix the two.
 
 ## Both kinds
 
-- One page per file. The file name is the page title with a hyphen for each space.
+- One page per file. The file name is the page title with a hyphen for each space, each word in the case the
+  wiki's other file names use (`How-We-Work.md`, so `Pipelines-And-Environments.md`).
 - Links between pages and to images are relative. A link to another site is written in full.
 - Images are files committed to the wiki. PNG is the safe format.
 - Text inside code spans and code blocks is shown as written, so link syntax may be quoted there safely.

@@ -16,10 +16,11 @@ Works out the kind of wiki from the clone: 'github' (flat pages, _Sidebar.md) or
   pipeline  with --export: a table with a Stage column and a count column is a pipeline table. Each stage's count and
             value equal the export's; a Total row equals the sum of the stages the table lists; the nearest line above
             the table that names an export gives the export's date. An older date, no date or a figure that differs: FAIL.
-            On a page with a pipeline table, a money figure outside any table must be a stage's total in the export
-            (all rows, or rows closed on or after "closed_since"), or the table's own total: FAIL otherwise, which
-            catches a sentence left from an older export. A stage the table leaves out is a NOTE unless the page
-            names it elsewhere (as the closed sentence does)
+            On a page with a pipeline table, a money figure outside any table must be a stage's total in the export,
+            the table's own total, or the total of a stage the table leaves out (a closed stage; with "closed_since",
+            only its rows closed on or after that date): FAIL otherwise, which catches a sentence left from an older
+            export. So must "<stage> <count>" for such a stage, and "<n> opportunities in all" on the source line
+            (the export's row count). A stage the table leaves out is a NOTE unless the page names it elsewhere
   prices    with --prices: every money figure outside a pipeline table matches an approved price in the register, or a
             value or a total in the export. One that matches only a price not approved is a FAIL; one that matches
             nothing is a NOTE (give its source)
@@ -136,9 +137,9 @@ def main():
                 s[1], s[2] = s[1] + 1, s[2] + (v[0] if v else 0)
                 known |= {round(v[0], 2)} if v else set()
                 if since and (as_date(r[cc] or "") or since.min) >= since:
-                    recent[name.lower()] = recent.get(name.lower(), 0.0) + (v[0] if v else 0)
-        totals = {round(s[2], 2) for s in ex_stage.values()} | {round(x, 2) for x in recent.values()}
-        totals.add(round(sum(s[2] for s in ex_stage.values()), 2))
+                    c = recent.setdefault(name.lower(), [0, 0.0])
+                    c[0], c[1] = c[0] + 1, c[1] + (v[0] if v else 0)
+        totals = {round(s[2], 2) for s in ex_stage.values()} | {round(sum(s[2] for s in ex_stage.values()), 2)}
         known |= totals
         approved, unapproved = set(), {}
         if prices_path:
@@ -213,6 +214,9 @@ def main():
             vi = next((i for i, h in enumerate(head) if re.search(r"value|amount|pipeline", h)), None)
             above = next((lines[k] for k in range(hline - 2, -1, -1) if re.search(r"export", lines[k], re.I) and as_date(lines[k])), None)
             said = as_date(above or "")
+            m = re.search(r"(\d[\d,]*)\s+opportunit\w*\s+in all", above or "", re.I)
+            if m and int(m.group(1).replace(",", "")) != len(ex_rows):
+                say(p, hline, "FAIL", "pipeline", f"{m.group(1)} opportunities in all; the export has {len(ex_rows)} rows")
             if said != ex_date:
                 where = f"the export of {said}" if said else "no export named with a date above the table"
                 say(p, hline, "FAIL", "pipeline", f"figures from {where}; the export given as the latest is {ex_date}")
@@ -232,8 +236,16 @@ def main():
                     say(p, n, "FAIL", "pipeline", f"{c[si]}: value {c[vi] if vi < len(c) else 'blank'}, the export gives {e[2]:,.2f}")
             page_totals.add(round(want_v, 2))
             listed = {c[si].lower() for _, c in body}
-            for k, (name, cnt, _) in sorted(ex_stage.items()):
-                if k not in listed and not re.search(r"(?<!\w)" + re.escape(name) + r"(?!\w)", md, re.I):
+            for k, (name, cnt, val) in sorted(ex_stage.items()):        # stages the table leaves out: the closed ones
+                if k in listed:
+                    continue
+                cnt, val = recent.get(k, [0, 0.0]) if since else (cnt, val)
+                page_totals.add(round(val, 2))
+                said_n = re.search(r"(?<!\w)" + re.escape(name) + r"\W{1,3}(\d+)(?![\d.]|,\d)", md, re.I)
+                if said_n and int(said_n.group(1)) != cnt:
+                    say(p, hline, "FAIL", "pipeline", f"'{name}' count {said_n.group(1)} on the page; the export gives {cnt}"
+                        + (f" closed since {since}" if since else ""))
+                elif not re.search(r"(?<!\w)" + re.escape(name) + r"(?!\w)", md, re.I):
                     say(p, hline, "NOTE", "pipeline", f"the export has {cnt} opportunit{'y' if cnt == 1 else 'ies'} at '{name}', which this table does not list")
         if not (prices_path or export_path):
             continue

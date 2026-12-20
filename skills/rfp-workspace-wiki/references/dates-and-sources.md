@@ -5,10 +5,11 @@ time zone is written and checked, and how `wiki-sources.csv` is kept.
 
 ## Today
 
-Today is the computer's date. If it falls before the newest dated document in the workspace (an invented, copied
-or archived bid), use that document's date instead. Either way, say in the first message which date is today and
-why. Every rule that counts days counts from it: a submission deadline fewer than 2 working days away, a question
-unanswered for more than 5 working days, proof that runs out before the deadline.
+Today is the computer's date. If it falls before the latest date on which a document in the workspace was issued,
+published, sent or written (as the document itself states, never its file time, and never a due, review or valid-to
+date), the bid is invented, copied or archived: use that date instead. Either way, say in the first message which
+date is today and why. Every rule that counts days counts from it: a submission deadline fewer than 2 working days
+away, a question unanswered for more than 5 working days, proof that runs out before the deadline.
 
 ## Working days
 
@@ -39,14 +40,21 @@ unanswered for more than 5 working days, proof that runs out before the deadline
 
 - **Which rows.** Building: one row per section written. Keeping: one row per section changed, and on a first visit
   one row per section read, so the next visit knows what was checked and against what.
-- **page**: the file name without `.md`. **section**: the heading; `opening` for the text above the first heading.
-  A table may have one row for the whole table when each table row cites its own source.
+- **page**: the file name without `.md`. **section**: the heading; `opening` for the text above the first heading;
+  a table row's id (`R-06`) for a row that rests on its own source. A whole table may have one row when each table
+  row cites its source. A page and section may repeat when their claims rest on different sources. A section that
+  states no fact (an opening that only says what the page holds) needs no row.
+- **Read or changed.** On a first visit, `says` ends with `(changed)` or `(added)` for each section this visit
+  changed; the rest were read.
 - **says**: the claim in a few words. Never a contact detail or a figure that is not approved.
 - **source**: workspace-relative paths, with the place after `#` (`received/<file>#4.2`). `the wiki as found` for a
   fact with no other source; it is then also listed for the person.
 - **checked_against**: what the claim was compared with to confirm it, besides its source: the clause read word for
-  word, a recomputed fingerprint, a code path, the backlog. Blank when nothing was compared.
-- **approved_by, approved_on**: a person's approval of what the section says, copied from their recorded words
-  with the date (a price approval, a decision). Blank otherwise. Claude never fills them for itself.
+  word, a recomputed fingerprint, a code path, the backlog, a document's issue date. Blank when nothing was compared.
+  A document's issue or publication date is not the day it was received: received-on dates come from
+  `received.csv`, a covering message or the portal's notice.
+- **approved_by, approved_on**: a person's approval of what the section says (a price approval, a decision), with
+  the date, copied from where their own words record it. Copying it records what they said; it is not Claude
+  approving. Blank otherwise: never from a role, a backlog state, a file name, or Claude's own judgement.
 
 A section you write that has no source is a gap line, never a claim.

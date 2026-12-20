@@ -11,13 +11,13 @@ A small true wiki beats a large hollow one.
 |---|---|---|---|
 | Home | What the product is, in one paragraph; its principles; one line per page saying what is there | Every other page, so it is written last | Detail that belongs to another page; news |
 | Goals | What the product is for, for whom, what it will not do, how success is judged | A brief, a README's opening, the person's answers | Tasks (they are backlog); wishes with no owner |
-| How we work | How work is agreed, built, reviewed, tested and released; branches; what "done" means; who decides | `CONTRIBUTING`, the assistant's instruction file, pull request templates, the person | Tool manuals; one person's habits stated as rules |
+| How we work | How work is agreed, built, reviewed, tested and released; iteration length; branches; what "done" means; who decides | `CONTRIBUTING`, the assistant's instruction file, pull request templates, the person | Tool manuals; one person's habits stated as rules |
 | Wiki conventions | How this wiki is kept | `assets/Wiki-Conventions.md`, filled in | Anything about the product |
-| Architecture | The main parts, how they talk, where data is kept, what runs where; a link to each component page | READMEs, manifests, config, compose and infrastructure files, decision records | A new diagram (use `architecture-diagram`); plans stated as parts |
+| Architecture | The main parts, how they talk, where data is kept, what each part runs as (a process, static files, a database); a link to each component page | READMEs, manifests, config, compose and infrastructure files, decision records | Which environment runs what (Pipelines and environments owns it); a new diagram (use `architecture-diagram`); plans stated as parts |
 | One per component | What it is, what it does today, where its code is, how to run and test it, what it depends on, its state | That component's README and code, checked | The README pasted whole; planned work stated as a feature |
-| Pipelines and environments | Each pipeline: file, trigger, stages, what it deploys where; the environments | The pipeline files | Secrets, host addresses of private machines |
+| Pipelines and environments | Each pipeline: file, trigger, stages, what it deploys to which environment; each environment and how it is reached (a pipeline, or by hand) | The pipeline files | Secrets, host addresses of private machines |
 | Decisions | Each decision, in one form, numbered and dated; or the list of decision records kept in a repository | Decision records, commit messages, READMEs, notes the person pointed to | Proposals not yet decided; discussion |
-| Backlog and delivery | Where the backlog is and how it is run; the current iteration, its dates and goal; the epics in flight; the last release | The tracker or its export, tags, the changelog | A second copy of a tracker's items; assignees' names |
+| Backlog and delivery | Where the backlog is and how it is run; the current iteration, its dates and goal; the open epics; the last release | The tracker or its export, tags, the changelog | A second copy of a tracker's items; assignees' names |
 | Runbooks | One line per operational task, linking to its runbook | Runbook files found; each new one is written with `runbook` | Untried steps presented as a procedure |
 | Glossary | The project's own terms, one line each | Terms used on 2 or more pages or defined in a source | Dictionary words; terms used once |
 | Index | Every page, grouped by what a reader wants | The agreed structure | Anything that is not a link |
@@ -62,13 +62,13 @@ page per repository when two repositories are one component, and not one page pe
 
 ## Backlog and delivery
 
-The backlog stays in its tracker. The page holds what changes slowly: where the tracker is, how items move
-(the states items take, and their order only if a source gives it; iteration length; what done means), the
-current iteration with its dates and goal, the epics or features in flight with their state, and the last
-release with its date. Items are counted, not listed. Counts from an export say the export's date ("counts are
-from the backlog export of <date>"): that names a source, it is not history. Where
-the project keeps its backlog as a wiki page and has no tracker, that page is the backlog: keep its states true
-from the source the project names.
+The backlog stays in its tracker. The page holds what changes slowly: where the tracker is, the states items
+take (their order only if a source gives it), the current iteration with its dates and goal, the open epics or
+features (in flight or not started) each with its state, and the last release with its date. Iteration length
+and what done means are owned by How we work: link there. Items are counted, not listed. Counts from an export
+say the export's date ("counts are from the backlog export of <date>"): that names a source, it is not history.
+Where the project keeps its backlog as a wiki page and has no tracker, that page is the backlog: keep its states
+true from the source the project names.
 
 ## Decisions found in records, commits and notes
 
@@ -79,8 +79,8 @@ status, and where the file is: a path each, or the folder once above the list) a
 no file are written as entries on the decisions page. For each one found:
 
 - Write it as one entry, in the order they were taken, in the layout below unless the project already has one.
-- Take the date from the source: the date in the note, or the commit date. Take who decided only if the source
-  says.
+- Take the date from the source: the date in the note, or the commit date. A choice the source records as made
+  is "accepted". Take who decided only if the source says.
 - A part the source does not give is written "Not recorded". One gap line under the entry's status line names
   every missing part and who could supply it.
 - "Considered and turned down" holds only options the source names. The option the decision dropped or replaced
@@ -109,16 +109,11 @@ Layout of an entry, where the project has none:
 
 ## The sources register
 
-`wiki-sources.csv`, in the workspace folder, never in the wiki:
-
-| Column | Holds |
-|---|---|
-| `page` | The page file |
-| `section` | The heading, or `opening` |
-| `says` | The claim in a few words |
-| `source` | The file and line, the commit, or the backlog export and item id, it came from |
-| `checked_against` | What it was checked against (a code path, a manifest, a pipeline file), or empty |
-| `approved_by`, `approved_on` | Filled only from a person's own words; never by Claude for itself |
+`wiki-sources.csv`, in the workspace folder, never in the wiki. One row per section written; an index has no
+headings, so one row per group changed. Columns: `page`; `section` (the heading, or `opening`); `says` (the claim
+in a few words); `source` (file and line, commit, or export and item id); `checked_against` (a code path, a
+manifest, a pipeline file, or empty); `approved_by` and `approved_on`, filled only from a person's own words,
+never by Claude for itself.
 
 A section this run wrote with no row is a section with no source: make it a gap or leave it out. Sections this
 run did not touch get no row.

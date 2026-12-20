@@ -10,7 +10,8 @@ follows from one: a sales team acts on what the wiki says, so it says only what 
   with the same date, or none with a date: stop and ask.
 - **Read it whole.** Count the rows, list the columns, list each stage with its count. The script finds a
   column whose name holds `stage`, one holding `value` or `amount` and one holding `close`; name a column in the
-  config (`stage_column`, `value_column`, `close_column`) only where it would not find it or would pick another.
+  config (`stage_column`, `value_column`) only where it would not find it or would pick another; `close_column`
+  always goes with `closed_since` (below), so the page and the check date closes the same way.
   Note rows with a blank stage or value: they are counted apart and named in the reply by their id, never
   guessed.
 - **Check it against the one before.** Fewer than half the rows of the previous export, a stage that vanished,
@@ -38,7 +39,8 @@ follows from one: a sales team acts on what the wiki says, so it says only what 
 The team's stages come from one place the team agreed: a process note, the CRM's own stage list, a decision
 record. Copy the names exactly, in order, into the config with `stages_source`. A page whose stages or
 criteria differ from the definition (an extra stage, a changed entry or exit) is brought back to it, with a gap
-line saying the question is open, and the difference is asked of the definition's owner. Never add a stage or
+line saying the question is open, and the difference is asked of the definition's owner (whoever the
+definition names, else the person who approves the playbook). Never add a stage or
 pick the nearest name. Stop instead when the export uses a stage outside the definition (its figures cannot be
 placed) or the definition has 2 versions.
 
@@ -46,16 +48,18 @@ placed) or the definition has 2 versions.
 
 - **The price register** `sales/prices.csv`, in the workspace: one row per item, unit and price in an offer
   sheet or price list, with `valid_from` and `valid_to` where the source gives a term, and `status`
-  `approved`, `draft`, `withdrawn` or `expired`. Not deal totals from proposals, not competitors' prices. `approved` only where the source records the approver and the
-  date (a signed price list, an approval note: see Approvals); copy who and when into the row. A price
-  marked draft, proposed, for discussion, for a later year, or with no approver is `draft`.
+  `approved`, `draft`, `withdrawn` or `expired`. Not deal totals from proposals, not competitors' prices.
+  `approved` only where the source records the approver and the date (a signed price list, an approval note:
+  see Approvals); copy who and when into the row. A price marked draft, proposed, for discussion, for a later
+  year, or with no approver is `draft`, kept in the register so the check can find it on a page; who proposed
+  it goes in `source`. A term named by a year runs 1 January to 31 December unless the source says otherwise.
 - **On the wiki** only `approved` rows appear, as the source states them: same unit, same currency, same term.
   A price in a proposal is that deal's price, not a list price. A discount appears only as a rule the source
   states, never as a figure Claude worked out.
 - **Claude never** sets, suggests, rounds or approves a price, a discount or a margin, and never moves a draft
   into the register as approved. A draft found on a page as a price is a finding: replace it with the approved
-  price for the same item, or, if there is none, a gap line; tell the person who approves prices that the draft
-  was on the wiki, and who proposed it if the source says.
+  price for the same item, or, if there is none, a gap line; say in the reply, for the person who approves
+  prices, that the draft was on the wiki and who proposed it if the source says.
 - **A term.** A price list with a term ("for 2026") says so on the page. If the term ends within 30 days and only
   a draft exists for the next, add a gap line for the next term's prices.
 - **Two approved values** for one item and unit: neither goes on the wiki until a person settles it.
@@ -102,19 +106,21 @@ records one for itself or for anyone it has not seen recorded.
 `source` is a file and a place in it (`crm/<export>.csv`, `offers/<sheet>.md#price-list`); `checked_against`
 what it was checked against (the export's row count, the register row), or `not checked` where the page cites a
 source outside the workspace (a website, call notes): keep such a fact, say so in the reply, and make it a gap
-only if nobody can open the source. `approved_by` and `approved_on` as the Approvals section says. A section with
-no source at all is made a gap or taken out.
+only if nobody can open the source. `approved_by` and `approved_on` as the Approvals section says. A section
+being written or changed that has no source at all is made a gap or taken out; facts not checked in sections
+left alone are named in the reply.
 
 ## The config
 
-`config/direct-sales-workspace-wiki.json` holds the keys the script's opening lines list: `stages` and
-`stages_source` (always), `closed_since` and `close_column` (when the pipeline page has a closed sentence),
-`currencies`, and `kind`, `stage_column`, `value_column` only where the script would guess wrong.
+`config/direct-sales-workspace-wiki.json` holds `stages` and `stages_source` (always), `currencies`,
+`closed_since` with `close_column` (when the pipeline page has a closed sentence), and `kind`, `stage_column`,
+`value_column` only where the script would guess wrong. The export, the price register and `--today` go on the
+command line, not in the config.
 
 ## Before saying it is done
 
 - Every figure on a changed page traced to its source, and every pipeline figure to the latest export.
-- Every price in the register as `approved`, with approver and date.
+- Every price on the wiki an `approved` row of the register, with approver and date; drafts stay `draft`.
 - Every stage name in the team's definition.
 - No contact detail or personal detail on any page; the script's contact check and a reading both clean.
 - Gaps listed with who could fill each.

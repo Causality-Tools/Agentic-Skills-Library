@@ -9,11 +9,11 @@ true wiki beats a large hollow one.
 | Page | Owns | Written from | Must not hold |
 |---|---|---|---|
 | Home | What the bid is, its stage, where things are, how the wiki is kept | Every other page, so it is written last | A date, a price, a requirement |
-| Received-Documents | The index of the buyer's documents, with fingerprints | The received folder | The documents' content; anything of ours |
+| Received-Documents | The index of the buyer's documents, with fingerprints | The received folder; received-on dates from `received.csv`, a covering message or the portal's notice | The documents' content; anything of ours |
 | Requirements | The register: every requirement and question, the buyer's words, clause, mandatory or not; how proposals are evaluated | The buyer's documents and the clarification answers that change them | Our answers; paraphrase |
 | Compliance-Matrix | For each requirement: where it is answered, comply or not, state, owner | The register, the drafts, the backlog's owners | Answer text; a "comply" no answer shows |
 | Answers | Each draft: what it covers, its evidence, reused or new | The drafts, the evidence they cite, the library or earlier bid they came from | The answer text itself |
-| Pricing-Notes | Figures a named person approved, with source | The pricing notes and the recorded approvals | Workings, drafts, a figure awaiting a decision |
+| Pricing-Notes | Figures a named person approved, with source: prices, costs, and cost inputs such as a supplier's quote | The pricing notes and the recorded approvals | Workings, drafts, a figure awaiting a decision |
 | Clarifications | Questions asked, the buyer's answers, what each changed | The questions as sent, the buyer's published answers | Questions not yet sent; guesses at an answer |
 | Decisions | Bid or no-bid, partners, approach, the team's own deadlines, approvals; who decided, their words, when | Notes, messages, minutes a person points to | Proposals; discussion; anything not decided |
 | Timeline | Every date the bid must meet, as written, with its ISO time | The clauses and clarification answers that set them; decisions for the team's own | A date no source gives |
@@ -68,13 +68,16 @@ The script finds each table by its header. Keep these headers exactly; add a col
 - **Mandatory.** `pass-fail` where the buyer says failing it ends the bid ("will be rejected", "pass/fail");
   `yes` for must, shall, is required to, at least, no later than; `no` for should, may, desirable, preferred. A
   scored question with a minimum score ("a score of 1 or less will be rejected") is `yes`, not `pass-fail`: it is
-  judged on quality, and its threshold goes under "How proposals are evaluated". When a document mixes these
+  judged on quality, and its threshold goes under "How proposals are evaluated". A "must" clause in a group the
+  buyer makes pass/fail (a heading "pass/fail requirements", or "a proposal that fails any of them will be
+  rejected") is `pass-fail`. When a document mixes these
   words loosely, keep the buyer's word in the row and ask.
 - **Answered in.** The answer's path in the workspace, in a code span, or a link to a wiki page; `-` while there
   is none. Every place named here is also a row on Answers.
 - **Compliance.** `comply` (every part met), `partly` (say which part is not), `do-not`, or blank until a draft
   shows it. Never `comply` on a promise nobody has made.
 - **Owner.** A name or role from Team; blank while the person is asked, with `owner asked` in Notes.
+- **Order.** Compliance-Matrix rows follow the register's order, which follows the buyer's documents.
 - **Status.** `open`, `drafted`, `gap` (waits for a person), `approved` (a named approval is recorded), `withdrawn`
   (the buyer removed it; the row stays).
 - **Reused from.** `new`, an answer-library id, or the earlier bid's answer file. A reused answer is always marked.

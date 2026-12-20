@@ -49,9 +49,9 @@ section, or a page from the set), not a stop. Two pages that both claim it are a
 | Nothing about a behaviour that exists | Code that does it (and its backlog item, if it has one, is done) | A shipped behaviour is missing from its component page |
 | A data store, service or integration | Config, compose files, decision records | They differ, or a later decision replaced it |
 | A pipeline's trigger, stages or environments | The pipeline files | They differ |
-| The current iteration, epics in flight, the last release | The backlog source, tags, the changelog | They are older than the source |
+| The current iteration, open epics, the last release | The backlog source, tags, the changelog | They are older than the source |
 | The decisions list | ADR files, and choices found recorded nowhere | A record is not listed, or a decision is not recorded |
-| What the product is or does, on any page | The code, or a goal a source states | No source says it |
+| What the product does, on any page, Home included | The code | The code does not do it: treat it as a planned feature |
 | A repository or folder name | The map, or the folders | Renamed, or not cloned |
 | The index | Every page file | A page is missing from it, or an entry has no page |
 | Links, anchors and images | Target files and headings | A target is not there |
@@ -62,14 +62,16 @@ the software does now. Change the page and report the difference; it is not a st
 path or setting found only in a README, with no code or config to confirm it, is not written as fact: leave it
 off, or write a gap where the page needs it. Two sources of the same standing (a manifest and a changelog, two
 documents, two decision records) that disagree on a fact a page must state: ask, with both sources, and gap that
-fact. Who can read the wiki is settled by `survey.md`, not here.
+fact. A fact found only in a decision record's context is written with the record named. Who can read the wiki
+is settled by `survey.md`, not here.
 
-A claim no source confirms or contradicts (a team habit, a review rule) is left as it is and listed under "not
-checked". It is not removed or gapped without the person's yes.
+A claim the code cannot show (a purpose, a team habit, a review rule) that no source confirms or contradicts is
+left as it is and listed under "not checked". It is not removed or gapped without the person's yes.
 
 ## The change list
 
-One row per change to one section, grouped:
+One row per section changed, in each group: several fixes to one section are one row, and a privacy fix has
+its own row.
 
 | # | Page | Section | It says | True now | Source | Change |
 |---|---|---|---|---|---|---|
@@ -80,11 +82,13 @@ sizes. Rows that touch the same section are written together. For each page of t
 wiki lacks: propose it if `first-pages.md` would (a source or an owner, and not mostly gaps); otherwise list it
 under the table as left out, with why. Under the table: disagreements, open choices, and what was not checked.
 Write nothing until the person agrees; they may agree some rows and not others. With no one to answer, follow
-SKILL.md's unattended paragraph.
+`unattended.md`.
 
-**More than 15 rows.** Propose batches: each a set of whole pages, about 15 rows or fewer, that leaves every link
-whole once written. Order: pages with a privacy finding first, then component pages, then the plan pages, then
-new pages and the index. The person agrees the order; then each batch is written and checked before the next.
+**More than 15 rows: batches.** Put the pages in this order: pages with a privacy finding; component pages; plan
+pages; the rest; Home last. Cut the order into batches of about 15 rows, at page boundaries. A new page, and its
+index line, go in the batch of the first page that links to it. Every link must resolve once a batch is written:
+where that needs a bigger batch, the batch grows. The person agrees the batches; each is written and checked
+before the next.
 
 ## Making each change
 
@@ -98,6 +102,8 @@ new pages and the index. The person agrees the order; then each batch is written
   once the person agrees; the tracker keeps the items.
 - Add a row to `wiki-sources.csv` for each section this run wrote, with its source and what it was checked
   against. A section left unchanged gets no row.
+- A gap's "who or what could supply it" names a role from the project's rules, a source, or "the team". It is a
+  pointer, not a fact.
 - A renamed page is renamed everywhere it is linked, and in the index.
 - A page near its limit is trimmed to current state. It is split only when a list must go on growing.
 - Use only kinds of diagram and markup the wiki already uses. A diagram that no longer matches the code is listed
@@ -118,8 +124,9 @@ new pages and the index. The person agrees the order; then each batch is written
 
 In a wiki anyone outside the team can read, a person's name, an email address, a client, a host address, a home
 folder path or a key on a page is a finding. A host address means a real machine's name or address; `localhost`,
-`127.0.0.1` and reserved example domains in a code default are not private. Report a finding by page and line,
-never by repeating it. The change is to remove the line, or to write a role in its place that a source or the
+`127.0.0.1` and reserved example domains in a code default are not private. A finding on a page is a privacy
+row, not a stop: the detail is removed. Report it by page and line, never by repeating it. The change is to
+remove the line, or to write a role in its place that a source or the
 person names; a role nobody named is a question in the change list, not a fact on the page. The same search runs
 over every changed page before any commit.
 
@@ -127,8 +134,3 @@ over every changed page before any commit.
 
 Pages changed and why; gaps with who could fill each; disagreements; decisions found and still open; what was not
 checked; and, for one change, anything seen out of date outside it, listed and left unchanged.
-
-## When there is no history
-
-A wiki or repository folder with no `.git`, or with no commits, has no "changed since". Say so in the reply,
-check every page's claims against the code as above, and judge nothing by dates.
