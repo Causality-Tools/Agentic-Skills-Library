@@ -4,18 +4,20 @@
     python3 -I scripts/check_backlog.py --in <wiki folder>                    every problem, then the counts
                                         --next                                what is in hand, ready, in test; free numbers
                                         --story T-0103                        one story, and where it and its needs stand
-                                        --gate M1                             what is left before that milestone is complete
+                                        --gate M1                             what can still be built in it; add --tried for what is still to be tried too
+                                        --free T-E01 BUG                      the next free number in an epic, or in any other list of numbers in the wiki
                                         --against <old page or folder> ...    every number and commit there is still here, with its story
                                         --write-order                         its one write: the build order in Backlog.md
+                                        --write-order --take-over             the same, over a table that another tool wrote, keeping its order
 
 Pages read: Backlog.md, Backlog-*.md beside it, and a Backlog folder. The form is references/format.md, and where a
 story stands is worked out as the AI Transformation extension works it out. The build order is the table between
 <!-- order --> and <!-- /order --> on Backlog.md: by milestone, then as it already stands, each story after what it needs.
 --against takes a number to be an entry's own when it starts a heading, a table row or a list entry.
 Not checked: that a commit exists or built what it says, that a check was run, that a conversion kept a story's meaning.
-Exit 0 nothing wrong (--gate: nothing left), 1 problems found (--gate: something left), 2 could not run.
+Exit 0 nothing wrong (--gate: nothing left to build), 1 problems found (--gate: something left), 2 could not run.
 """
-import argparse, os, re, sys
+import argparse, os, re, sys, unicodedata
 from pathlib import Path
 
 NUM = r"[A-Z][A-Z0-9]{0,9}-[0-9]{1,6}"
@@ -30,6 +32,7 @@ NEARLY = re.compile(r"^(needs?|waits?|waiting|blocked|depends?|then|doing|in pro
 ENTRY = re.compile(rf"^\s*(?:#{{1,6}}\s+|\|\s*(?:[0-9]+\s*\|\s*)?|(?:[-*+]|[0-9]+[.)])\s+(?:\[[ xX]\]\s+)?)[*_~`\[]*({NUM})\b")
 MARK = re.compile(r"^\s*<!--\s*(/?)order\s*-->")
 EMAIL = re.compile(r"(?<![\w.+-])(?!git@)[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
+EPIC = re.compile(r"\s*\|\s*\**([A-Z][A-Z0-9]*)-E([0-9]+)\**\s*\|")
 BUILT = ("Done", "In test")
 HEAD = "| # | Story | Milestone | Where it stands |"
 
@@ -39,6 +42,42 @@ def numbers(text): return re.findall(rf"\b{NUM}\b", text)
 def natural(name): return [(0, int(p), "") if p.isdigit() else (1, 0, p.lower()) for p in re.findall(r"[0-9]+|[^0-9]+", name)]
 def rank(milestone): return int(milestone[1:]) if milestone else 10 ** 6
 def plain(text): return re.sub(r"\*\*(.+?)\*\*", r"\1", re.sub(r"!?\[([^\]]*)\]\([^)]*\)", r"\1", text)).strip()
+
+
+def slug(heading):
+    """A heading's own link, as GitHub makes it: letters, marks, figures, spaces, dashes and underscores."""
+    kept = lambda c: c in " -" or unicodedata.category(c)[0] in "LM" or unicodedata.category(c) in ("Nd", "Nl", "Pc")
+    return "".join(filter(kept, heading.strip().lower())).replace(" ", "-")
+
+
+def epics_in(pages): return {f"{m[1]}-{m[2]}" for m in map(EPIC.match, lines_of(pages.get("Backlog", ""))) if m}
+
+
+def no_epic(number, epics):
+    """Whether a story's epic is missing: T-0103 is in T-E01. A prefix with no epics at all, such as GH-214, needs none."""
+    return number[:-2] not in epics and any(e.split("-")[0] == number.split("-")[0] for e in epics)
+
+
+def held(all_, where):
+    """Stories nobody can build yet: they wait for a person or a thing, or need one that does. One in hand, or to put right, is not."""
+    out = set()
+    for n in in_order(all_)[0]:
+        if where[n][0] in ("Waits for", "Needs") and (all_[n]["waits"] or out & set(all_[n]["needs"])): out.add(n)
+    return out
+
+
+def free(what, folder, pages, taken):
+    """The next free number in an epic (T-E01), or in any list of numbers that the wiki keeps (BUG)."""
+    m = re.fullmatch(r"([A-Z][A-Z0-9]*)-E([0-9]+)", what)
+    if m:
+        if f"{m[1]}-{m[2]}" not in epics_in(pages): stop(f"{what} is not in the table of epics on Backlog")
+        n = max([int(t[-2:]) for t in taken if re.fullmatch(rf"{m[1]}-{m[2]}[0-9]{{2}}", t)], default=0) + 1
+        if n > 99: stop(f"{what} has no number left after {m[1]}-{m[2]}99: start another epic")
+        return f"{m[1]}-{m[2]}{n:02}"
+    if not re.fullmatch("[A-Z][A-Z0-9]{0,9}", what): stop(f"{what} is neither an epic, such as T-E01, nor the letters of a list, such as BUG")
+    used = [d for f in folder.rglob("*.md") for d in re.findall(rf"\b{what}-([0-9]{{1,6}})\b", f.read_text(encoding="utf-8", errors="replace"))]
+    wide = max(map(len, used), key=[len(d) for d in used].count, default=3)     # another project's ADR-0029 is not one of our ADR-026
+    return f"{what}-{max((int(d) for d in used if len(d) == wide), default=0) + 1:0{wide}}"
 
 
 def lines_of(text):
@@ -105,7 +144,9 @@ def read(pages):
             while end < len(lines) and not 0 < depth(lines, end) <= len(m[1]): end += 1
             if m[2] in found: found[m[2]]["wrong"] = "two stories have this number"
             else: found[m[2]] = story(name, i, m[2], m[3], lines[i + 1:end])
-    place = {n: i for i, n in reversed(list(enumerate(order)))}
+    epics, place = epics_in(pages), {n: i for i, n in reversed(list(enumerate(order)))}
+    for s in found.values():
+        if no_epic(s["id"], epics): s["wrong"] = s["wrong"] or "its epic is not in the table of epics on Backlog"
     return {s["id"]: s for s in sorted(found.values(), key=lambda s: place.get(s["id"], 10 ** 6))}, names, dropped, nearly
 
 
@@ -122,7 +163,7 @@ def stands(s, all_):
 
 
 def in_order(all_):
-    """By milestone, then as they already stand, each after what it needs. Also the stories in a ring of needs."""
+    """By milestone, then as they already stand, each after what it needs. Also the stories in a ring, and the milestone each comes under."""
     out, state, ring, early, moved = [], {}, [], {n: rank(s["milestone"]) for n, s in all_.items()}, True
     while moved:                    # a story belongs with the earliest milestone that needs it, so a second run moves nothing
         moved = False
@@ -138,17 +179,24 @@ def in_order(all_):
         state[number] = "placed"; out.append(number)
     for n in sorted(all_, key=early.get):
         if n not in state: add(n)
-    return out, ring
+    return out, ring, early
 
 
-def order_table(all_):
-    rows = [HEAD, "| --- | --- | --- | --- |"]
-    for i, number in enumerate(in_order(all_)[0], 1):
+def order_table(all_, names):
+    (order, _, under), last = in_order(all_), None
+    called = {rank(m): f"{m}: {names.get(m, '')}".rstrip(": ") for m in (s["milestone"] for s in all_.values()) if m}
+    rows = [] if called else [HEAD, "| --- | --- | --- | --- |"]
+    for i, number in enumerate(order, 1):
         s, (what, why) = all_[number], stands(all_[number], all_)
+        if called and under[number] != last:
+            last = under[number]
+            rows += [*([""] if rows else []), f"### {called.get(last, 'No milestone')}", "", HEAD, "| --- | --- | --- | --- |"]
         what = {"Done": f"Done {s['done']}", "In test": f"In test {s['done']}", "In progress": f"**In progress** {why}", "Ready": "**Ready**",
                 "To put right": f"**To put right**: {why}"}.get(what, f"{what} {why}").strip()
         cell = lambda text: re.sub(r"(?<!\\)\|", r"\\|", text)
-        rows.append(f"| {i} | {number} {cell(s['title'])} | {s['milestone'] or '–'} | {cell(what)} |")
+        name = f"{number} {s['title']}"
+        link = cell(name) if "/" in s["page"] else f"[{cell(name)}]({'' if s['page'] == 'Backlog' else s['page']}#{slug(name)})"
+        rows.append(f"| {i} | {link} | {s['milestone'] or '–'} | {cell(what)} |")
     return rows
 
 
@@ -156,10 +204,10 @@ def marks_in(raw):
     """A page's lines as they are, which of them are the marks round the build order, and whether its table is another tool's."""
     lines, marks = raw.split("\n"), [i for i, l in enumerate(lines_of(raw)) if MARK.match(l)]
     table = [l.strip() for l in lines[marks[0] + 1:marks[1]] if l.strip()] if len(marks) == 2 else []
-    return lines, marks, table, any(re.match(r"\|\s*:?-{3}", l) for l in table) and HEAD not in table
+    return lines, marks, table, any(re.match(r"\|\s*:?-{3}", l) and table[i - 1] != HEAD for i, l in enumerate(table) if i)
 
 
-def problems(pages, all_, dropped, nearly):
+def problems(pages, all_, names, dropped, nearly):
     bad, notes, at = [], [], lambda s: f"{s['page']}:{s['line']} {s['id']}"
     bad += [f"{p}:{l} this heading starts with a number but is not a story: ### NUMBER Title, with nothing round the number" for p, l in nearly]
     for s in all_.values():
@@ -178,7 +226,7 @@ def problems(pages, all_, dropped, nearly):
     bad += [f"{name}:{i} holds an email address" for name, text in pages.items() for i, l in enumerate(lines_of(text), 1) if EMAIL.search(l)]
     _, marks, table, other = marks_in(pages.get("Backlog", ""))
     if other: notes.append("Backlog the build order has columns of its own, so it is not checked here: use what the project writes it with")
-    elif len(marks) == 2 and table != order_table(all_): bad.append("Backlog the build order is out of date: run --write-order")
+    elif len(marks) == 2 and table != [l for l in order_table(all_, names) if l]: bad.append("Backlog the build order is out of date: run --write-order")
     return bad, notes
 
 
@@ -222,6 +270,7 @@ def main():
     ap.add_argument("--in", dest="folder", type=Path, required=True)
     ap.add_argument("--next", action="store_true"); ap.add_argument("--story"); ap.add_argument("--gate")
     ap.add_argument("--against", type=Path, nargs="+"); ap.add_argument("--write-order", action="store_true")
+    ap.add_argument("--take-over", action="store_true"); ap.add_argument("--tried", action="store_true"); ap.add_argument("--free", nargs="+")
     a = ap.parse_args()
     sys.setrecursionlimit(20000)
     pages = load(a.folder)
@@ -236,14 +285,26 @@ def main():
         return 0
     if a.gate:
         those = [n for n, s in all_.items() if s["milestone"] == a.gate] or stop(f"no story is in {a.gate}")
-        left = [n for n in those if where[n][0] != "Done"]
-        print(f"{a.gate} {names.get(a.gate, '')}: {len(those) - len(left)} of {len(those)} done".replace(" :", ":"))
-        for n in left: print(f"  {where[n][0]}{': ' + where[n][1] if where[n][1] else ''} | {say(n)}")
-        return 1 if left else 0
+        waiting = held(all_, where)
+        wait, test = [n for n in those if n in waiting], [n for n in those if where[n][0] == "In test"]
+        left = [n for n in those if where[n][0] not in BUILT and n not in wait]
+        print(f"{a.gate} {names.get(a.gate, '')}: {len(those) - len(left) - len(wait)} of {len(those)} built".replace(" :", ":"))
+        for title, some in (("Still to build", left), ("Waiting for somebody", wait), ("Built, and still to be tried", test)):
+            if some: print(f"{title}: {len(some)}" + "".join(f"\n  {where[n][0]}{': ' + where[n][1] if where[n][1] else ''} | {say(n)}" for n in some))
+        shut = left or a.tried and (wait or test)
+        print("Something is left." if shut else "Everything that can be built is built." if wait or test else "All of it is built.")
+        return 1 if shut else 0
+    if a.free:
+        print("Next free: " + ", ".join(free(w, a.folder, pages, set(all_) | dropped) for w in a.free))
+        return 0
     if a.next:
+        print(f"{sum(w in BUILT for w, _ in where.values())} of {len(all_)} built")
         for what, title in (("To put right", "To put right"), ("In progress", "In progress"), ("Ready", "Ready, in order"), ("In test", "In test: built, still to be tried")):
             those = [n for n in in_order(all_)[0] if where[n][0] == what]
             print(f"{title}: {len(those)}" + "".join(f"\n  {say(n)}{': ' + where[n][1] if where[n][1] else ''}{' - no checks yet' if what == 'Ready' and not all_[n]['checks'] else ''}" for n in those[:10]) + ("\n  ..." if those[10:] else ""))
+        ask = [n for n in in_order(all_)[0] if where[n][0] == "Waits for" and all(where[m][0] in BUILT for m in all_[n]["needs"])]
+        print(f"Waiting only for somebody: {len(ask)}" + "".join(f"\n  {say(n)}: {where[n][1]}" for n in ask))
+        if epics_in(pages): print("Next free number: ask with --free and the epic, such as --free T-E01"); return 0
         taken = set(all_) | dropped
         for page in sorted({s["page"] for s in all_.values()}, key=natural):
             prefix, digits = max((s["id"] for s in all_.values() if s["page"] == page), key=natural).rsplit("-", 1)
@@ -256,14 +317,14 @@ def main():
         raw = file.read_bytes().decode("utf-8") if file.is_file() else ""
         lines, marks, _, other = marks_in(raw)
         if len(marks) != 2: stop("Backlog.md needs one <!-- order --> and one <!-- /order -->, each on its own line, where the build order goes")
-        if other: stop("the build order has columns of its own, so something else writes it: use that")
+        if other and not a.take_over: stop("the build order has columns of its own, so something else writes it: use that, or --take-over to replace it and keep its order")
         end = "\r" * lines[marks[0]].endswith("\r")
-        new = "\n".join(lines[:marks[0] + 1] + [l + end for l in ("", *order_table(all_), "")] + lines[marks[1]:])
+        new = "\n".join(lines[:marks[0] + 1] + [l + end for l in ("", *order_table(all_, names), "")] + lines[marks[1]:])
         if new != raw:
             part = file.with_name(".Backlog.md.part"); part.write_bytes(new.encode("utf-8")); os.replace(part, file)
         print("build order " + ("written" if new != raw else "already right"))
         pages = load(a.folder); all_, names, dropped, nearly = read(pages)
-    bad, notes = problems(pages, all_, dropped, nearly)
+    bad, notes = problems(pages, all_, names, dropped, nearly)
     if a.against:
         more = against(a.against, pages, all_, dropped)
         bad, notes = bad + more[0], notes + more[1]

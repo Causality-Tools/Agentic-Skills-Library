@@ -2,10 +2,10 @@
 
     python3 -I tests/fixtures-wiki-backlog/run_checks.py --work <an empty scratch folder>
 
-Each case copies worked/, changes one thing, runs the script twice and expects the same output both times, a given exit
+Each case copies worked/ or epics/, changes one thing, runs the script twice and expects the same output both times, a given exit
 code and given words. The fixture itself is never written to. Exit 1 if any case fails. Everything here is synthetic.
 """
-import argparse, hashlib, json, pathlib, shutil, subprocess, sys
+import argparse, hashlib, json, pathlib, re, shutil, subprocess, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 SCRIPT = HERE.parent.parent / "skills/wiki-backlog/scripts/check_backlog.py"
@@ -47,7 +47,26 @@ CASES = {
                                  ("* LW-009 Pay", "* LW-015 Pay")], ["--next"], 0, ["Next free number on Backlog: LW-016"]),
     "one-story": ([], ["--story", "LW-006"], 0, ["Needs: LW-005", "offers a place to the first", "needs LW-005 Change the date (Backlog, M1): In progress"]),
     "no-such-story": ([], ["--story", "LW-777"], 2, ["LW-777 is not in the backlog"]),
-    "gate": ([], ["--gate", "M1"], 1, ["M1 Take a booking: 3 of 8 done", "In test: a real card payment"]),
+    "gate": ([], ["--gate", "M1"], 1, ["M1 Take a booking: 4 of 8 built", "Still to build: 2\n  In progress", "Waiting for somebody: 2", "tried: 1\n  In test: a real card"]),
+}
+# The same, on epics/: a backlog with epics, and a build order that another tool wrote.
+T0103, T0104 = "*M1 · Must · S · Needs: T-0101 · Waits for: P-01*", "*M1 · Should · S · Needs: T-0103*"
+EPICS = {
+    "epics-as-it-is": ([], [], 0, ["5 stories", "0 problems, 1 notes", "columns of its own"]),
+    "epics-next": ([], ["--next"], 0, ["2 of 5 built", "Ready, in order: 1\n  T-0201", "tried: 1\n  T-0101", "Waiting only for somebody: 1\n  T-0103", "ask with --free"]),
+    "epics-gate": ([], ["--gate", "M1"], 0, ["2 of 4 built", "Waiting for somebody: 2", "tried: 1", "Everything that can be built is built."]),
+    "epics-gate-tried": ([], ["--gate", "M1", "--tried"], 1, ["Waiting for somebody: 2", "Something is left."]),
+    "epics-gate-to-build": ([], ["--gate", "M2"], 1, ["Still to build: 1\n  Ready | T-0201"]),
+    "epics-gate-all-built": ([("*M2 · Must · S · Needs: T-0102*", "*M2 · Must · S · Needs: T-0102 · Done: 3c4d5e6*")], ["--gate", "M2", "--tried"], 0, ["All of it is built."]),
+    "epics-gate-in-hand": ([(T0104, "*M1 · Should · S · Needs: T-0103 · Doing: Claude*")], ["--gate", "M1"], 1, ["Still to build: 1\n  In progress: Claude | T-0104"]),
+    "epics-gate-broken": ([(T0103, "*M1 · Must · S · Needs: T-0199 · Waits for: P-01*")], ["--gate", "M1"], 1, ["To put right: needs T-0199"]),
+    "epics-free": ([], ["--free", "T-E01", "T-E02", "DR", "ADR", "BUG"], 0, ["Next free: T-0105, T-0203, DR-008, ADR-006, BUG-001"]),
+    "epics-free-no-such": ([], ["--free", "T-E09"], 2, ["T-E09 is not in the table of epics"]),
+    "epics-free-full": ([("### T-0104 ", "### T-0199 ")], ["--free", "T-E01"], 2, ["no number left"]),
+    "epics-free-nonsense": ([], ["--free", "b.g"], 2, ["neither an epic"]),
+    "epics-missing": ([("| **T-E02** | Door |\n", "")], [], 1, ["T-0201 its epic is not in the table", "1 problems"]),
+    "epics-other-letters": ([("### T-0201 ", "### GH-214 ")], [], 0, ["0 problems"]),
+    "epics-refuses": ([], ["--write-order"], 2, ["--take-over"]),
 }
 
 
@@ -63,9 +82,9 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--work", type=pathlib.Path, required=True)
     work, before, results = ap.parse_args().work, digest(HERE), []
     def case(name, ok, seen): results.append(ok); print(f"{'ok  ' if ok else 'FAIL'} {name}" + ("" if ok else "\n" + seen))
-    for name, (changes, args, code, words) in CASES.items():
+    for name, (changes, args, code, words) in (CASES | EPICS).items():
         folder = work / name
-        shutil.rmtree(folder, ignore_errors=True); shutil.copytree(HERE / "worked", folder)
+        shutil.rmtree(folder, ignore_errors=True); shutil.copytree(HERE / ("epics" if name in EPICS else "worked"), folder)
         page = folder / "Backlog.md"; text = page.read_text(encoding="utf-8")
         for old, new in changes:
             assert old in text, (name, old); text = text.replace(old, new, 1)
@@ -83,11 +102,27 @@ def main():
         page.write_bytes(given)
         first, once = run(folder, ["--write-order"]), page.read_bytes()
         second, twice = run(folder, ["--write-order"]), page.read_bytes()
-        rows = [l.split("|")[2].split()[0] for l in once.decode().split(CLOSE)[0].splitlines() if l.startswith("|") and " LW-" in l]
+        rows = [l.split("|")[2].strip(" [").split()[0] for l in once.decode().split(CLOSE)[0].splitlines() if l.startswith("|") and "[LW-" in l]
         outside = [t.split(OPEN)[0] + t.split(CLOSE)[1] for t in (given.decode(), once.decode())]
         case(folder.name, first[0] == second[0] == 0 and once == twice and "already right" in second[1] and outside[0] == outside[1]
              and rows[:5] == ["LW-001", "LW-002", "LW-005", "LW-006", "LW-008"] and (ends == "\n" or b"\n" not in once.replace(b"\r\n", b"")),
              f"{rows}\n{first}\n{second}")
+    # Taking over another tool's build order: its order is kept, a milestone has one heading, and every link has its heading.
+    folder = work / "take-over"
+    shutil.rmtree(folder, ignore_errors=True); shutil.copytree(HERE / "epics", folder)
+    page = folder / "Backlog.md"
+    page.write_text(page.read_text(encoding="utf-8").replace("Needs: T-0101 · Waits", "Needs: T-0101, T-0201 · Waits"), encoding="utf-8")   # one from a later milestone
+    first = run(folder, ["--write-order", "--take-over"]); text = page.read_text(encoding="utf-8"); second = run(folder, ["--write-order"])
+    links = re.findall(r"\| \[([A-Z]+-[0-9]+)[^]]*\]\(#([^)]+)\)", text)
+    slugs = {re.sub(r"\s", "-", re.sub(r"[^\w\s-]", "", h.lower())) for h in re.findall(r"(?m)^### (.+)$", text)}
+    case("take-over", [n for n, _ in links] == ["T-0102", "T-0101", "T-0201", "T-0103", "T-0104"] and all(s in slugs for _, s in links)
+         and text.count("### M1: A first visit") == 1 and "### M2" not in text and "already right" in second[1] and "from a later milestone" in first[1], f"{links}\n{first}\n{second}")
+    folder = work / "no-milestones"
+    shutil.rmtree(folder, ignore_errors=True); folder.mkdir(parents=True)
+    (folder / "Backlog.md").write_text(f"{OPEN}\n{CLOSE}\n\n### A-1 One | two\n*Needs: –*\n\n* It works.\n", encoding="utf-8")
+    (folder / "Backlog").mkdir(); (folder / "Backlog/Part.md").write_text("### A-2 In a folder\n*Needs: –*\n\n* It works.\n", encoding="utf-8")
+    out = run(folder, ["--write-order"]); text = (folder / "Backlog.md").read_text(encoding="utf-8")
+    case("no-milestones", out[0] == 0 and "No milestone" not in text and "| 1 | [A-1 One \\| two](#a-1-one--two) |" in text and "| 2 | A-2 In a folder |" in text, f"{out}\n{text}")
     case("the fixture is as it was", digest(HERE) == before, "")
     print(f"{len(results)} cases, {results.count(False)} FAIL")
     sys.exit(1 if False in results else 0)

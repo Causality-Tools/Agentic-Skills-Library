@@ -51,13 +51,15 @@ Nobody types a status, so it cannot disagree with the facts. The first row that 
 
 | Stands | When |
 |---|---|
-| To put right | The line cannot be read, a number is used twice, `Needs` holds no number, `Done` names no commit, `Checked` has no `Done`, or it is not done and needs a story that does not exist |
+| To put right | The line cannot be read, a number is used twice, `Needs` holds no number, `Done` names no commit, `Checked` has no `Done`, its epic is not in the table of epics, or it is not done and needs a story that does not exist |
 | In test | `Done`, with a `Then` and no `Checked` |
 | Done | `Done` |
 | In progress | `Doing` |
 | Waits for … | `Waits for` |
 | Needs … | A story it needs is not built. One in test counts as built |
 | Ready | Everything else |
+
+A milestone is *built* when no story in it can still be built. It is *tried* when none is in test or waiting either.
 
 A story nobody has agreed yet would read as Ready, so it carries `Waits for: the owner's yes`.
 
@@ -66,9 +68,13 @@ A story nobody has agreed yet would read as Ready, so it carries `Waits for: the
 - **`Backlog.md`** comes first. Stories go on it, on pages named `Backlog-<Part>.md` beside it, or in a `Backlog` folder
   (the usual way in an Azure DevOps wiki). Over about 30 stories, one page for each part of the product.
 - **Milestones** are named in a table whose rows start with the number: `| **M1** | A first visit |`.
+- **Epics**, if there are any, are named in a table on `Backlog.md` whose rows start with the number: `| **T-E01** | Visits |`.
+  The first figures of a story's number are its epic: `T-0103` is in `T-E01`. A story whose number starts with other letters,
+  such as `GH-214`, needs none unless they have epics too.
 - **The build order** is between `<!-- order -->` and `<!-- /order -->` on `Backlog.md`. `--write-order` writes it: by
-  milestone, then as the rows already stand, with each story after what it needs. To put one story before another,
-  move its row, then run `--write-order`. Nothing else between the marks is kept. A table there with other columns belongs to the
-  project's own tool: it is read for its order and never written over.
+  milestone, then as the rows already stand, with each story after what it needs. It has a heading for each milestone,
+  and each story links to its own. To put one story before another, move its row, then run `--write-order`. Nothing
+  else between the marks is kept. A table there with other columns belongs to the project's own tool: it is read for
+  its order, and written over only with `--take-over`.
 - **A dropped story** loses its heading and becomes one line under `## Dropped`: `* T-0105 Pay on the day: dropped
   2026-03-02, the desk takes no money`. Leave out a day nobody recorded. Its number stays taken.
