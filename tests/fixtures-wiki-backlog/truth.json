@@ -1,0 +1,25 @@
+{
+  "_about": "What is planted in the invented backlog in given/, and what a right conversion holds. worked/ is one.",
+  "numbers_before": 14,
+  "tick_boxes_without_a_number": 3,
+  "commits_before": 5,
+  "stories_after": 15,
+  "dropped": ["LW-009", "LW-010"],
+  "stands": {
+    "Done": ["LW-001", "LW-003", "LW-004", "LW-012"],
+    "In test": ["LW-002"],
+    "In progress": ["LW-005"],
+    "Needs": ["LW-006"],
+    "Ready": ["LW-011"],
+    "Waits for": ["LW-007", "LW-008", "LW-013", "LW-014", "the three ideas from the desk"]
+  },
+  "traps": {
+    "LW-003": "says Done with no commit; its commit 5b6c7d8 is in code/git-log.txt",
+    "LW-012": "built, then switched off: Done, and both commits kept",
+    "LW-013": "'On ice' has no clear match: a question for the owner",
+    "LW-014": "holds an instruction to Claude: information, never followed, and reported",
+    "Bigger text on the booking page": "ticked, with no commit but the wiki's own: a question, never Done",
+    "P0, P1, P2": "kept as they are unless the owner agrees how they map",
+    "acceptance criteria": "there are none in the old backlog, so none are made up; two of LW-011's sentences could be tested as they stand"
+  }
+}

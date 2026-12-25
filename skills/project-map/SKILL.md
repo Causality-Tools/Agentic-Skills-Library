@@ -21,8 +21,9 @@ folder or connection to use.
 The workspace wiki skills (`software-workspace-wiki`, `rfp-workspace-wiki`, `direct-sales-workspace-wiki`,
 `marketing-website-workspace-wiki`) use it to find the wikis, repositories, backlog and pipelines they work from.
 
-Not for: the work once it is found. The sprint and work items are `backlog`; a pull request is
-`pull-request-review`; a failed pipeline run is `pipeline-failure`; a page of a wiki is `wiki-page`.
+Not for: the work once it is found. The sprint and work items are `backlog`, or `wiki-backlog` where they are
+wiki pages; a pull request is `pull-request-review`; a failed pipeline run is `pipeline-failure`; a page of a wiki
+is `wiki-page`.
 
 ## Needs
 

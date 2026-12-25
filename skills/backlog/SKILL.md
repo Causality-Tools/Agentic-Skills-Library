@@ -1,6 +1,6 @@
 ---
 name: backlog
-description: Reads and summarises this project's Azure DevOps backlog - the current sprint, what is in progress, blocked, done or next - and drafts or refines work items. Use when asked about the sprint, the backlog, a work item, priorities or progress, or to write user stories and acceptance criteria. Not for turning a body of requirements into epics and stories (use backlog-shaping) or building an agreed story (use story-delivery).
+description: Reads and summarises this project's Azure DevOps backlog - the current sprint, what is in progress, blocked, done or next - and drafts or refines work items. Use when asked about the sprint, the backlog, a work item, priorities or progress, or to write user stories and acceptance criteria. Not for a backlog kept in the project's wiki (use wiki-backlog), turning a body of requirements into epics and stories (use backlog-shaping) or building an agreed story (use story-delivery).
 metadata:
   category: AI Transformation
   version: "0.1"
@@ -16,8 +16,8 @@ Answers: **What is in this project's backlog and sprint, where does each item st
 Someone asks about the sprint, the backlog, a work item, priorities or progress in the project's Azure DevOps
 backlog, or wants a user story or its acceptance criteria written or refined there.
 
-Not for: turning a body of requirements or a brief into epics and stories, with every requirement covered
-(`backlog-shaping`); taking an agreed story from picked to built (`story-delivery`); a pull request
+Not for: a backlog kept on the project's own wiki pages (`wiki-backlog`); turning a body of requirements or a brief
+into epics and stories, with every requirement covered (`backlog-shaping`); taking an agreed story from picked to built (`story-delivery`); a pull request
 (`pull-request-review`); a failed pipeline run (`pipeline-failure`); finding which project or folder holds what
 (`project-map`).
 

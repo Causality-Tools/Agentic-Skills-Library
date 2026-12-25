@@ -1,10 +1,11 @@
 # Agentic Skills Library
 
-Seventy-nine general-purpose skills for Claude Code, in nineteen categories, grouped here in eleven:
+Eighty general-purpose skills for Claude Code, in nineteen categories, grouped here in eleven:
 
-- **AI Transformation** (9): the skills of the AI Transformation extension's workspaces. Where things are in a
-  project, the backlog, a pull request, a failed pipeline and one wiki page; and building and keeping the wiki of each
-  kind of workspace (Software, RFP, Direct Sales and Marketing Website), each from that workspace's own sources.
+- **AI Transformation** (10): the skills of the AI Transformation extension's workspaces. Where things are in a
+  project, the backlog (in Azure DevOps or in the wiki), a pull request, a failed pipeline and one wiki page; and
+  building and keeping the wiki of each kind of workspace (Software, RFP, Direct Sales and Marketing Website), each
+  from that workspace's own sources.
 - **Data** (30): from a request, through intake, cleaning and modelling, to analysis, review and a published result,
   written for any tabular data (orders, tickets, sensors, sites, staff).
 - **Delivery** (3): shaping requirements into backlog stories, taking a story from agreed to built, and release
@@ -86,6 +87,7 @@ else is installed, and no script contacts anything.
 | [`pull-request-review`](skills/pull-request-review/SKILL.md) | Is this change ready to merge, and what must change before it is? |  |
 | [`rfp-workspace-wiki`](skills/rfp-workspace-wiki/SKILL.md) | What must this bid's wiki say today, and does every requirement, date and figure on it match its source? | 1 |
 | [`software-workspace-wiki`](skills/software-workspace-wiki/SKILL.md) | What should this software workspace's wiki say, and what must change on it to be true today? |  |
+| [`wiki-backlog`](skills/wiki-backlog/SKILL.md) | What is built, what is next, and what is it waiting for, on wiki pages that people, Claude and AI Transformation all read the same way? | 1 |
 | [`wiki-page`](skills/wiki-page/SKILL.md) | What should this page say, and how does the change fit this wiki's own conventions? |  |
 
 ### Plan & organise

@@ -1,0 +1,6 @@
+f00dcafe91 LW-012 Gift vouchers switched off until the desk can redeem them
+9e8d7c6b5a LW-004 Cancel a booking
+77aa01bc2d LW-012 Gift vouchers
+5b6c7d8e9f LW-003 Confirmation by email
+4d5e6f7a8b LW-002 Take a booking
+3c1f0a2b4d LW-001 Show the walks

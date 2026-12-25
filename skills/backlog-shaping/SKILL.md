@@ -17,7 +17,8 @@ The needs are written down (a requirements list, a brief that states them, notes
 of stories) and the team needs a backlog it can pick up: epics, stories, criteria, sizes and order.
 
 Not for: a brief whose needs still have to be found or backed by evidence (`requirements-discovery`, which
-comes first); reading the sprint or one work item, or drafting one story there (`backlog`); building a story already
+comes first); reading the sprint or one work item, or drafting one story there (`backlog`); moving a
+backlog into the wiki as it stands (`wiki-backlog`); building a story already
 agreed, or proposing the next run of agreed stories (`story-delivery`);
 recording a choice made while shaping (`decision-record`); other wiki pages (`software-workspace-wiki`); the whole list's
 priorities, balance and coverage (`requirements-list`).
@@ -28,7 +29,7 @@ priorities, balance and coverage (`requirements-list`).
 - From the person, in one message: the name of who owns the backlog and agrees stories, who the users are,
   the size a story may be (default: 3 days of one person's work or fewer), and whether Claude writes to it.
 - The backlog's own form: ids, fields, states, a definition of ready. Where the project has rules, they win.
-- `assets/story.md`, the form only where the backlog has none; [references/splitting-and-criteria.md](references/splitting-and-criteria.md),
+- `assets/story.md`, the form only where the backlog has none (one kept in the wiki takes the form in `wiki-backlog`); [references/splitting-and-criteria.md](references/splitting-and-criteria.md),
   read before step 2, on kinds and statuses, splitting, testable criteria, open questions and standing rules.
 
 ## Steps

@@ -209,6 +209,7 @@ evidence/                the approved answer library, shared by every bid: one f
 | `research/competitors/<scan>/` | the alternatives, agreed criteria, sources and the comparison | competitor-scan |
 | `research/requirements/<topic>/` | evidence, needs and requirements: the traceability table | requirements-discovery |
 | `shaping/<name>/` | requirements, the proposal and decisions, before stories enter the backlog | backlog-shaping |
+| `wiki-backlog/` | a conversion's draft pages and the owner's yes; the backlog itself is in the wiki | wiki-backlog |
 | `release-notes/<version>/` | sources, the draft and decisions; the approved entry goes where the project keeps its notes | release-notes |
 | `governance/` | the risk register and its scale; `policy-checks/<check>/`; `privacy-impact/<system>/`; `decisions.md` | risk-register, policy-check, privacy-impact |
 | `operations/` | `incidents/<yyyy-mm-dd-name>/`, `runbooks/<task>.md`, `roles.txt`, `support/` with one folder per batch | incident-review, runbook, support-triage |

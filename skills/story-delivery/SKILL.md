@@ -16,7 +16,7 @@ Answers: **What is the next story, and how do I take it from agreed to built, ch
 A project has a backlog of stories and an owner who agrees what is built. You are asked to build one or more of
 them, to propose new ones, or to plan the next run of work.
 
-Not for: reading or summarising the backlog (`backlog`); reviewing someone else's change (`pull-request-review`); documentation outside a story
+Not for: reading or summarising the backlog (`backlog`, or `wiki-backlog` where it is in the wiki); reviewing someone else's change (`pull-request-review`); documentation outside a story
 (`software-workspace-wiki`); turning requirements or a brief into epics and stories (`backlog-shaping`); release notes
 (`release-notes`).
 
@@ -38,7 +38,7 @@ Not for: reading or summarising the backlog (`backlog`); reviewing someone else'
 3. **Build**, with a test for each acceptance criterion where a test can hold it. As the story lands, run the
    quick checks and only the tests it adds or changes. The full gate waits for the end of the arc.
 4. **Record.** Set the story's state in the backlog: active, then built with its commits, what is left, and what
-   it still owes at the end. Update the page that owns the subject (`software-workspace-wiki`).
+   it still owes at the end. In a wiki backlog that is the story's line of facts (`wiki-backlog`). Update the page that owns the subject (`software-workspace-wiki`).
 5. **Commit** if the project's rules say Claude commits: per repository, one story per commit, a short message
    that starts with the story, named files only. Run the project's privacy checks first. Never push.
 6. **Go on to the next story at once**, until the arc ends. No pause, report or check-in between stories. A
