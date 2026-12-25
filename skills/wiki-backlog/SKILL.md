@@ -36,7 +36,7 @@ them in this form); the building itself (`story-delivery`, which records with th
    `TODO.md`, issues). Read [references/format.md](references/format.md) before writing any story.
 2. **Check it.** `<skill>` is this skill's folder:
    `python3 -I <skill>/scripts/check_backlog.py --in <wiki>`. It changes nothing. "No story was found" means the list is in
-   another form: convert it (step 5).
+   another form: answer from it as it is, and offer to convert it. Never start step 5 unless somebody asked for that.
 
 **Answer a question**
 
