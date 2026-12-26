@@ -1,9 +1,9 @@
 ---
 name: build-velocity
-description: Makes building with Claude quicker and steadier without lowering the standard, and keeps it so - measures where the hours go, sizes checks to the change, stops tests growing without need, caps the processor, trims Claude's own time, then tracks the pace against a goal every few stories and acts when it slips. Use when stories take very different times, checks max out the computer, every change runs every test, a build falls behind, or to set or check a velocity goal. Not for building a story (use story-delivery) or finding why one pipeline run failed (use pipeline-failure).
+description: Makes building with Claude quicker and steadier without lowering the standard - measures where the hours go, sizes checks to the change, stops tests growing without need, takes out wasted work, trims Claude's own time, then tracks the pace against a goal every few stories and acts on slips. Use when stories take very different times, the computer is flat out for no clear reason, every change runs every test, a build falls behind, or to set or check a velocity goal. Not for building a story (use story-delivery) or finding why one pipeline run failed (use pipeline-failure).
 metadata:
   category: Delivery
-  version: "0.1"
+  version: "0.2"
   origin: "New in this library"
 ---
 
@@ -13,9 +13,9 @@ Answers: **Where do the hours go when Claude builds, what should change, and is 
 
 ## When to use
 
-Stories of one size take very different times; the computer is flat out; a small change sets off every check; there is
-more new test than new product; the end keeps moving away; or somebody wants to run several Claudes at once. Once it is
-set up, step 8 runs by itself after every full check.
+Stories of one size take very different times; the computer is flat out and nobody can say what for; a small
+change sets off every check; there is more new test than new product; the end keeps moving away; or
+somebody wants to run several Claudes at once. Once it is set up, step 8 runs by itself after every full check.
 
 Not for: building a story (`story-delivery`); one red or flaky pipeline (`pipeline-failure`).
 
@@ -35,7 +35,8 @@ Not for: building a story (`story-delivery`); one red or flaky pipeline (`pipeli
    ```
 
    It gives minutes for each story, lines of test for each line of product as time went on, and how the hours split between
-   tools and Claude. Then change one line in one file and list what the usual check runs. Watch how busy the processors are.
+   tools and Claude. Then change one line in one file and list what the usual check runs. Time each part of it: how long you
+   wait, and how much processor time it takes.
 2. **Show the owner the causes, longest first**, each with its hours and one change. Look at the slowest stories before the
    average: a steady pace comes from losing the worst ones. `references/levers.md` has the changes, and the sign for each.
 3. **Size the checks to the change**, with the commands that the project already has:
@@ -51,12 +52,14 @@ Not for: building a story (`story-delivery`); one red or flaky pipeline (`pipeli
 4. **Give new tests a budget.** One test for each acceptance criterion, at the lowest level that can fail for it. Before
    adding one, look for a test that already fails for the same reason, and extend it. A bug adds one test. None for a
    case that cannot happen. Break code on purpose only on changed lines the owner named, about ten times a story.
-5. **Make what is left quick and quiet.** Find what a slow test is waiting for before giving it longer. Say how many
-   processors each part needs, and never use more than about five in eight. Print only what failed, and log the rest.
+5. **Take out the waste, then use the whole computer.** First, work done twice, or for something that did not change. Find
+   what a slow test is waiting for before giving it longer. Then run parts side by side until the check gets no quicker.
+   Busy processors are good when the work is needed. Hold back only if tests start to time out, or the owner asks.
+   Print only what failed, and log the rest.
 6. **Trim Claude's own half.** Try one effort level lower for routine stories. Keep a story to one sitting. Start a fresh
    session from a short written handover, rather than carry a long one on. Keep the project's rules short.
 7. **Make the rules hold by themselves.** A rule in a page is usually followed, not always. So the check command itself
-   refuses a sixth story with no full check, holds the processor limit, and ends a full check with step 8.
+   refuses a sixth story with no full check, and ends a full check with step 8.
 8. **Track it against a goal.** Copy `assets/Velocity.md` to the project's wiki or docs. The owner sets the goal and the limit,
    from step 1's figures. After every full check, add `--record <page> --left <stories to build> --found <faults that only
    the full check found>` to the first command. It writes one row, with the hours left and how far they have slipped.
@@ -66,7 +69,7 @@ Not for: building a story (`story-delivery`); one red or flaky pipeline (`pipeli
    - **Check too small:** the pace was bought with faults. Move what missed them into the small check.
 9. **Change one thing at a time,** and give it five stories. Checks first, then Claude's settings, or nobody can tell which
    one helped. Undo what did not.
-10. **Run several Claudes last**, once the times hold and the computer has room: two, in parts of the code that do not meet.
+10. **Run several Claudes last**, once the times hold: two, in parts of the code that do not meet.
 
 ## Outputs
 

@@ -21,12 +21,18 @@ are hundreds of combinations, one test with a table, or one with random values a
 
 | The sign | The change |
 |---|---|
-| Processors flat out, and tests time out | Parts say what they need, and never add up to more than five in eight. Low priority [H] |
+| The computer is flat out, and nobody can say what for | Compare processor time with waiting time, part by part. Take out what is done twice, or for nothing that changed |
+| Processors are half idle while a check runs | More side by side: parts first, then the tests inside a part. Then split the one long part that all the others wait for |
+| Tests time out only when many parts run together | Each part says how many processors it needs, and together they ask for all of them and no more. Try a few totals, and keep the quickest with no time-outs [H] |
 | A test needs a longer limit every month | Find what it waits for: a fixed sleep, two waits in turn, a container started twice |
 | A check is slow the first time only | Build once, before the parts that share it. Never time the first run |
 | The tests are quick, and the check is slow | Time each step. It is often linking, starting, or one part at a time |
 | Many small Rust test programs | One test program for each crate, with modules [I]. Run the programs side by side |
 | Many test files in Node, Python or Java | A few at a time in one process. Share a started browser or database |
+
+A quiet computer is not the aim, and neither is a busy one. The aim is the shortest wait for an answer that can be
+trusted. On one project the database check also ran tests that needed no database. Without them it took 44 seconds
+in place of 82, and under a fifth of the processor time.
 
 ## Claude's own time
 
@@ -45,10 +51,11 @@ Often half of the hours, and no change to the tests touches it.
 
 ## Several Claudes at once
 
-Only when one Claude's times are steady, and its check leaves half of the processors free.
+Only when one Claude's times are steady.
 
 - Each has its own working copy and its own part of the code. Two with one shared file will undo each other's work [K, G].
-- They share one limit on the processors, or two small checks become one overloaded computer.
+- Two small checks at the same moment share the processors. Time them together: if one after the other is quicker, let
+  them take turns.
 - Each brings in the others' work just before it joins its own, and runs the small check again on the result.
 - One plan, held in one place. Locks and a separate Claude to join the work slowed others down [G].
 - Start with two. Add one only if stories finished in a day went up.

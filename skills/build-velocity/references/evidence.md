@@ -35,5 +35,5 @@ runs fail for no reason.
 ## Not found
 
 No study here timed one Claude on one person's computer, compared five stories between full checks with any other number, or
-measured a processor limit of five in eight. Nor is there a source for twenty stories in the forecast, or two slips before
+said how many parts to run at once. Nor is there a source for twenty stories in the forecast, or two slips before
 stopping. All are starting points, and the Velocity page is there to test them.
