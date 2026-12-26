@@ -3,7 +3,7 @@ name: story-delivery
 description: Takes an agreed backlog story from picked to built, checked, recorded and committed, then goes straight on to the next one until the agreed run of stories ends - proposing the run before building, a test for each acceptance criterion, quick checks as each story lands and the full checks once at the end. Use when picking up, building, verifying, committing or recording a backlog story, or proposing or planning the next run of agreed stories. Not for turning requirements into epics and stories (use backlog-shaping), and not for keeping documentation pages true (use software-workspace-wiki).
 metadata:
   category: Delivery
-  version: "0.1"
+  version: "0.2"
   origin: "Generalised from a project's own story skill (Causal Companion, companion-story)"
 ---
 
@@ -18,7 +18,7 @@ them, to propose new ones, or to plan the next run of work.
 
 Not for: reading or summarising the backlog (`backlog`, or `wiki-backlog` where it is in the wiki); reviewing someone else's change (`pull-request-review`); documentation outside a story
 (`software-workspace-wiki`); turning requirements or a brief into epics and stories (`backlog-shaping`); release notes
-(`release-notes`).
+(`release-notes`); a build that is slow, uneven or slipping (`build-velocity`).
 
 ## Needs
 
@@ -59,7 +59,8 @@ Not for: reading or summarising the backlog (`backlog`, or `wiki-backlog` where 
 
 - Never build a story the owner has not agreed, and never widen one quietly: the extra goes to the backlog.
 - Never push, and never mark your own work accepted.
-- The full gate runs once, at the end. Running it for every story spends the time the arc needs.
+- The full gate runs once, at the end. Running it for every story spends the time the arc needs. In a long arc it also
+  runs every few stories, as often as the project's Velocity page says (`build-velocity`).
 - When building in parallel, work in a separate working tree or on files nobody else is touching.
 - A job that runs past 30 minutes is stopped and reported, never quietly started again.
 - Done means the acceptance criteria hold and the checks pass. Say plainly what was not checked.

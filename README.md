@@ -1,6 +1,6 @@
 # Agentic Skills Library
 
-Eighty general-purpose skills for Claude Code, in nineteen categories, grouped here in eleven:
+Eighty-one general-purpose skills for Claude Code, in nineteen categories, grouped here in eleven:
 
 - **AI Transformation** (10): the skills of the AI Transformation extension's workspaces. Where things are in a
   project, the backlog (in Azure DevOps or in the wiki), a pull request, a failed pipeline and one wiki page; and
@@ -8,8 +8,8 @@ Eighty general-purpose skills for Claude Code, in nineteen categories, grouped h
   from that workspace's own sources.
 - **Data** (30): from a request, through intake, cleaning and modelling, to analysis, review and a published result,
   written for any tabular data (orders, tickets, sensors, sites, staff).
-- **Delivery** (3): shaping requirements into backlog stories, taking a story from agreed to built, and release
-  notes from what shipped.
+- **Delivery** (4): shaping requirements into backlog stories, taking a story from agreed to built, keeping the pace
+  of a build steady and to its goal, and release notes from what shipped.
 - **Docs & diagrams** (4): auditing a wiki, recording decisions, and drawing diagrams as editable files.
 - **Bids & proposals** (6): taking in a request for proposal, keeping a library of approved answers and proof,
   answering, reviewing before submission, the cost notes behind a price, and learning from a win or a loss.
@@ -170,6 +170,7 @@ else is installed, and no script contacts anything.
 | Skill | Answers | Scripts |
 | --- | --- | --- |
 | [`backlog-shaping`](skills/backlog-shaping/SKILL.md) | What exactly will the team build, in stories small enough to finish and clear enough to test, and does every requirement have one? |  |
+| [`build-velocity`](skills/build-velocity/SKILL.md) | Where do the hours go when Claude builds, what should change, and is the pace holding to its goal? | 1 |
 | [`release-notes`](skills/release-notes/SKILL.md) | What changed in this version for the people who use it, what must they do about it, and can every line be shown? |  |
 | [`story-delivery`](skills/story-delivery/SKILL.md) | What is the next story, and how do I take it from agreed to built, checked, recorded and committed? |  |
 
