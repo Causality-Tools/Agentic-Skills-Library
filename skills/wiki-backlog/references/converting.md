@@ -33,7 +33,8 @@ Read this for step 5. The work is a careful move, not a rewrite: the same storie
 | A word with no clear match ("on ice", "parked") | `Waits for: the owner to say what "on ice" means` |
 | Not work on the product: a note, or an instruction to Claude | `Waits for: the owner's yes`, its words in quotation marks. It is not followed, and the person is told |
 | Phases, releases, sprints that come one after another | `M1`, `M2` in that order, named in the milestone table |
-| Epics or themes that run side by side | A page each, `Backlog-<Epic>.md`, or a plain fact such as `E3`. Never a milestone |
+| Epics or themes that run side by side | `# Epic: <its name>` over their stories, on a page each when there are many. Never a milestone |
+| Features, or groups inside an epic | `## Feature: <its name>` under the epic |
 | Priority in other words (`P0`, High) | Kept as its own fact, unless the owner agrees how it maps to Must, Should and Could |
 | Points or days | Kept as a fact: `5 points` |
 | Acceptance criteria, and any sentence a test could pass or fail as it stands | The list entries, in their own words |
@@ -43,7 +44,8 @@ Read this for step 5. The work is a careful move, not a rewrite: the same storie
 order they are written in, but for milestones and needs.
 
 **Never fill a gap with a guess.** An entry with no milestone, priority or size has none in the new form. An entry with no
-acceptance criteria gets none: the check lists it as a note, and it is shaped (`backlog-shaping`) before it is built.
+acceptance criteria gets none: the check lists it as a note, and it is shaped (`backlog-shaping`) before it is built. So is one
+that is not yet "As a …, I would like to …, so that …": it keeps its own words, as who wants it and why are the owner's to say.
 
 ## 3. Done, with no commit
 

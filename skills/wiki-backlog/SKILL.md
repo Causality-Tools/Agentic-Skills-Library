@@ -1,9 +1,9 @@
 ---
 name: wiki-backlog
-description: Starts, converts, keeps and checks a backlog written in the project's own wiki - a heading for each story and one line of facts, from which its status is worked out, so AI Transformation shows it. Use when asked to start a backlog in the wiki, turn a Claude backlog, table, tick list or issue list into a trackable one, say what is next, ready, in progress, in test or done in it, or whether a milestone is finished, or mark a story started, built or tried. Not for an Azure DevOps backlog (use backlog), shaping stories from requirements (use backlog-shaping) or building them (use story-delivery).
+description: Starts, converts, keeps and checks a backlog written in the project's own wiki - epics, features and user stories, whose status is worked out from a line of facts, so AI Transformation shows it. Use when asked to start a backlog in the wiki, turn a Claude backlog, table, tick list or issue list into a trackable one, say what is next, ready, in progress, in test or done in it, or whether a milestone is finished, or mark a story started, built or tried. Not for an Azure DevOps backlog (use backlog), shaping stories from requirements (use backlog-shaping) or building them (use story-delivery).
 metadata:
   category: AI Transformation
-  version: "0.2"
+  version: "0.3"
   origin: "New in this library"
 ---
 
@@ -40,14 +40,16 @@ them in this form); the building itself (`story-delivery`, which records with th
 
 **Answer a question**
 
-3. Add `--next` for what is in hand, ready, in test, and waiting only for somebody; `--story T-0103` for one story and what
+3. Add `--next` for what is in hand, ready, in test, and waiting only for somebody; `--epics` for how much of each epic and
+   feature is done; `--story T-0103` for one story and what
    it needs; `--gate M1` for what can still be built in a milestone, with `--tried` for what is still to be tried as well;
    `--free T-E01 BUG` for the next free numbers. Say what the script says, in words. Read whole pages only if that is not enough.
 
 **Start one**
 
 4. **Copy `assets/Backlog.md`** into the wiki, fill in the milestones with the person, and add the page to the wiki's index.
-   Stories come from the person or from `backlog-shaping`. Leave no `<…>` behind outside the example.
+   Stories come from the person or from `backlog-shaping`, each under its `# Epic:` and `## Feature:`, as "As a …, I would like
+   to …, so that …" and its acceptance criteria. Leave no `<…>` behind outside the example.
 
 **Convert one**
 
@@ -81,6 +83,8 @@ them in this form); the building itself (`story-delivery`, which records with th
 - **Never type a status** as a fact of its own: change the facts it comes from.
 - **`Done` needs a commit that holds the work**, and checks that pass. Never a commit that only looks likely, nor one of the
   backlog's own page.
+- **A new story is a user story with acceptance criteria**, in an epic. The check lists those not built yet that are not. One
+  that is already there keeps its words until its owner agrees to new ones: never guess who wants it, or why.
 - **A number is never used again.** A dropped story becomes a line under `## Dropped`, with its reason.
 - **One home.** After a conversion the old list is closed or points here. A tracker a client needs is written from the wiki, one
   way, and never read back.
@@ -100,9 +104,9 @@ page replaced that is not in Git.
 - The page to be replaced has changes nobody has committed, or the wiki is not in Git: the old one could not be got back.
 - 2 backlogs would both stay in use: ask which one is the home.
 - The check finds more than 10 problems in a backlog that was already there: show them before putting any right.
-- A story to be started has 0 checks, or waits for the owner's yes.
+- A story to be started has 0 acceptance criteria, or waits for the owner's yes.
 
 ## Next
 
-`story-delivery` to build what is ready; `backlog-shaping` for stories with no checks. In AI Transformation, **Choose a
+`story-delivery` to build what is ready; `backlog-shaping` for stories with no acceptance criteria. In AI Transformation, **Choose a
 backlog**, then **A wiki**, shows it on the Backlog page.

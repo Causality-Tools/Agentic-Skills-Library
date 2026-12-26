@@ -6,9 +6,9 @@ of guidance in angle brackets. A part nobody could give is written "Not recorded
 
 ### <id>: <The outcome, as a short statement: "Member cancels a booking">
 
-**Epic:** <epic id and name>. **Size:** <number and unit, as the backlog writes size>. **State:** proposed (agreed only once the owner says yes and no question below is open).
+**Epic:** <epic id and name>. **Feature:** <the part of the epic it is in, or "None">. **Size:** <number and unit, as the backlog writes size>. **State:** proposed (agreed only once the owner says yes and no question below is open).
 
-**Story.** As a <user, as the needs name them>, I can <do what>, so that <the reason the source gives>.
+**Story.** As a <user, as the needs name them>, I would like to <do what>, so that <the reason the source gives>.
 
 **Acceptance criteria.**
 

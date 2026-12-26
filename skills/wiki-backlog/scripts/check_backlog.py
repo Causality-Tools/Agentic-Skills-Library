@@ -4,6 +4,7 @@
     python3 -I scripts/check_backlog.py --in <wiki folder>                    every problem, then the counts
                                         --next                                what is in hand, ready, in test; free numbers
                                         --story T-0103                        one story, and where it and its needs stand
+                                        --epics                               how much of each epic, and of each feature in it, is done
                                         --gate M1                             what can still be built in it; add --tried for what is still to be tried too
                                         --free T-E01 BUG                      the next free number in an epic, or in any other list of numbers in the wiki
                                         --against <old page or folder> ...    every number and commit there is still here, with its story
@@ -32,7 +33,11 @@ NEARLY = re.compile(r"^(needs?|waits?|waiting|blocked|depends?|then|doing|in pro
 ENTRY = re.compile(rf"^\s*(?:#{{1,6}}\s+|\|\s*(?:[0-9]+\s*\|\s*)?|(?:[-*+]|[0-9]+[.)])\s+(?:\[[ xX]\]\s+)?)[*_~`\[]*({NUM})\b")
 MARK = re.compile(r"^\s*<!--\s*(/?)order\s*-->")
 EMAIL = re.compile(r"(?<![\w.+-])(?!git@)[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
-EPIC = re.compile(r"\s*\|\s*\**([A-Z][A-Z0-9]*)-E([0-9]+)\**\s*\|")
+# An epic, or a feature in one, is a heading over its stories. An older backlog names its epics in a table instead.
+GROUP = re.compile(r"(?:#{1,6}\s+)?(epic|feature):\s+(\S.*?)\s*#*$", re.I)
+EPIC = re.compile(r"\s*\|\s*\**([A-Z][A-Z0-9]*)-E([0-9]+)\**\s*\|\s*([^|]*)")
+LABEL = re.compile(r"\s{0,3}(?:#{1,6}\s+)?[*_]*acceptance criteria[*_]*(?:\s*#*$|:[*_]*\s*(.*)$)", re.I)
+USER = re.compile(r"as(?:\s+(?:an?|the))?\s+\S[\s\S]*?,?\s+i(?:\s+would\s+like|[’']d\s+like|\s+want|\s+need|\s+wish|\s+can)(?:\s+to)?\s+\S[\s\S]*?,?\s+so\s+that\s+\S", re.I)
 BUILT = ("Done", "In test")
 HEAD = "| # | Story | Milestone | Where it stands |"
 
@@ -108,8 +113,25 @@ def facts_in(line):
     return facts if any(known(f) for f in facts) else None
 
 
+def parts_of(lines):
+    """A story's own words, and how many checks follow them. The words "Acceptance criteria" are neither; what is on their line is a check."""
+    text, checks, listed, inline = [], 0, False, False
+    for l in lines:
+        m = LABEL.match(l)
+        if m:
+            listed, inline = False, bool(m[1]); checks += inline
+            continue
+        if CHECK.match(l): listed = True; checks += 1
+        elif not re.match(r"\s+\S", l): listed = False
+        if listed or not l.strip(): inline = False
+        if not listed and not inline: text.append(l)
+    return plain("\n".join(text)), checks
+
+
 def story(page, line, number, title, body):
-    facts = facts_in(next((l for l in body if l.strip()), ""))
+    first = next((i for i, l in enumerate(body) if l.strip()), 0)
+    facts = facts_in(body[first] if body else "")
+    text, checks = parts_of(body[first + 1:] if facts else body)
     keyed = {m[1].lower(): m[2].strip() for m in map(KEYED.match, facts or []) if m}
     needs, done = keyed.get("needs", ""), keyed.get("done")
     wrong = ("the line of facts under its title cannot be read" if facts is None
@@ -119,14 +141,20 @@ def story(page, line, number, title, body):
     return dict(id=number, title=plain(title), page=page, line=line + 1, facts=facts or [], needs=numbers(needs), done=done,
                 milestone=next((f for f in facts or [] if MILESTONE.fullmatch(f)), None), waits=keyed.get("waits for"),
                 then=keyed.get("then"), doing=keyed.get("doing"), checked=keyed.get("checked"), wrong=wrong,
-                checks=sum(bool(CHECK.match(l)) for l in body), text="\n".join(body).strip())
+                checks=checks, told=bool(USER.match(re.split(r"\n\s*\n", text)[0])), group=None, text="\n".join(body).strip())
 
 
 def read(pages):
-    """Every story by its number, in build order; milestone names; dropped numbers; headings that nearly are stories."""
-    found, names, order, dropped, nearly = {}, {}, [], set(), []
+    """Every story by its number, in build order; milestone names; dropped numbers; headings that nearly are stories; epics and features."""
+    found, names, order, dropped, nearly, groups, table = {}, {}, [], set(), [], [], {}
+    def group(level, name, within):     # by its name, so that an epic written on two pages is still one
+        at = next((i for i, g in enumerate(groups) if (g[0], g[1].lower(), g[2]) == (level, name.lower(), within)), None)
+        if at is None: at = len(groups); groups.append((level, name, within))
+        return at
     for name, text in sorted(pages.items(), key=lambda p: (p[0] != "Backlog", natural(p[0]))):
         lines, ordering, dropping = lines_of(text), False, 0
+        epic = feature = None           # each is (its place in groups, how deep its heading is), until a heading as high
+        inside = 9                      # how deep the story's heading is: a deeper one is the story's own
         for i, line in enumerate(lines):
             m = MARK.match(line)
             if m: ordering = not m[1]
@@ -134,20 +162,54 @@ def read(pages):
             m = re.match(r"\s*\|\s*\**(M[0-9]{1,3})\**\s*\|\s*([^|]*?)\s*\|", line)
             if m and m[2]: names.setdefault(m[1], plain(m[2]))
             deep = depth(lines, i)
+            if deep and deep <= inside:
+                inside = 9
+                if feature and deep <= feature[1]: feature = None
+                if epic and deep <= epic[1]: epic = None
+                m = GROUP.match(line)
+                if m and m[1].lower() == "epic": epic, feature = (group("epic", plain(m[2]), None), deep), None
+                elif m: feature = (group("feature", plain(m[2]), epic[0] if epic else None), deep)
+            m = EPIC.match(line) if name == "Backlog" else None
+            if m and f"{m[1]}-{m[2]}" not in table: table[f"{m[1]}-{m[2]}"] = group("epic", plain(m[3]) or f"{m[1]}-E{m[2]}", None)
             if deep and (not dropping or deep <= dropping): dropping = deep if re.match(r"(#+\s+)?dropped\b", line, re.I) else 0
             if dropping and ENTRY.match(line): dropped.add(ENTRY.match(line)[1])
             m = TITLE.match(line)
             if not m:
                 if re.match(rf"#{{1,6}}\s+[^\w]*{NUM}\b", line): nearly.append((name, i + 1))
                 continue
-            end = i + 1
+            inside, end = min(inside, len(m[1])), i + 1
             while end < len(lines) and not 0 < depth(lines, end) <= len(m[1]): end += 1
             if m[2] in found: found[m[2]]["wrong"] = "two stories have this number"
-            else: found[m[2]] = story(name, i, m[2], m[3], lines[i + 1:end])
-    epics, place = epics_in(pages), {n: i for i, n in reversed(list(enumerate(order)))}
+            else:
+                found[m[2]] = story(name, i, m[2], m[3], lines[i + 1:end])
+                found[m[2]]["group"] = (feature or epic or [None])[0]
+    place = {n: i for i, n in reversed(list(enumerate(order)))}
     for s in found.values():
-        if no_epic(s["id"], epics): s["wrong"] = s["wrong"] or "its epic is not in the table of epics on Backlog"
-    return {s["id"]: s for s in sorted(found.values(), key=lambda s: place.get(s["id"], 10 ** 6))}, names, dropped, nearly
+        if s["group"] is not None: continue
+        if no_epic(s["id"], table): s["wrong"] = s["wrong"] or "its epic is not in the table of epics on Backlog"
+        else: s["group"] = table.get(s["id"][:-2])
+    return {s["id"]: s for s in sorted(found.values(), key=lambda s: place.get(s["id"], 10 ** 6))}, names, dropped, nearly, groups
+
+
+def path_of(at, groups):
+    """The epic a story is in, then its feature."""
+    if at is None: return ""
+    return " > ".join(([groups[groups[at][2]][1]] if groups[at][2] is not None else []) + [groups[at][1]])
+
+
+def say_epics(all_, where, groups):
+    def line(what, name, those, step):
+        told = {w: sum(where[n][0] == w for n in those) for w in ("In progress", "In test", "Ready", "To put right")}
+        more = "".join(f", {v} {w[0].lower() + w[1:]}" for w, v in told.items() if v)
+        print(f"{step}{what}{name}: {sum(where[n][0] == 'Done' for n in those)} of {len(those)} done{more}")
+    under = lambda i: [n for n, s in all_.items() if s["group"] is not None and (s["group"] == i or groups[s["group"]][2] == i)]
+    for i, (level, name, within) in enumerate(groups):
+        if within is not None: continue
+        line(f"{level.capitalize()}: ", name, under(i), "")
+        for j, g in enumerate(groups):
+            if g[2] == i: line("Feature: ", g[1], under(j), "  ")
+    loose = [n for n, s in all_.items() if s["group"] is None]
+    if loose: line("", "In no epic", loose, "")
 
 
 def stands(s, all_):
@@ -207,7 +269,10 @@ def marks_in(raw):
     return lines, marks, table, any(re.match(r"\|\s*:?-{3}", l) and table[i - 1] != HEAD for i, l in enumerate(table) if i)
 
 
-def problems(pages, all_, names, dropped, nearly):
+def few(those): return ", ".join(those[:10]) + (f" and {len(those) - 10} more" if those[10:] else "")
+
+
+def problems(pages, all_, names, dropped, nearly, groups):
     bad, notes, at = [], [], lambda s: f"{s['page']}:{s['line']} {s['id']}"
     bad += [f"{p}:{l} this heading starts with a number but is not a story: ### NUMBER Title, with nothing round the number" for p, l in nearly]
     for s in all_.values():
@@ -221,7 +286,12 @@ def problems(pages, all_, names, dropped, nearly):
         if late: bad.append(f"{at(s)} needs {', '.join(late)}, from a later milestone")
         bad += [f"{at(s)} the fact '{f}' is not one the form knows, so it changes nothing" for f in s["facts"] if NEARLY.match(f) and not KEYED.match(f)]
         if s["id"] in dropped: bad.append(f"{at(s)} is also listed as dropped")
-        if what not in BUILT and not s["wrong"] and not s["checks"]: notes.append(f"{at(s)} has no checks yet")
+        if what not in BUILT and not s["wrong"] and not s["checks"]: notes.append(f"{at(s)} has no acceptance criteria yet")
+    open_ = [n for n, s in all_.items() if stands(s, all_)[0] not in BUILT and not s["wrong"]]
+    untold = [n for n in open_ if not all_[n]["told"]]
+    if untold: notes.append(f"{len(untold)} not built yet with no user story, As a ..., I would like to ..., so that ...: {few(untold)}")
+    loose = [n for n in open_ if groups and all_[n]["group"] is None]
+    if loose: notes.append(f"{len(loose)} not built yet and under no epic: {few(loose)}")
     bad += [f"{at(all_[a])} and {b} need each other, in a ring" for a, b in in_order(all_)[1]]
     bad += [f"{name}:{i} holds an email address" for name, text in pages.items() for i, l in enumerate(lines_of(text), 1) if EMAIL.search(l)]
     _, marks, table, other = marks_in(pages.get("Backlog", ""))
@@ -268,19 +338,19 @@ def against(old, pages, all_, dropped):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--in", dest="folder", type=Path, required=True)
-    ap.add_argument("--next", action="store_true"); ap.add_argument("--story"); ap.add_argument("--gate")
+    ap.add_argument("--next", action="store_true"); ap.add_argument("--epics", action="store_true"); ap.add_argument("--story"); ap.add_argument("--gate")
     ap.add_argument("--against", type=Path, nargs="+"); ap.add_argument("--write-order", action="store_true")
     ap.add_argument("--take-over", action="store_true"); ap.add_argument("--tried", action="store_true"); ap.add_argument("--free", nargs="+")
     a = ap.parse_args()
     sys.setrecursionlimit(20000)
     pages = load(a.folder)
-    all_, names, dropped, nearly = read(pages)
+    all_, names, dropped, nearly, groups = read(pages)
     if not all_: stop("no story was found: a story is a heading such as '### T-0101 Its title', with a line of facts under it. A list in another form is converted first")
     where = {n: stands(s, all_) for n, s in all_.items()}
     say = lambda n: f"{n} {all_[n]['title']} ({', '.join([all_[n]['page'], *([all_[n]['milestone']] if all_[n]['milestone'] else [])])})"
     if a.story:
         s = all_.get(a.story) or stop(f"{a.story} is not in the backlog")
-        print(f"{say(a.story)}, line {s['line']}\n{': '.join(filter(None, where[a.story]))}\n\n{s['text']}\n")
+        print(f"{say(a.story)}, line {s['line']}\n" + (f"In {path_of(s['group'], groups)}\n" if s["group"] is not None else "") + f"{': '.join(filter(None, where[a.story]))}\n\n{s['text']}\n")
         for n in s["needs"]: print(f"needs {say(n)}: {where[n][0]}" if n in all_ else f"needs {n}: not in the backlog")
         return 0
     if a.gate:
@@ -294,6 +364,10 @@ def main():
         shut = left or a.tried and (wait or test)
         print("Something is left." if shut else "Everything that can be built is built." if wait or test else "All of it is built.")
         return 1 if shut else 0
+    if a.epics:
+        if not groups: stop("the backlog has no epics: one is a heading such as '# Epic: Visitors' over its stories")
+        say_epics(all_, where, groups)
+        return 0
     if a.free:
         print("Next free: " + ", ".join(free(w, a.folder, pages, set(all_) | dropped) for w in a.free))
         return 0
@@ -301,7 +375,7 @@ def main():
         print(f"{sum(w in BUILT for w, _ in where.values())} of {len(all_)} built")
         for what, title in (("To put right", "To put right"), ("In progress", "In progress"), ("Ready", "Ready, in order"), ("In test", "In test: built, still to be tried")):
             those = [n for n in in_order(all_)[0] if where[n][0] == what]
-            print(f"{title}: {len(those)}" + "".join(f"\n  {say(n)}{': ' + where[n][1] if where[n][1] else ''}{' - no checks yet' if what == 'Ready' and not all_[n]['checks'] else ''}" for n in those[:10]) + ("\n  ..." if those[10:] else ""))
+            print(f"{title}: {len(those)}" + "".join(f"\n  {say(n)}{': ' + where[n][1] if where[n][1] else ''}{' - no acceptance criteria yet' if what == 'Ready' and not all_[n]['checks'] else ''}" for n in those[:10]) + ("\n  ..." if those[10:] else ""))
         ask = [n for n in in_order(all_)[0] if where[n][0] == "Waits for" and all(where[m][0] in BUILT for m in all_[n]["needs"])]
         print(f"Waiting only for somebody: {len(ask)}" + "".join(f"\n  {say(n)}: {where[n][1]}" for n in ask))
         if epics_in(pages): print("Next free number: ask with --free and the epic, such as --free T-E01"); return 0
@@ -323,8 +397,8 @@ def main():
         if new != raw:
             part = file.with_name(".Backlog.md.part"); part.write_bytes(new.encode("utf-8")); os.replace(part, file)
         print("build order " + ("written" if new != raw else "already right"))
-        pages = load(a.folder); all_, names, dropped, nearly = read(pages)
-    bad, notes = problems(pages, all_, names, dropped, nearly)
+        pages = load(a.folder); all_, names, dropped, nearly, groups = read(pages)
+    bad, notes = problems(pages, all_, names, dropped, nearly, groups)
     if a.against:
         more = against(a.against, pages, all_, dropped)
         bad, notes = bad + more[0], notes + more[1]

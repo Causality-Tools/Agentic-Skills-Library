@@ -1,9 +1,9 @@
 ---
 name: backlog-shaping
-description: Turns requirements, a brief whose needs are already stated, or a rough list into epics and stories a team can build - each with its user, outcome, testable criteria, out of scope, dependencies and size, big stories split by outcome not layer, duplicates, gaps and stories with no requirement found - proposed on screen and written only once the owner agrees. Use when asked to break down requirements, write user stories or acceptance criteria, or split, refine or groom a backlog. Not for gathering needs from evidence (use requirements-discovery) or building an agreed story (use story-delivery).
+description: Turns requirements, a brief whose needs are already stated, or a rough list into epics, features and stories a team can build - each story with user, outcome, testable criteria, out of scope, dependencies and size, big stories split by outcome not layer, duplicates, gaps and stories with no requirement found - shown first, written once the owner agrees. Use when asked to break down requirements, write user stories or acceptance criteria, or split, refine or groom a backlog. Not for gathering needs from evidence (use requirements-discovery) or building an agreed story (use story-delivery).
 metadata:
   category: Delivery
-  version: "0.1"
+  version: "0.2"
   origin: "New in this library"
 ---
 
@@ -41,9 +41,10 @@ priorities, balance and coverage (`requirements-list`).
    source (`<file>#<line or heading>`), its kind and the source's own words. A need nobody wrote but a story
    relies on is added with kind `assumed`, shown apart for the owner's yes. Conflicts and unclear words are
    noted, not resolved. Where `requirements-discovery` left a `requirements.csv`, keep its ids and cite it.
-3. **Group into epics by outcome**: what a user can do when the epic is done, not a component.
+3. **Group into epics by outcome**: what a user can do when the epic is done, not a component. An epic of more than about 8
+   stories is divided into features, each a part of it that a user would name.
 4. **Shape each story**, from the requirement rows and any rough story that matches them:
-   - **user and outcome**: who, what they can do, and why it matters to them;
+   - **user and outcome**: "As a <who>, I would like to <what>, so that <why it matters to them>";
    - **acceptance criteria**, each observable, with a number or an exact state where it matters, so a test
      could pass or fail it. A missing number or meaning becomes a question `Q-nn`; a criterion that depends on
      it cites it and waits, never assuming an answer;

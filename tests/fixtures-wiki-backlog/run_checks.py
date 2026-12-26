@@ -2,7 +2,7 @@
 
     python3 -I tests/fixtures-wiki-backlog/run_checks.py --work <an empty scratch folder>
 
-Each case copies worked/ or epics/, changes one thing, runs the script twice and expects the same output both times, a given exit
+Each case copies worked/, epics/ or features/, changes one thing, runs the script twice and expects the same output both times, a given exit
 code and given words. The fixture itself is never written to. Exit 1 if any case fails. Everything here is synthetic.
 """
 import argparse, hashlib, json, pathlib, re, shutil, subprocess, sys
@@ -38,7 +38,7 @@ CASES = {
     "bold-number": ([("### LW-006 Waiting", "### **LW-006** Waiting")], [], 1, ["this heading starts with a number but is not a story"]),
     "an-address": ([("Nine or more people ask", "Write to desk@example.com. Nine or more people ask")], [], 1, ["holds an email address"]),
     "stale-order": ([("Doing: Developer A", "Done: abc1234")], [], 1, ["1 problems", "the build order is out of date"]),
-    "no-checks-said": ([("* Works with no signal once opened.\n* Shows who has arrived.", "")], ["--next"], 0, ["LW-011 The guide's list (Backlog, M2) - no checks yet"]),
+    "no-checks-said": ([("* Works with no signal once opened.\n* Shows who has arrived.", "")], ["--next"], 0, ["LW-011 The guide's list (Backlog, M2) - no acceptance criteria yet"]),
     "no-marks": ([(CLOSE, "")], ["--write-order"], 2, ["Backlog.md needs one"]),
     "another-table": ([("| # | Story | Milestone | Where it stands |", "| Story | Size | Owner | Gate |")], [], 0, ["columns of its own"]),
     "another-table-kept": ([("| # | Story | Milestone | Where it stands |", "| Story | Size | Owner | Gate |")], ["--write-order"], 2, ["something else writes it"]),
@@ -52,7 +52,7 @@ CASES = {
 # The same, on epics/: a backlog with epics, and a build order that another tool wrote.
 T0103, T0104 = "*M1 · Must · S · Needs: T-0101 · Waits for: P-01*", "*M1 · Should · S · Needs: T-0103*"
 EPICS = {
-    "epics-as-it-is": ([], [], 0, ["5 stories", "0 problems, 1 notes", "columns of its own"]),
+    "epics-as-it-is": ([], [], 0, ["5 stories", "0 problems, 2 notes", "columns of its own", "3 not built yet with no user story, As a ..., I would like to ..., so that ...: T-0103, T-0104, T-0201"]),
     "epics-next": ([], ["--next"], 0, ["2 of 5 built", "Ready, in order: 1\n  T-0201", "tried: 1\n  T-0101", "Waiting only for somebody: 1\n  T-0103", "ask with --free"]),
     "epics-gate": ([], ["--gate", "M1"], 0, ["2 of 4 built", "Waiting for somebody: 2", "tried: 1", "Everything that can be built is built."]),
     "epics-gate-tried": ([], ["--gate", "M1", "--tried"], 1, ["Waiting for somebody: 2", "Something is left."]),
@@ -67,6 +67,24 @@ EPICS = {
     "epics-missing": ([("| **T-E02** | Door |\n", "")], [], 1, ["T-0201 its epic is not in the table", "1 problems"]),
     "epics-other-letters": ([("### T-0201 ", "### GH-214 ")], [], 0, ["0 problems"]),
     "epics-refuses": ([], ["--write-order"], 2, ["--take-over"]),
+    "epics-counted": ([], ["--epics"], 0, ["Epic: Visits: 1 of 4 done, 1 in test\nEpic: Door: 0 of 1 done, 1 ready"]),
+    "epics-by-heading-too": ([("### T-0201 ", "# Epic: Door\n\n### T-0901 ")], ["--epics"], 0, ["Epic: Door: 0 of 1 done, 1 ready"]),
+}
+# The same, on features/: epics and features as headings, and stories as "As a ..., I would like to ..., so that ...".
+BOOK = "As a visitor, I would like to pick a time, so that somebody expects me."
+FEATURES = {
+    "features-as-it-is": ([], [], 1, ["the build order is out of date", "1 problems, 0 notes"]),
+    "features-counted": ([], ["--epics"], 0, ["Epic: Visitors: 1 of 3 done, 1 in test, 1 ready\n  Feature: Booking a visit: 1 of 2 done, 1 ready\n  Feature: Arriving: 0 of 1 done, 1 in test\n"
+                                              "Epic: Reports: 0 of 1 done, 1 in progress"]),
+    "features-one-story": ([], ["--story", "T-0102"], 0, ["In Visitors > Booking a visit", "Ready"]),
+    "features-no-user-story": ([(BOOK, "Pick a time.")], [], 1, ["1 not built yet with no user story", ": T-0102", "1 notes"]),
+    "features-half-a-user-story": ([(BOOK, "As a visitor, I would like to pick a time.")], [], 1, ["1 not built yet with no user story", ": T-0102"]),
+    "features-an-older-wish": ([(BOOK, "As a visitor I need a time so that somebody expects me.")], [], 1, ["1 problems, 0 notes"]),
+    "features-no-criteria": ([(" Given a free time, when I pick it,\nthen it is mine.", "")], [], 1, ["T-0102 has no acceptance criteria yet", "1 notes"]),
+    "features-under-no-epic": ([("# Epic: Reports", "# Other work")], [], 1, ["1 not built yet and under no epic: T-0104"]),
+    "features-other-page": ([("# Epic: Reports", "# Epic: visitors\n\n## feature: ARRIVING")], ["--epics"], 0, ["Epic: Visitors: 1 of 4 done", "Feature: Arriving: 0 of 2 done, 1 in progress, 1 in test"]),
+    "features-example": ([("# Epic: Reports", "```\n# Epic: Reports\n```")], ["--epics"], 0, ["Feature: Arriving: 0 of 2 done"]),
+    "features-none": ([("# Epic: Visitors", "# Visitors"), ("## Feature: Booking a visit", ""), ("## Feature: Arriving", ""), ("# Epic: Reports", "")], ["--epics"], 2, ["has no epics"]),
 }
 
 
@@ -82,9 +100,9 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--work", type=pathlib.Path, required=True)
     work, before, results = ap.parse_args().work, digest(HERE), []
     def case(name, ok, seen): results.append(ok); print(f"{'ok  ' if ok else 'FAIL'} {name}" + ("" if ok else "\n" + seen))
-    for name, (changes, args, code, words) in (CASES | EPICS).items():
+    for name, (changes, args, code, words) in (CASES | EPICS | FEATURES).items():
         folder = work / name
-        shutil.rmtree(folder, ignore_errors=True); shutil.copytree(HERE / ("epics" if name in EPICS else "worked"), folder)
+        shutil.rmtree(folder, ignore_errors=True); shutil.copytree(HERE / ("epics" if name in EPICS else "features" if name in FEATURES else "worked"), folder)
         page = folder / "Backlog.md"; text = page.read_text(encoding="utf-8")
         for old, new in changes:
             assert old in text, (name, old); text = text.replace(old, new, 1)
