@@ -3,7 +3,7 @@ name: durations
 description: Analyses the time between two dated events (lead time, cycle time, time to resolve, onset to outcome) - counts unfinished items as "longer than so far" instead of dropping them, allows for extracts that hold finished items only and for dates recorded to the day, and reports the median and the 80th and 95th percentiles with intervals, with fitted distributions compared. Use when asked how long something takes, for a turnaround or waiting time, or what share finish within a target. Not for the share ending in an outcome (use outcome-rates) or correcting recent counts (use reporting-lag).
 metadata:
   category: Analyse
-  version: "0.2"
+  version: "0.3"
   origin: "Adapted from the Open Agent Skills Hackathon (WHO Collaboratory) - Team A delay-distributions, estimate-delays; Team B delay-distribution, B2_epi_onset-to-outcome, b2-time-to-clinical-presentation"
 ---
 
@@ -96,10 +96,10 @@ sit about half a day above the recorded ones.
   percentile intervals on whole days held 96 to 100%: wider than they need be. Say which applies.
 - Print counts and row keys only.
 
-## Flag and go on
+## Flag
 
-Nothing in this skill stops the work. Where it says ask, wait or stop: note the question, take the choice that is easiest to
-undo, and go on. Hold back only a step that cannot be undone, such as deleting, sending or publishing, and do the rest.
+Flag these. Whether work then pauses or carries on is for the person's own rules and the project's, never this skill. The same
+holds wherever a step above says ask, wait or stop.
 
 A rule with a name is checked by the script. One that fires ends the run: exit 1, the first line
 `STOP <name>: ...`, nothing written. To go on regardless, a person adds the name to `"accept"` in

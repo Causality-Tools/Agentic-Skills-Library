@@ -3,7 +3,7 @@ name: clean-dates
 description: Audits and repairs date columns in any table - mixed ways of writing dates, day and month in either order, spreadsheet serial numbers, impossible dates, dates outside a plausible window, pairs out of order, heaping on the 1st or 15th - and writes an ISO date beside each untouched original with a flag saying what was done. Use when dates will not parse, sort wrongly, give negative durations, or one column mixes formats. Not for time zones or times of day, and not for a pass or fail verdict on a table (use data-validate).
 metadata:
   category: Clean
-  version: "0.2"
+  version: "0.3"
   origin: "Adapted from the Open Agent Skills Hackathon (WHO Collaboratory) - Team A date-cleaning, Team B dq-date-clean and dq-date-flags"
 ---
 
@@ -85,10 +85,10 @@ Answers: **which dates can be trusted, which were rewritten, and which need a pe
 - For a column listed under `personal`, or marked personal in `config/dictionary.json`, logs hold `[changed]`.
   Never put a person's dates in chat.
 
-## Flag and go on
+## Flag
 
-Nothing in this skill stops the work. Where it says ask, wait or stop: note the question, take the choice that is easiest to
-undo, and go on. Hold back only a step that cannot be undone, such as deleting, sending or publishing, and do the rest.
+Flag these. Whether work then pauses or carries on is for the person's own rules and the project's, never this skill. The same
+holds wherever a step above says ask, wait or stop.
 
 - The script exits 1: more than 5% of a column's filled values are unreadable or ambiguous, or one way of writing
   has rows proving both orders. Find out which source writes which order before going on.

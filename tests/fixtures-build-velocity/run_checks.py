@@ -53,7 +53,7 @@ def main():
     before = page.read_text(encoding="utf-8"); case("asked twice", keep(h, 60), 0, "0 of 5 stories", "Nothing added"); h += [10] * 4
     case("too soon", keep(h, 56), 0, "4 of 5 stories"); assert page.read_text(encoding="utf-8") == before
     h += [10]; case("on goal", keep(h, 55), 0, "On goal: middle 10", "slipped +0.0 hours", no=("added to the backlog",))
-    h += [50] * 5; case("slipping", keep(h, 50), 0, "Slipping: middle 50", "5 of 5 stories over 40", "slipped +", "go straight on to the next story")
+    h += [50] * 5; case("slipping", keep(h, 50), 0, "Slipping: middle 50", "5 of 5 stories over 40", "slipped +", "write both in the last column")
     h += [48] * 5; case("slipping twice running, the first with no reason, stops nothing", keep(h, 45), 0, "Slipping: middle 48", "with no reason yet", no=("STOP",)); explain()
     h += [30] * 5; case("improving", keep(h, 40), 0, "Improving: middle 30")
     for left in (35, 30, 25): h += [12] * 5; last = keep(h, left)

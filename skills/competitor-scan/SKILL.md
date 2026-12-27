@@ -3,7 +3,7 @@ name: competitor-scan
 description: Compares a product with named alternatives, including doing nothing and building it in-house, on criteria a person agrees first - every cell cites a dated source or says unknown, no guessed prices or roadmaps, nothing copied, each alternative's strengths stated fairly, and what it means for the product. Use when asked for a competitor analysis, comparison table, feature comparison or how a product stacks up against named rivals. Not for a market in general with no named alternatives (use desk-research) or choosing the product's position (use positioning-messaging).
 metadata:
   category: Research & discovery
-  version: "0.2"
+  version: "0.3"
   origin: "New in this library"
 ---
 
@@ -84,10 +84,10 @@ All in `research/competitors/<scan>/`.
 - An agreement is recorded only from a named person's words. A scan is internal until the person who approves
   public claims says otherwise.
 
-## Flag and go on
+## Flag
 
-Nothing in this skill stops the work. Where it says ask, wait or stop: note the question, take the choice that is easiest to
-undo, and go on. Hold back only a step that cannot be undone, such as deleting, sending or publishing, and do the rest.
+Flag these. Whether work then pauses or carries on is for the person's own rules and the project's, never this skill. The same
+holds wherever a step above says ask, wait or stop.
 
 - No named person agrees the criteria, or more than 12 are wanted.
 - More than 1 in 3 cells would be `unknown`, or 1 alternative has no source at all.

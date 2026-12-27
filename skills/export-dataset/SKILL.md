@@ -3,7 +3,7 @@ name: export-dataset
 description: Hands over tables as CSV, Excel or Parquet with types, blanks, zeros, leading-zero identifiers, long numbers and dates intact, proves it by reading every file back and comparing each cell, and ships the data dictionary, a manifest and checksums with them. Use when asked to export, save, convert, share, send or hand over a dataset or table in a file format for other people or tools. Not for changing values (use clean-values or clean-dates) and not for a written report (use data-report).
 metadata:
   category: Report & publish
-  version: "0.2"
+  version: "0.3"
   origin: "Adapted from the Open Agent Skills Hackathon (WHO Collaboratory) - Team B export-data, fair-package"
 ---
 
@@ -93,10 +93,10 @@ Running twice on the same tables gives byte-identical files.
 - Never print names, contact details or identifiers in chat; give counts and column names.
 - Never overwrite a file this skill did not write; never write into `data/raw/`.
 
-## Flag and go on
+## Flag
 
-Nothing in this skill stops the work. Where it says ask, wait or stop: note the question, take the choice that is easiest to
-undo, and go on. Hold back only a step that cannot be undone, such as deleting, sending or publishing, and do the rest.
+Flag these. Whether work then pauses or carries on is for the person's own rules and the project's, never this skill. The same
+holds wherever a step above says ask, wait or stop.
 
 - Any file reads back different after 1 retry.
 - More than 5% of a typed column's values do not fit its type: the type or the cleaning is wrong.

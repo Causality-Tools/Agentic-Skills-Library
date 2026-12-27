@@ -3,7 +3,7 @@ name: desk-research
 description: Answers a research question from existing sources - the question and scope agreed first, a source log (what, who published it, when, how found, how trustworthy), findings that each cite their sources with a confidence level, disagreements between sources shown, not smoothed, gaps named, nothing beyond what the sources say. Use when asked for desk research, a literature or evidence review, background reading, or what is known about a topic or market. Not for comparing named alternatives (use competitor-scan), talking to people (use user-interviews) or analysing a dataset (use analysis-brief).
 metadata:
   category: Research & discovery
-  version: "0.2"
+  version: "0.3"
   origin: "New in this library"
 ---
 
@@ -87,10 +87,10 @@ approved claim (`answer-library`, `positioning-messaging`).
   for the name first. Then the status line becomes `approved by <name> on <date>`. Never a stand-in or test name.
 - Nothing private: no personal data from a source beyond the publisher's name.
 
-## Flag and go on
+## Flag
 
-Nothing in this skill stops the work. Where it says ask, wait or stop: note the question, take the choice that is easiest to
-undo, and go on. Hold back only a step that cannot be undone, such as deleting, sending or publishing, and do the rest.
+Flag these. Whether work then pauses or carries on is for the person's own rules and the project's, never this skill. The same
+holds wherever a step above says ask, wait or stop.
 
 - The question cannot be split into 6 or fewer sub-questions, or the decision it serves is not known.
 - A finding the decision rests on has fewer than 2 independent sources, or they differ by more than 10

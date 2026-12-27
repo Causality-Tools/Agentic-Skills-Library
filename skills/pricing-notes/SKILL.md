@@ -3,7 +3,7 @@ name: pricing-notes
 description: Prepares the notes behind a bid's price for a person to set - the buyer's pricing form and rules, what is in and out of scope, cost lines with quantities and rates from approved sources, assumptions and risks with their effect on cost - and checks that the pricing agrees with the written answers and that the form adds up. May put quantities and cost rates into a copy of the form, never a price, margin or discount. Use when asked to cost a bid, build pricing notes, or check a pricing schedule or rate card. Not for drafting answers (use rfp-answer) or reviewing the whole bid (use rfp-review).
 metadata:
   category: Bids & proposals
-  version: "0.2"
+  version: "0.3"
   origin: "New in this library"
 ---
 
@@ -89,10 +89,10 @@ All in `bids/<bid>/pricing/`.
 - A yes is recorded with the person's name, the day and their words; never a role alone, a stand-in or a test.
 - Pricing is confidential: notes stay in the bid folder, never in the answer library or a reply to others.
 
-## Flag and go on
+## Flag
 
-Nothing in this skill stops the work. Where it says ask, wait or stop: note the question, take the choice that is easiest to
-undo, and go on. Hold back only a step that cannot be undone, such as deleting, sending or publishing, and do the rest.
+Flag these. Whether work then pauses or carries on is for the person's own rules and the project's, never this skill. The same
+holds wherever a step above says ask, wait or stop.
 
 - 1 or more `in` cost lines have no approved rate, or a rate source's end date falls inside the term.
 - A figure in an answer and in the pricing differ by any amount (hours, days, people, sessions, levels).

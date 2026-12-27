@@ -3,7 +3,7 @@ name: data-pipeline
 description: Runs the data skills in the right order on a dataset, from intake and profiling through structure, cleaning, privacy and validation to analysis-ready tables, stopping at gates that only a person can approve. Records every stage so that a run can stop and resume, skips a stage only with a recorded reason, and ends with a readiness summary. Use when asked to clean, prepare or process a whole dataset end to end, to run or resume the pipeline, or to say what stage a project is at. Not for a single step such as fixing dates or finding duplicates (use that skill directly).
 metadata:
   category: Plan & organise
-  version: "0.2"
+  version: "0.3"
   origin: "Adapted from the Open Agent Skills Hackathon (WHO Collaboratory) - Team A linelist-cleaning-pipeline, Team B data-management-pipeline, full-pipeline and pipeline-harness"
 ---
 
@@ -99,10 +99,10 @@ Answers: **which skill runs next on this dataset, and is the data ready to use?*
 - Each stage writes new files. The raw inputs and earlier stages' files are never changed.
 - No personal values in chat, the run record or the summary: counts, column names and `_row` keys only.
 
-## Flag and go on
+## Flag
 
-Nothing in this skill stops the work. Where it says ask, wait or stop: note the question, take the choice that is easiest to
-undo, and go on. Hold back only a step that cannot be undone, such as deleting, sending or publishing, and do the rest.
+Flag these. Whether work then pauses or carries on is for the person's own rules and the project's, never this skill. The same
+holds wherever a step above says ask, wait or stop.
 
 - `run_state.py --check` exits 1: an input changed, a recorded output or a table in `data/ready/` changed (an
   approval no longer holds), a stage failed, or an earlier stage's files changed after a later one was recorded.

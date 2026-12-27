@@ -3,7 +3,7 @@ name: win-loss-review
 description: Records and learns from bid outcomes - for each bid the result, the buyer's scores and feedback copied as given and never guessed, the reasons it was won or lost each with its evidence, what to keep and change, and items to add to or fix in the answer library - and across bids, win rates by kind of work with their counts, labelled when fewer than 5 bids. Use when a bid is won or lost, feedback or a debrief arrives, or asked for win rates, lessons learned or why we lose. Not for scoring a draft (use rfp-review) or changing library items (use answer-library).
 metadata:
   category: Bids & proposals
-  version: "0.2"
+  version: "0.3"
   origin: "New in this library"
 ---
 
@@ -94,10 +94,10 @@ counted apart; when many are pending and the question is what share will be won,
 - Prices, a buyer's name and anything promised to one buyer are not proposed for the library.
 - Replies give bid ids, counts and roles, never people's names or the buyer's staff.
 
-## Flag and go on
+## Flag
 
-Nothing in this skill stops the work. Where it says ask, wait or stop: note the question, take the choice that is easiest to
-undo, and go on. Hold back only a step that cannot be undone, such as deleting, sending or publishing, and do the rest.
+Flag these. Whether work then pauses or carries on is for the person's own rules and the project's, never this skill. The same
+holds wherever a step above says ask, wait or stop.
 
 - A figure in `outcomes.csv` differs from the buyer's letter by any amount, or a register change has no
   named yes.

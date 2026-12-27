@@ -15,7 +15,7 @@ thresholds stay the same for every table. Rate each table into its own folder: -
 The full run refuses unless the config has "confirmed": true, and refuses a confirmed_by that is a test or stand-in.
 Writes confidence.csv (the input rows plus half_width, rating, reason), confidence_rule.md and commands.json (the
 arguments that made them).
-Stop rule (SKILL.md, Flag and go on): mostly-low, when more than half the rated figures rate Low. Fired, it ends the run with
+Stop rule (SKILL.md, Flag): mostly-low, when more than half the rated figures rate Low. Fired, it ends the run with
 its name on the first line, unless a person listed it under "accept" in the config.
 Exit 0 done, 1 stopped by a rule (nothing written), 2 could not run.
 """
@@ -53,7 +53,7 @@ STOPS, ACCEPTED = [], []                                             # stop rule
 
 
 def stop_rule(rule, fired, what, cfg):
-    """A 'Flag and go on' rule of SKILL.md. Fired, it ends the run unless the config's "accept" list names it."""
+    """A 'Flag' rule of SKILL.md. Fired, it ends the run unless the config's "accept" list names it."""
     if fired and rule in (cfg.get("accept") or []):
         ACCEPTED.append(rule)
         print(f"accepted by a person in the config: {rule}: {what}")

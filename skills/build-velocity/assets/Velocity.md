@@ -8,7 +8,7 @@ Goal: ? minutes · Limit: ? minutes · Every: 5 stories
 - **Found late** is how many faults the full check found that the small checks had missed. Pace does not count as good without it.
 - **Slipped** is how many more hours are left than the last check led us to expect. Added stories count too.
 - **On goal** (the middle story within the goal, and no more than one in five over the limit), **Improving** (not there, but at least a tenth quicker), **Slipping**, or **Check too small** (two faults or more
-  found late). After either of the last two, the last column says why and what changed. Building never stops for it.
+  found late). After either of the last two, the last column says why and what changed.
 
 <!-- velocity -->
 

@@ -3,7 +3,7 @@ name: data-model
 description: Designs or checks how tables fit together - the grain of each table in one sentence, primary and foreign keys, cardinality intended against cardinality found, normalised or star shape - and tests it on the data (unique keys, orphans, join fan-out), writing a model a diagram can be drawn from. Use when tables must be joined, a join changes the row count, or a data model, entity-relationship diagram or star schema is asked for. Not for naming columns (use schema-map), removing repeated rows (use find-duplicates), value rules (use data-validate) or drawing the picture itself (use draw-diagram).
 metadata:
   category: Structure & model
-  version: "0.2"
+  version: "0.3"
   origin: "New in this library"
 ---
 
@@ -82,10 +82,10 @@ process around the data (`business-modelling`).
 - Logs hold `_row`, column names and counts; never key values or names.
 - Never set `"confirmed": true` on your own judgement: only the person's edit, or their yes recorded in their words.
 
-## Flag and go on
+## Flag
 
-Nothing in this skill stops the work. Where it says ask, wait or stop: note the question, take the choice that is easiest to
-undo, and go on. Hold back only a step that cannot be undone, such as deleting, sending or publishing, and do the rest.
+Flag these. Whether work then pauses or carries on is for the person's own rules and the project's, never this skill. The same
+holds wherever a step above says ask, wait or stop.
 
 - A grain cannot be written as one plain sentence.
 - A declared key is blank or repeated on any row. More than 1% of rows repeated points at a wrong grain, not at

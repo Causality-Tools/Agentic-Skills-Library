@@ -3,7 +3,7 @@ name: policy-check
 description: Checks a document, process or practice against a named policy, standard or rules - splits the rules into clauses, finds the evidence for each, marks it met, partly met, not met or not applicable with the reason and the words relied on, never takes silence as compliance, and ends with a gap list for owners and a summary for a named signer. Use when asked does this comply with, meet, follow or conform to a policy or standard, for a gap analysis or a compliance check. Not for a bid against a buyer's requirements (use rfp-review) or a system's privacy risks or a DPIA (use privacy-impact).
 metadata:
   category: Governance & risk
-  version: "0.2"
+  version: "0.3"
   origin: "New in this library"
 ---
 
@@ -93,10 +93,10 @@ All in `governance/policy-checks/<check>/`.
 - Names of people in the material stay out of the checklist and the report: roles only. The one name is the
   signer's, in the sign-off and in `decisions.md`.
 
-## Flag and go on
+## Flag
 
-Nothing in this skill stops the work. Where it says ask, wait or stop: note the question, take the choice that is easiest to
-undo, and go on. Hold back only a step that cannot be undone, such as deleting, sending or publishing, and do the rest.
+Flag these. Whether work then pauses or carries on is for the person's own rules and the project's, never this skill. The same
+holds wherever a step above says ask, wait or stop.
 
 - The policy has no version or date, or 2 versions are given: ask which applies.
 - More than 1 in 3 clauses would be `n/a`: confirm the scope before going on.

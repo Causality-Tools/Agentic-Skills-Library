@@ -3,7 +3,7 @@ name: data-intake
 description: Receives data files safely - works out what each file really is from its content, copies it unchanged into data/raw/, fingerprints it, writes every sheet or file as its own UTF-8 CSV table with a row key on every row, and records the run parameters a person confirmed. Refuses files it cannot read and files the confirmed plan did not expect. Use when new data arrives, when asked to load, import, extract, unpack or convert a workbook, spreadsheet or CSV into tables, or before any profiling or cleaning. Not for judging or fixing values (use data-profile, then the cleaning skills).
 metadata:
   category: Explore & profile
-  version: "0.2"
+  version: "0.3"
   origin: "Adapted from the Open Agent Skills Hackathon (WHO Collaboratory) - Team A input-validation, Team B data-extraction-skill"
 ---
 
@@ -78,10 +78,10 @@ Table names are the file name in lower case with underscores; a workbook with se
 - Send nothing to an outside service, including file names.
 - Running it again on unchanged files changes nothing.
 
-## Flag and go on
+## Flag
 
-Nothing in this skill stops the work. Where it says ask, wait or stop: note the question, take the choice that is easiest to
-undo, and go on. Hold back only a step that cannot be undone, such as deleting, sending or publishing, and do the rest.
+Flag these. Whether work then pauses or carries on is for the person's own rules and the project's, never this skill. The same
+holds wherever a step above says ask, wait or stop.
 
 - The script exits 1: a file is unreadable, not in the plan, changed since the plan was drafted, clashes with a
   file already in `data/raw/`, or a table's rows differ by even 1 from `expect_rows`. Change no data to match.

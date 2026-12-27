@@ -3,7 +3,7 @@ name: summarise-data
 description: Turns records into summary tables and defined measures - counts, proportions, rates and ratios by group, each with its numerator, denominator and interval, and standardised values when groups differ in make-up. Use when asked to summarise, tabulate, count by group, or work out a rate (such as an attack rate), share, percentage or key figures from a table. Not for counts over time (use time-series), time between two dates (use durations), or the share ending in an outcome while many items are still open (use outcome-rates).
 metadata:
   category: Analyse
-  version: "0.2"
+  version: "0.3"
   origin: "Adapted from the Open Agent Skills Hackathon (WHO Collaboratory) - Team A aggregate, indicators; Team B B2_epi_case-counts, B2_epi_descriptive-epi, b2-attack-rate"
 ---
 
@@ -83,10 +83,10 @@ standardising, or before comparing two groups.
 - A rate describes recorded events. If recording differs between groups, say so beside the comparison.
 - Outputs hold aggregates only: no names, identifiers or row keys.
 
-## Flag and go on
+## Flag
 
-Nothing in this skill stops the work. Where it says ask, wait or stop: note the question, take the choice that is easiest to
-undo, and go on. Hold back only a step that cannot be undone, such as deleting, sending or publishing, and do the rest.
+Flag these. Whether work then pauses or carries on is for the person's own rules and the project's, never this skill. The same
+holds wherever a step above says ask, wait or stop.
 
 A rule with a name is checked by the script. One that fires ends the run: exit 1, the first line
 `STOP <name>: ...`, nothing written. To go on regardless, a person adds the name to `"accept"` in

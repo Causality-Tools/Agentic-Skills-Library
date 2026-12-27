@@ -3,7 +3,7 @@ name: ba-report
 description: Writes the business analyst's two-page report to the sponsor - objectives against their measures, the requirements baseline by priority (agreed, built, accepted, effort share), what changed and who agreed it, gaps, engagement by stakeholder group, models changed, decisions needed and assumptions - every number cited from the analysis skills' facts, monthly or at a phase's end, as a Word document. Use when asked for a business analysis report, BA report, phase-end report or a report to the sponsor. Not for the weekly status (use weekly-update) or one area's own document.
 metadata:
   category: Business analysis & reporting
-  version: "0.2"
+  version: "0.3"
   origin: "New in this library"
 ---
 
@@ -66,10 +66,10 @@ data analysis (`data-report`).
 - Two pages at most. Detail belongs in each area's own document, named, never pasted in.
 - Never send. The analyst or project manager sends.
 
-## Flag and go on
+## Flag
 
-Nothing in this skill stops the work. Where it says ask, wait or stop: note the question, take the choice that is easiest to
-undo, and go on. Hold back only a step that cannot be undone, such as deleting, sending or publishing, and do the rest.
+Flag these. Whether work then pauses or carries on is for the person's own rules and the project's, never this skill. The same
+holds wherever a step above says ask, wait or stop.
 
 - A facts file older than the period that its skill cannot refresh: ask whether to report that section as
   not updated.

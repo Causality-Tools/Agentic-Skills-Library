@@ -12,7 +12,7 @@ Each measure is a count, proportion, rate or ratio with its numerator, denominat
 Standardised rows weight each stratum's value by one shared make-up (direct standardisation): a gamma interval
 for rates, and for proportions the strata's Wilson limits combined by square-and-add.
 --check prints what each rule matches and writes nothing.
-Stop rules (SKILL.md, Flag and go on): rule-column-missing, denominator-under-30, groups-do-not-add-up, empty-stratum.
+Stop rules (SKILL.md, Flag): rule-column-missing, denominator-under-30, groups-do-not-add-up, empty-stratum.
 One that fires ends the run with its name on the first line, unless a person listed it under "accept" in the config.
 Writes summary.csv, measures.csv and commands.json (the arguments that made them).
 Exit 0 done, 1 stopped by a rule (nothing written), 2 could not run.
@@ -38,7 +38,7 @@ def confirmed(cfg):
 
 
 def stop_rule(rule, fired, what, cfg):
-    """A 'Flag and go on' rule of SKILL.md. Fired, it ends the run unless the config's "accept" list names it."""
+    """A 'Flag' rule of SKILL.md. Fired, it ends the run unless the config's "accept" list names it."""
     if fired and rule in (cfg.get("accept") or []):
         ACCEPTED.append(rule)
         print(f"accepted by a person in the config: {rule}: {what}")

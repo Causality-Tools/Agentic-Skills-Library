@@ -14,7 +14,7 @@
 Negative durations and unreadable dates are left out (duration_km.py lists them). Writes <out>/fit_compare.csv,
 fit_curve.csv, fit_sensitivity.csv and commands.json (the arguments that made them). --check fits and prints but writes nothing.
 --n-boot is the number of resamples behind the chosen family's limits, --seed their seed.
-Stop rules (SKILL.md, Flag and go on): no-family-fits, few-finished. One that fires ends the run with its name on the
+Stop rules (SKILL.md, Flag): no-family-fits, few-finished. One that fires ends the run with its name on the
 first line, unless a person listed it under "accept" in --config (that file holds nothing else).
 Exit 0 done, 1 stopped by a rule (nothing written), 2 could not run.
 """
@@ -31,7 +31,7 @@ STOPS, ACCEPTED = [], []                                             # stop rule
 
 
 def stop_rule(rule, fired, what, cfg):
-    """A 'Flag and go on' rule of SKILL.md. Fired, it ends the run unless the config's "accept" list names it."""
+    """A 'Flag' rule of SKILL.md. Fired, it ends the run unless the config's "accept" list names it."""
     if fired and rule in (cfg.get("accept") or []):
         ACCEPTED.append(rule)
         print(f"accepted by a person in the config: {rule}: {what}")

@@ -17,7 +17,7 @@ no placeholder is left; images exist and have alt text; nothing that looks like 
 
 --config (JSON, all optional): {"personal": [columns], "allow": [numbers that are settings, not findings],
 "sections": [headings], "max_rows": 500, "accept": [stop rules]}.
-Stop rules (SKILL.md, Flag and go on): check-failed, derived-figures (more than 5 listed as derived). One that fires puts
+Stop rules (SKILL.md, Flag): check-failed, derived-figures (more than 5 listed as derived). One that fires puts
 its name on the first line and ends in exit 1. Only derived-figures may be listed under "accept", by a person. With
 --out the check's own report, report_check.csv, is always written. Exit 0 pass, 1 stopped by a rule, 2 could not run.
 """
@@ -29,7 +29,7 @@ STOPS, ACCEPTED = [], []                                             # stop rule
 
 
 def stop_rule(rule, fired, what, cfg):
-    """A 'Flag and go on' rule of SKILL.md. Fired, it ends the run unless the config's "accept" list names it."""
+    """A 'Flag' rule of SKILL.md. Fired, it ends the run unless the config's "accept" list names it."""
     if fired and rule in (cfg.get("accept") or []):
         ACCEPTED.append(rule)
         print(f"accepted by a person in the config: {rule}: {what}")

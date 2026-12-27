@@ -50,7 +50,7 @@ metadata:
 | `## Steps` | Numbered. Look first, change second |
 | `## Outputs` | Exact files and their columns |
 | `## Rules` | What it must never do |
-| `## Flag and go on` | Conditions with numbers, not "if unsure" |
+| `## Flag` | Conditions with numbers, not "if unsure" |
 | `## Next` | The skill that usually follows |
 
 Plain words, short sentences, British spelling.

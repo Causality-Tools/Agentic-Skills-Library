@@ -3,7 +3,7 @@ name: reporting-lag
 description: Corrects recent counts that look low because records are still arriving - measures the lag between when something happened and when it was recorded, estimates how complete each recent day is, adjusts with intervals, and shows adjusted beside raw. Use when the latest days or weeks dip, when asked for a nowcast, whether a recent fall is real, how many records are still to come, or how complete recent data are. Not for building the series (use time-series), projecting future periods (use forecast), or time between two events of an item (use durations).
 metadata:
   category: Analyse
-  version: "0.2"
+  version: "0.3"
   origin: "Adapted from the Open Agent Skills Hackathon (WHO Collaboratory) - Team A nowcast-cases; Team B nowcasting"
 ---
 
@@ -83,10 +83,10 @@ All in `outputs/reporting-lag/`:
   cannot be seen, because its slow records have not arrived: in testing, a 70-day window that straddled a change
   passed both checks and still read 30% low. Ask whether recording changed; do not rely on the checks alone.
 
-## Flag and go on
+## Flag
 
-Nothing in this skill stops the work. Where it says ask, wait or stop: note the question, take the choice that is easiest to
-undo, and go on. Hold back only a step that cannot be undone, such as deleting, sending or publishing, and do the rest.
+Flag these. Whether work then pauses or carries on is for the person's own rules and the project's, never this skill. The same
+holds wherever a step above says ask, wait or stop.
 
 A rule with a name is checked by the script. One that fires ends the run: exit 1, the first line
 `STOP <name>: ...`, nothing written. To go on regardless, a person adds the name to `"accept"` in

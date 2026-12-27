@@ -3,7 +3,7 @@ name: story-delivery
 description: Takes an agreed backlog story from picked to built, checked, recorded and committed, then goes straight on to the next one until the agreed run of stories ends - proposing the run before building, a test for each acceptance criterion, quick checks as each story lands and the full checks once at the end. Use when picking up, building, verifying, committing or recording a backlog story, or proposing or planning the next run of agreed stories. Not for turning requirements into epics and stories (use backlog-shaping), and not for keeping documentation pages true (use software-workspace-wiki).
 metadata:
   category: Delivery
-  version: "0.3"
+  version: "0.4"
   origin: "Generalised from a project's own story skill (Causal Companion, companion-story)"
 ---
 
@@ -43,7 +43,7 @@ Not for: reading or summarising the backlog (`backlog`, or `wiki-backlog` where 
    that starts with the story, named files only. Run the project's privacy checks first. Never push.
 6. **Go on to the next story at once**, until the arc ends. No pause, report or check-in between stories. A
    question is asked in the running text with a recommendation, and work goes on from the recommendation. A story
-   that cannot go on is noted, and the next one that can is built. A new finding goes to the backlog as a proposal; it is not
+   that cannot go on without the owner is flagged. A new finding goes to the backlog as a proposal; it is not
    built.
 7. **At the arc's end, once**: run the full gate over everything built and fix what it finds; then anything slow
    or live (a look at the real app, a smoke test). Report what was built and its commits, what is owed, and the
@@ -62,13 +62,13 @@ Not for: reading or summarising the backlog (`backlog`, or `wiki-backlog` where 
 - The full gate runs once, at the end. Running it for every story spends the time the arc needs. In a long arc it also
   runs every few stories, as often as the project's Velocity page says (`build-velocity`).
 - When building in parallel, work in a separate working tree or on files nobody else is touching.
-- A job that runs past 30 minutes is ended and noted, never quietly started again, and the next work goes on.
+- A job that runs past 30 minutes is ended and noted, never quietly started again.
 - Done means the acceptance criteria hold and the checks pass. Say plainly what was not checked.
 
-## Flag and go on
+## Flag
 
-Nothing in this skill stops the work. Where it says ask, wait or stop: note the question, take the choice that is easiest to
-undo, and go on. Hold back only a step that cannot be undone, such as deleting, sending or publishing, and do the rest.
+Flag these. Whether work then pauses or carries on is for the person's own rules and the project's, never this skill. The same
+holds wherever a step above says ask, wait or stop.
 
 - An acceptance criterion cannot be tested, or two of them conflict.
 - The story needs a choice that no recorded decision covers.

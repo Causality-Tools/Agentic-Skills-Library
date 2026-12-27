@@ -3,7 +3,7 @@ name: publish-to-wiki
 description: Puts a finished report, its figures and its tables into the project's local wiki clone in that wiki's own conventions - GitHub wiki (flat pages, _Sidebar.md) or Azure DevOps wiki (folders, .order files) - with images beside the page, every relative link checked, no personal data, and a leak check before anything is staged. Commits only when asked and never pushes. Use when asked to publish, post, add or update a report, figure, table or results page on the wiki. Not for writing the report (use data-report) or clearing figures for release (use disclosure-check).
 metadata:
   category: Report & publish
-  version: "0.2"
+  version: "0.3"
   origin: "Adapted from the Open Agent Skills Hackathon (WHO Collaboratory) - Team B wiki-publisher"
 ---
 
@@ -87,10 +87,10 @@ In the wiki clone, staged and not committed: the page; its figures, in its own f
 - Images are files in the clone. Never link an image from another site or from your disk.
 - An unchecked report is published only with "Draft" in its status line.
 
-## Flag and go on
+## Flag
 
-Nothing in this skill stops the work. Where it says ask, wait or stop: note the question, take the choice that is easiest to
-undo, and go on. Hold back only a step that cannot be undone, such as deleting, sending or publishing, and do the rest.
+Flag these. Whether work then pauses or carries on is for the person's own rules and the project's, never this skill. The same
+holds wherever a step above says ask, wait or stop.
 
 `check_wiki.py` checks the rules with a name. One that fires ends the run: exit 1, the first line
 `STOP <name>: ...` (`logs/wiki_check.csv` is written all the same). Only `page-too-large` can be accepted:

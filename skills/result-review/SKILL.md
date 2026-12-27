@@ -3,7 +3,7 @@ name: result-review
 description: Reviews a finished result independently before it informs a decision or leaves the team - redoes each headline number by a crude second route, traces every number to its table and rows, checks the question, the denominator, the period, the assumptions and the uncertainty, runs through the usual failures, and gives a verdict of ready, ready with caveats or not ready for a named person to sign. Works on anyone's result and never fixes what it finds. Use when asked to review, sanity-check, QA, audit or sign off an analysis, report, dashboard or model, or when asked can we trust this number.
 metadata:
   category: Review & assure
-  version: "0.2"
+  version: "0.3"
   origin: "Adapted from the Open Agent Skills Hackathon (WHO Collaboratory) - Team B human-review-report, modeling-audit; Team A e2e-workflow-review"
 ---
 
@@ -98,10 +98,10 @@ All in `outputs/result-review/`.
 - A person signs. Claude drafts the review and never fills in the sign-off. Unsigned, it is a draft.
 - No personal data in the review: counts and row keys.
 
-## Flag and go on
+## Flag
 
-Nothing in this skill stops the work. Where it says ask, wait or stop: note the question, take the choice that is easiest to
-undo, and go on. Hold back only a step that cannot be undone, such as deleting, sending or publishing, and do the rest.
+Flag these. Whether work then pauses or carries on is for the person's own rules and the project's, never this skill. The same
+holds wherever a step above says ask, wait or stop.
 
 - The data or method behind a headline number cannot be had.
 - The crude route differs by more than the agreed margin and 30 minutes have not found why.

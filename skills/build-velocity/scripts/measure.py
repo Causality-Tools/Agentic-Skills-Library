@@ -16,7 +16,7 @@
             (default 20) are left out. Time when any tool ran counts once, however many ran together. The rest is Claude
             writing and thinking, or waiting for a person's yes. A command left running in the background counts only while waited for.
 Not measured: how busy the processors were, what each check found, whether a test was needed.
-Exit 0 done, whatever the pace; 2 could not run. A slip never fails a check and never stops a build.
+Exit 0 done, whatever the pace; 2 could not run.
 """
 import argparse, json, re, statistics, sys
 from datetime import datetime, timezone
@@ -99,7 +99,7 @@ def record(rows, page, left, found):
     print(f"{stands}: middle {m:.0f} minutes against a goal of {goal}, {over} of {len(timed)} stories over {limit}. About {hours:.0f} hours left, for {left} stories")
     run = [r[11] for r in old] + [stands]
     if run[-3:] == ["On goal"] * 3 and found == 0: print("three in a row on goal: suggest lowering it by a tenth in the next report")
-    if stands in BAD: print("find why, change one thing, write both in the last column, and go straight on to the next story")
+    if stands in BAD: print("find why, change one thing and write both in the last column")
     return 0
 
 

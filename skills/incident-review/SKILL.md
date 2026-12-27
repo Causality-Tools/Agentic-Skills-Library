@@ -3,7 +3,7 @@ name: incident-review
 description: Writes a no-blame review of one incident - a timeline from logs, alerts and chat with each entry's source and time zone made consistent, impact measured from data (who, how many, how long), times to detect, respond and mitigate, causes found by asking how the system let it happen, and actions each with an owning role and date. Use when asked for a post-incident review, postmortem, incident report, outage write-up or root cause analysis. Not for times across many incidents (use durations), sorting tickets (use support-triage) or recording a decision (use decision-record).
 metadata:
   category: Operate & support
-  version: "0.2"
+  version: "0.3"
   origin: "New in this library"
 ---
 
@@ -92,10 +92,10 @@ All in `operations/incidents/<id>/`; the roster and names files in `private/`.
 - No personal data in the review: no account id, email, address or message text about a person; counts only.
 - An approver whose name is a test or stand-in is never recorded as a person's yes. Roles are not checked.
 
-## Flag and go on
+## Flag
 
-Nothing in this skill stops the work. Where it says ask, wait or stop: note the question, take the choice that is easiest to
-undo, and go on. Hold back only a step that cannot be undone, such as deleting, sending or publishing, and do the rest.
+Flag these. Whether work then pauses or carries on is for the person's own rules and the project's, never this skill. The same
+holds wherever a step above says ask, wait or stop.
 
 - A source's time zone is not stated anywhere, or 2 system records (not chat) differ by more than 2 minutes for
   the same event.

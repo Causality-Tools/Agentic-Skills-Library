@@ -12,7 +12,7 @@ Run: python scripts/build_series.py --in data/ready/<table>.csv --out outputs/ti
 (still filling) and stays out of the fit and the average. --hold-back gives a number of latest periods instead.
 Settings may come from --config (same names, underscores); a flag given on the command line wins.
 --check prints the counts and writes nothing.
-Stop rules (SKILL.md, Flag and go on): date-missing, not-iso-date, dated-after-extract, groups-do-not-add-up, and for the
+Stop rules (SKILL.md, Flag): date-missing, not-iso-date, dated-after-extract, groups-do-not-add-up, and for the
 growth of the total: growth-window-thin, trend-bends, counts-jump. One that fires ends the run with its name on the
 first line, unless a person listed it under "accept" in the config.
 Writes series.csv, growth.csv, method.json and commands.json (the arguments that made them).
@@ -31,7 +31,7 @@ STOPS, ACCEPTED = [], []                                             # stop rule
 
 
 def stop_rule(rule, fired, what, cfg):
-    """A 'Flag and go on' rule of SKILL.md. Fired, it ends the run unless the config's "accept" list names it."""
+    """A 'Flag' rule of SKILL.md. Fired, it ends the run unless the config's "accept" list names it."""
     if fired and rule in (cfg.get("accept") or []):
         ACCEPTED.append(rule)
         print(f"accepted by a person in the config: {rule}: {what}")

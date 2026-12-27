@@ -3,7 +3,7 @@ name: clean-values
 description: Tidies non-date values by rules a person confirmed - placeholders for missing, whitespace and case, category synonyms and typos through a confirmed table, units and currency symbols inside numbers, decimal commas, identifier formats - and fills a blank only from agreeing rows of the same entity, marked. Writes a __clean column beside each original and logs every change. Use when categories have several spellings, numbers will not parse, or N/A stands in for blanks. Not for dates (use clean-dates), places (use clean-locations), repeated rows (use find-duplicates) or estimating missing values.
 metadata:
   category: Clean
-  version: "0.2"
+  version: "0.3"
   origin: "Adapted from the Open Agent Skills Hackathon (WHO Collaboratory) - Team B dq-data-clean; Team A missing-value-imputation, schema-standardization"
 ---
 
@@ -81,10 +81,10 @@ estimates a missing value.
 - Do not fill columns that may properly differ between rows of one entity (status, amounts, dates).
 - Never set `"confirmed": true` on your own judgement: only the person's edit, or their yes recorded in their words.
 
-## Flag and go on
+## Flag
 
-Nothing in this skill stops the work. Where it says ask, wait or stop: note the question, take the choice that is easiest to
-undo, and go on. Hold back only a step that cannot be undone, such as deleting, sending or publishing, and do the rest.
+Flag these. Whether work then pauses or carries on is for the person's own rules and the project's, never this skill. The same
+holds wherever a step above says ask, wait or stop.
 
 For the first three the script prints `LIMIT`, exits 1 and, in a real run, writes no table.
 

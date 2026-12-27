@@ -19,7 +19,7 @@ Matches of personal data are reported as counts and line numbers only, never as 
 --config (JSON, all optional): {"kind": "github|azure", "personal": [column names],
   "wordlist": "private/<file with one value per line>", "allow_domains": ["example.com"], "accept": [stop rules]}
 The word list is looked for from the folder the command is run in, then from the project the config sits in.
-Stop rules (SKILL.md, Flag and go on): leak, check-failed, page-too-large. One that fires puts its name on the first line
+Stop rules (SKILL.md, Flag): leak, check-failed, page-too-large. One that fires puts its name on the first line
 and ends in exit 1. Only page-too-large may be listed under "accept", by a person. The check's own report is always written.
 Exit 0 pass, 1 stopped by a rule, 2 could not run.
 """
@@ -39,7 +39,7 @@ STOPS, ACCEPTED = [], []                                             # stop rule
 
 
 def stop_rule(rule, fired, what, cfg):
-    """A 'Flag and go on' rule of SKILL.md. Fired, it ends the run unless the config's "accept" list names it."""
+    """A 'Flag' rule of SKILL.md. Fired, it ends the run unless the config's "accept" list names it."""
     if fired and rule in (cfg.get("accept") or []):
         ACCEPTED.append(rule)
         print(f"accepted by a person in the config: {rule}: {what}")

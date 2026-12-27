@@ -11,7 +11,7 @@
            so that what the two groups share is not counted twice.
 
 Percentile intervals. Writes <out>/bootstrap.csv and commands.json (the arguments that made it). --check prints and writes nothing.
-Stop rules (SKILL.md, Flag and go on): under-30-units, resamples-without-value. One that fires ends the run with its name
+Stop rules (SKILL.md, Flag): under-30-units, resamples-without-value. One that fires ends the run with its name
 on the first line, unless a person listed it under "accept" in --config (only that key is read here).
 Exit 0 done, 1 stopped by a rule (nothing written), 2 could not run (under 10 units among them).
 """
@@ -34,7 +34,7 @@ STOPS, ACCEPTED = [], []                                             # stop rule
 
 
 def stop_rule(rule, fired, what, cfg):
-    """A 'Flag and go on' rule of SKILL.md. Fired, it ends the run unless the config's "accept" list names it."""
+    """A 'Flag' rule of SKILL.md. Fired, it ends the run unless the config's "accept" list names it."""
     if fired and rule in (cfg.get("accept") or []):
         ACCEPTED.append(rule)
         print(f"accepted by a person in the config: {rule}: {what}")

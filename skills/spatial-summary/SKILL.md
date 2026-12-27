@@ -3,7 +3,7 @@ name: spatial-summary
 description: Summarises records by area or grid cell - assigns points to boundary areas and to a regular grid, counts cells that add up to their area, gives rates per population and per square km with intervals, flags small numbers, and writes a map-ready table and GeoJSON. Use when asked for counts or rates by region, district or site, a table ready for mapping, where records concentrate, or a grid or hexagon summary. Not for checking or repairing coordinates and place names (use clean-locations) or deciding what is safe to publish (use disclosure-check).
 metadata:
   category: Analyse
-  version: "0.2"
+  version: "0.3"
   origin: "Adapted from the Open Agent Skills Hackathon (WHO Collaboratory) - Team A spatial-counts; area and hexagon aggregation from a demonstration dashboard"
 ---
 
@@ -90,10 +90,10 @@ In `outputs/spatial-summary/`:
 - A rate uses the population at risk in that area. Events that happen where people work or visit, set against
   where people live, mislead: say which population was used.
 
-## Flag and go on
+## Flag
 
-Nothing in this skill stops the work. Where it says ask, wait or stop: note the question, take the choice that is easiest to
-undo, and go on. Hold back only a step that cannot be undone, such as deleting, sending or publishing, and do the rest.
+Flag these. Whether work then pauses or carries on is for the person's own rules and the project's, never this skill. The same
+holds wherever a step above says ask, wait or stop.
 
 A rule with a name is checked by the script. One that fires ends the run: exit 1, the first line
 `STOP <name>: ...`, nothing written. To go on regardless, a person adds the name to `"accept"` in

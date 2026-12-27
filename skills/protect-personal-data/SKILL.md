@@ -3,7 +3,7 @@ name: protect-personal-data
 description: Makes a table about people safer to analyse or hand on - classifies every column as a direct identifier, indirect identifier, sensitive, free text or safe, then drops, pseudonymises with a keyed hash, generalises or keeps each one, keeps the key in private/, and scans every output file for values that should be gone and for email and phone shapes. Use when asked to anonymise, pseudonymise, de-identify, redact or mask data, or before row-level data about people leaves the team. Not for small counts in published tables (use disclosure-check) or for invented data (use synthetic-data).
 metadata:
   category: Protect privacy
-  version: "0.2"
+  version: "0.3"
   origin: "Adapted from the Open Agent Skills Hackathon (WHO Collaboratory) - Team A data-anonymisation, Team B pii-redaction"
 ---
 
@@ -91,10 +91,10 @@ Answers: **what in this table could identify a person, what was done about each 
   found again. Say so wherever the table goes.
 - `_row` links back to the raw table. Drop it before a table leaves the team.
 
-## Flag and go on
+## Flag
 
-Nothing in this skill stops the work. Where it says ask, wait or stop: note the question, take the choice that is easiest to
-undo, and go on. Hold back only a step that cannot be undone, such as deleting, sending or publishing, and do the rest.
+Flag these. Whether work then pauses or carries on is for the person's own rules and the project's, never this skill. The same
+holds wherever a step above says ask, wait or stop.
 
 - A column cannot be classified, or a `safe` column turns out to hold names, numbers or notes.
 - More than 5% of rows sit in groups smaller than `k` (default 5) on the indirect identifiers left: generalise

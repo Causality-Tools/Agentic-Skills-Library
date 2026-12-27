@@ -3,7 +3,7 @@ name: build-velocity
 description: Makes building with Claude quicker and steadier without lowering the standard - measures where the hours go, sizes checks to the change, stops tests growing without need, takes out wasted work, trims Claude's own time, then tracks the pace against a goal every few stories and acts on slips. Use when stories take very different times, the computer is flat out for no clear reason, every change runs every test, a build falls behind, or to set or check a velocity goal. Not for building a story (use story-delivery) or finding why one pipeline run failed (use pipeline-failure).
 metadata:
   category: Delivery
-  version: "0.3"
+  version: "0.4"
   origin: "New in this library"
 ---
 
@@ -23,7 +23,7 @@ Not for: building a story (`story-delivery`); one red or flaky pipeline (`pipeli
 
 - The repository's history, and the commands that check it. Claude Code's saved sessions for it, if there are any.
 - What could really hurt somebody if it broke: money, safety, privacy, lost data. The owner says. It keeps its full tests.
-- The owner's yes only to delete a test or a check. The build goes on meanwhile, with the test still there.
+- The owner's yes only to delete a test or a check.
 
 ## Steps
 
@@ -59,14 +59,14 @@ Not for: building a story (`story-delivery`); one red or flaky pipeline (`pipeli
 6. **Trim Claude's own half.** Try one effort level lower for routine stories. Keep a story to one sitting. Start a fresh
    session from a short written handover, rather than carry a long one on. Keep the project's rules short.
 7. **Make the rules hold by themselves.** A rule in a page is usually followed, not always. So the check command itself
-   runs the full check at the fifth story, and ends it with step 8. It never holds up the next story.
+   runs the full check at the fifth story, and ends it with step 8.
 8. **Track it against a goal.** Copy `assets/Velocity.md` to the project's wiki or docs. The owner sets the goal and the limit,
-   from step 1's figures. The build never waits for a row, a goal or an answer. After every full check, add `--record <page> --left <stories to build> --found <faults that only
+   from step 1's figures. After every full check, add `--record <page> --left <stories to build> --found <faults that only
    the full check found>` to the first command. It writes one row, with the hours left and how far they have slipped.
    - **On goal:** go on. After three in a row, suggest lowering it by a tenth in the next report.
    - **Improving:** go on, and change nothing else yet.
-   - **Slipping:** look at the slowest story, change one thing, write why in the last column, and go straight on to the next story.
-   - **Check too small:** the pace was bought with faults. Move what missed them into the small check, and go on.
+   - **Slipping:** look at the slowest story, change one thing, and write why in the last column.
+   - **Check too small:** the pace was bought with faults. Move what missed them into the small check.
 9. **Change one thing at a time,** and give it five stories. Checks first, then Claude's settings, or nobody can tell which
    one helped. Undo what did not.
 10. **Run several Claudes last**, once the times hold: two, in parts of the code that do not meet.
@@ -82,18 +82,18 @@ Not for: building a story (`story-delivery`); one red or flaky pipeline (`pipeli
 - Never make the pace look better by weakening a test, skipping one that fails, cutting stories smaller, or leaving work
   out of the count. Pace is always read beside the faults found late.
 - Only the owner sets or moves the goal. One slow row is a question, and two running are a fault in how we work.
-- Never delete a test on Claude's word alone. List it for the owner, with the test that already covers it, and go on.
+- Never delete a test on Claude's word alone. List it for the owner, with the test that already covers it.
 - A test that passes only sometimes is a bug. Mend it. Running it again is not mending it.
 - Say which figures were measured, which are estimates, and which came from somebody else's project.
 - Sessions hold private text: the script prints totals only, and nothing from a session is copied out.
 - What is learned goes in the project's own notes. This skill changes only through its library.
 
-## Flag and go on
+## Flag
 
-Nothing in this skill stops the work. Where it says ask, wait or stop: note the question, take the choice that is easiest to
-undo, and go on. Hold back only a step that cannot be undone, such as deleting, sending or publishing, and do the rest.
+Flag these. Whether work then pauses or carries on is for the person's own rules and the project's, never this skill. The same
+holds wherever a step above says ask, wait or stop.
 
-- Slipping, however many times running: the cause and the change go in the row, and building goes on in the same turn.
+- Slipping twice running, with the cause and the change.
 - The full check finds two or more faults in five stories that the small one missed. The small check is too small.
 - Fewer than 10 stories can be timed. Say so, and give no trend.
 - A change would leave out a check that a law, a contract or a customer asks for: keep that check.

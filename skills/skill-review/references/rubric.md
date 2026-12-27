@@ -42,7 +42,7 @@ values, or mark its own work approved.
 - Nothing rests on one dataset: no fixed column names without a mapping step, no place names, sheet
   names, dates or thresholds left over from where the skill was first built.
 - Decisions the agent must make have a rule ("identifiers are text"), not "use judgement".
-- "Flag and go on" has conditions with numbers. The check notes a section with none.
+- "Flag" has conditions with numbers. The check notes a section with none.
 - The last step says what to tell the person.
 
 Weak: essays in place of steps; a script that is named and missing; a step that cannot be done without

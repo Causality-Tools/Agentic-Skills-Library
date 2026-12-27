@@ -3,7 +3,7 @@ name: risk-register
 description: Keeps a project's register of risks, issues, assumptions and dependencies - each risk worded as cause, event and effect, owned by a named role, rated on a scale a person agreed, with dated, owned mitigations, a review date and a status - recording why every score changed, closing risks without deleting them, and flagging overdue reviews, missing owners or mitigations and unexplained scores. Use when asked to add, update, review, score or tidy risks, a RAID log or a risk register. Not for one choice (use decision-record) or a personal data assessment (use privacy-impact).
 metadata:
   category: Governance & risk
-  version: "0.2"
+  version: "0.3"
   origin: "New in this library"
 ---
 
@@ -88,10 +88,10 @@ whose map a stakeholder risk cites).
 - The register stays in the project. Replies give ids, roles and counts. A person's name appears only where
   their yes is recorded: the scale's confirmation and the note's acceptance.
 
-## Flag and go on
+## Flag
 
-Nothing in this skill stops the work. Where it says ask, wait or stop: note the question, take the choice that is easiest to
-undo, and go on. Hold back only a step that cannot be undone, such as deleting, sending or publishing, and do the rest.
+Flag these. Whether work then pauses or carries on is for the person's own rules and the project's, never this skill. The same
+holds wherever a step above says ask, wait or stop.
 
 - No scale is confirmed: the script stops with `STOP scale-unconfirmed` (or `STOP stand-in-confirmer` when the
   confirmer's name is a test or stand-in). Propose one, or ask the real confirmer.

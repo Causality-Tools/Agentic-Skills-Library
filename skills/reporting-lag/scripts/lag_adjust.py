@@ -11,7 +11,7 @@ from event days old enough to have shown that lag. Adjusted = observed / complet
 resampling the records (uncertainty in completeness) plus a gamma-Poisson draw for the records still to come.
 The back-test replays earlier cut-off dates, where the final counts are now known.
 --check prints the counts and writes nothing.
-Stop rules (SKILL.md, Flag and go on): recorded-before-happened, lag-pattern-drift, backtest-off, late-arrivals.
+Stop rules (SKILL.md, Flag): recorded-before-happened, lag-pattern-drift, backtest-off, late-arrivals.
 One that fires ends the run with its name on the first line, unless a person listed it under "accept" in the config.
 Writes adjusted.csv, completeness.csv, backtest.csv, method.json, adjusted_periods.csv with --period, and commands.json
 (the arguments that made them). Exit 0 done, 1 stopped by a rule (nothing written), 2 could not run.
@@ -28,7 +28,7 @@ STOPS, ACCEPTED = [], []                                             # stop rule
 
 
 def stop_rule(rule, fired, what, cfg):
-    """A 'Flag and go on' rule of SKILL.md. Fired, it ends the run unless the config's "accept" list names it."""
+    """A 'Flag' rule of SKILL.md. Fired, it ends the run unless the config's "accept" list names it."""
     if fired and rule in (cfg.get("accept") or []):
         ACCEPTED.append(rule)
         print(f"accepted by a person in the config: {rule}: {what}")

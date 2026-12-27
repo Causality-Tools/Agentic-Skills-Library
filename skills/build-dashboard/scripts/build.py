@@ -19,7 +19,7 @@ An address that only appears as text (a source citation) is allowed and counted.
 
 --config (JSON, all optional): {"personal": [column names], "allow_links": false, "max_cells": 20000, "name": "dashboard",
 "accept": [stop rules]}
-Stop rules (SKILL.md, Flag and go on): build-refused (any refusal above), small-cells (more than 20% of cells below the
+Stop rules (SKILL.md, Flag): build-refused (any refusal above), small-cells (more than 20% of cells below the
 minimum count), file-too-large (over 5 MB). One that fires puts its name on the first line and nothing is written. The
 last two may be listed under "accept", by a person; a refusal never.
 --check runs every test and writes nothing. Exit 0 built, 1 stopped by a rule, 2 could not run. Same inputs, same file.
@@ -62,7 +62,7 @@ STOPS, ACCEPTED = [], []                                             # stop rule
 
 
 def stop_rule(rule, fired, what, cfg):
-    """A 'Flag and go on' rule of SKILL.md. Fired, it ends the run unless the config's "accept" list names it."""
+    """A 'Flag' rule of SKILL.md. Fired, it ends the run unless the config's "accept" list names it."""
     if fired and rule in (cfg.get("accept") or []):
         ACCEPTED.append(rule)
         print(f"accepted by a person in the config: {rule}: {what}")

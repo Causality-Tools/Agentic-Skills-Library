@@ -13,7 +13,7 @@ def categories():
 
 
 CATEGORIES = categories()
-SECTIONS = ["## When to use", "## Needs", "## Steps", "## Outputs", "## Rules", "## Flag and go on", "## Next"]
+SECTIONS = ["## When to use", "## Needs", "## Steps", "## Outputs", "## Rules", "## Flag", "## Next"]
 # Field words from the sources that a general-purpose skill must not carry (origin lines are exempt).
 FIELD = r"\b(outbreak|epidemi\w*|linelist|line list|pathogen|infect\w*|vaccin\w*|sitrep|case fatality|cfr|serosurvey|incubation|go\.data|hackathon|scenario [ab])\b"
 ID = re.compile(r"^[a-z0-9][a-z0-9-]{0,62}$")

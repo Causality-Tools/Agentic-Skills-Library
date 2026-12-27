@@ -3,7 +3,7 @@ name: skill-author
 description: Writes a new agent skill, or reshapes an existing one, to the house rules - interviews first about the task, what a good result looks like and how it would be asked for, settles the name and description before the body, fills the bundled SKILL.md template, bundles a script only where a step must run the same way every time, and tests the skill on invented data. Use when asked to create, draft, write, convert, generalise or tidy a skill, or to turn a repeated task into one. Not for grading or testing skills that exist (use skill-review).
 metadata:
   category: Authoring skills
-  version: "0.2"
+  version: "0.3"
   origin: "Adapted from the Open Agent Skills Hackathon (WHO Collaboratory) - Team A skill-template, Team B skill-template"
 ---
 
@@ -83,10 +83,10 @@ When reshaping, the original skill is left where it was until the person removes
 - A skill never marks its own work approved, and never installs anything without asking.
 - When reshaping, keep what was good: reuse sound text and code, and credit the source in `origin`.
 
-## Flag and go on
+## Flag
 
-Nothing in this skill stops the work. Where it says ask, wait or stop: note the question, take the choice that is easiest to
-undo, and go on. Hold back only a step that cannot be undone, such as deleting, sending or publishing, and do the rest.
+Flag these. Whether work then pauses or carries on is for the person's own rules and the project's, never this skill. The same
+holds wherever a step above says ask, wait or stop.
 
 - The interview, or the brief standing in for it, leaves (a), (b) or (d) unanswered.
 - The description cannot be made to land every test request after 3 rewrites: the job is probably

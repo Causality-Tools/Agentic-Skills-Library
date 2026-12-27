@@ -88,4 +88,4 @@ can overlap when the difference is clear.
 | `level` | 0.95 | The level of every interval |
 | `small` | `{"numerator": 5, "denominator": 30}` | Below either, a row is flagged `small` |
 | `missing_label` | `(missing)` | The group name given to rows whose grouping value is blank |
-| `accept` | none | The stop rules a person accepted (SKILL.md, Flag and go on) |
+| `accept` | none | The stop rules a person accepted (SKILL.md, Flag) |
