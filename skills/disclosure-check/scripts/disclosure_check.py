@@ -15,7 +15,7 @@ min_range wide (default min_count), or nothing is written.
 --check prints the counts and writes nothing. Without it the config must hold "confirmed": true; the run writes
 <table>.published.csv, <table>.disclosure.csv (status and range per cell, no withheld value) and
 <table>.disclosure.json (rules and proof), and commands.json (the arguments that made them).
-Stop rules (SKILL.md, Stop and ask): cannot-be-made-safe, over-quarter-withheld, small-total. One that fires ends the run
+Stop rules (SKILL.md, Flag and go on): cannot-be-made-safe, over-quarter-withheld, small-total. One that fires ends the run
 with its name on the first line, unless a person listed it under "accept" in the config. cannot-be-made-safe is never
 accepted: nothing unsafe is written. Exit 0 done, 1 stopped by a rule (nothing written), 2 could not run.
 """
@@ -48,7 +48,7 @@ STOPS, ACCEPTED = [], []                                             # stop rule
 
 
 def stop_rule(rule, fired, what, cfg):
-    """A 'Stop and ask' rule of SKILL.md. Fired, it ends the run unless the config's "accept" list names it."""
+    """A 'Flag and go on' rule of SKILL.md. Fired, it ends the run unless the config's "accept" list names it."""
     if fired and rule in (cfg.get("accept") or []):
         ACCEPTED.append(rule)
         print(f"accepted by a person in the config: {rule}: {what}")

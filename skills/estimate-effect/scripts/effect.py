@@ -15,7 +15,7 @@ Periods are blocks of period_days counted from the change date, so no block stra
 "serial_correlation_lags" in the plan (0 if absent) widens the before_after and diff_in_diff intervals for periods that
 carry over into the next: the variance takes in the covariance of periods up to that many apart (Newey-West weights)
 and is never smaller than the plain one. It is part of the plan: set it before the plan is confirmed, not after.
-Stop rules (SKILL.md, Stop and ask): too-few-periods, under-5-a-period, before-check-failed, serial-correlation,
+Stop rules (SKILL.md, Flag and go on): too-few-periods, under-5-a-period, before-check-failed, serial-correlation,
 designs-disagree. One that fires ends the run with its name on the first line, unless a person listed it under "accept"
 in the plan. Writes effect.csv, periods.csv, checks.csv and commands.json (the arguments that made them).
 Exit 0 done, 1 stopped by a rule (nothing written), 2 could not run.
@@ -42,7 +42,7 @@ def confirmed(cfg):
 
 
 def stop_rule(rule, fired, what, cfg):
-    """A 'Stop and ask' rule of SKILL.md. Fired, it ends the run unless the config's "accept" list names it."""
+    """A 'Flag and go on' rule of SKILL.md. Fired, it ends the run unless the config's "accept" list names it."""
     if fired and rule in (cfg.get("accept") or []):
         ACCEPTED.append(rule)
         print(f"accepted by a person in the config: {rule}: {what}")

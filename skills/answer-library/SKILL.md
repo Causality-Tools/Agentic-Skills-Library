@@ -3,7 +3,7 @@ name: answer-library
 description: Keeps the approved library of reusable bid answers and proof - wording, case studies, credentials, policies, figures - one file per item with source, owner, approver, review date and status. Adds an item only with a source and a named approver, marks items past review as expired, never deleting them, finds items that fit a question, and harvests items from a finished, approved bid. Use when asked to add to, update, check, search or tidy the answer or evidence library, or what proof backs a claim. Not for drafting a bid's answers (use rfp-answer) or a customer story (use case-study).
 metadata:
   category: Bids & proposals
-  version: "0.1"
+  version: "0.2"
   origin: "New in this library"
 ---
 
@@ -82,7 +82,10 @@ fix). Claims for public pages have their own register.
 - An expired, draft or withdrawn item is never offered as proof.
 - The library is confidential. Replies give ids and counts, not people's names.
 
-## Stop and ask
+## Flag and go on
+
+Nothing in this skill stops the work. Where it says ask, wait or stop: note the question, take the choice that is easiest to
+undo, and go on. Hold back only a step that cannot be undone, such as deleting, sending or publishing, and do the rest.
 
 - More than 20% of approved items are past their review date: tell the owner before a bid relies on the library.
 - 2 items give different figures for the same claim.

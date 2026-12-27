@@ -3,7 +3,7 @@ name: decision-record
 description: Records one decision in the project's decision log, in the form the log already uses - the context, the decision in a sentence, the reason, what was considered and turned down, what it amends or replaces, how firmly it is held and what would reopen it, the date and who decided - proposing the wording on screen first and never rewriting an old decision. Use when asked to record, log, note or write down a decision, to write an ADR, or when someone says "we decided". Not for other wiki changes, or a decisions page for a wiki not yet made (use the workspace's wiki skill).
 metadata:
   category: Docs & diagrams
-  version: "0.1"
+  version: "0.2"
   origin: "New in this library"
 ---
 
@@ -87,7 +87,10 @@ the decisions and actions of one meeting (`meeting-follow-up`).
 - One entry per decision, in the log's own form. Never a second form beside the first.
 - Nothing private in a public log: no client, person, host address, price or key.
 
-## Stop and ask
+## Flag and go on
+
+Nothing in this skill stops the work. Where it says ask, wait or stop: note the question, take the choice that is easiest to
+undo, and go on. Hold back only a step that cannot be undone, such as deleting, sending or publishing, and do the rest.
 
 - 2 or more decisions are tangled in one request: propose the split.
 - The new decision contradicts 1 or more entries that it was not said to replace.

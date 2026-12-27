@@ -14,7 +14,7 @@ The chance comes from the time-to-outcome of items that ended in it, estimated o
 to have shown each duration. The adjusted interval resamples items and re-estimates that timing each time.
 --as-of replays an earlier date: later starts are dropped and later endings are treated as still open.
 --check prints the counts and writes nothing.
-Stop rules (SKILL.md, Stop and ask): ends-before-start, half-recorded-endings, too-early, slow-outcomes,
+Stop rules (SKILL.md, Flag and go on): ends-before-start, half-recorded-endings, too-early, slow-outcomes,
 groups-differ-in-timing, follow-up-lost. One that fires ends the run with its name on the first line, unless a person
 listed it under "accept" in the config. Writes outcome_rates.csv, timing.csv, method.json and commands.json (the
 arguments that made them). Exit 0 done, 1 stopped by a rule (nothing written), 2 could not run.
@@ -31,7 +31,7 @@ STOPS, ACCEPTED = [], []                                             # stop rule
 
 
 def stop_rule(rule, fired, what, cfg):
-    """A 'Stop and ask' rule of SKILL.md. Fired, it ends the run unless the config's "accept" list names it."""
+    """A 'Flag and go on' rule of SKILL.md. Fired, it ends the run unless the config's "accept" list names it."""
     if fired and rule in (cfg.get("accept") or []):
         ACCEPTED.append(rule)
         print(f"accepted by a person in the config: {rule}: {what}")

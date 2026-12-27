@@ -3,7 +3,7 @@ name: schema-map
 description: Agrees a target schema and data dictionary for any tables (names, types, units, allowed values, required, personal), drafts the mapping from source columns, and once a person confirms applies it into new tables, reporting every unmapped or unexpected column. Use when column names are cryptic or inconsistent, when files from different sources must share one layout, or when a data dictionary must be written or applied. Not for changing values (use clean-values or clean-dates), keys and links (use data-model), or testing data against the dictionary (use data-validate).
 metadata:
   category: Structure & model
-  version: "0.1"
+  version: "0.2"
   origin: "Adapted from the Open Agent Skills Hackathon (WHO Collaboratory) - Team A schema-standardization, Team B data-mapping-configs"
 ---
 
@@ -85,7 +85,10 @@ Not for: tidying or converting values (`clean-values`, `clean-dates`, `clean-loc
 - Never print or store values from personal columns. Configs and reports hold column names and counts only.
 - Never set `"confirmed": true` on your own judgement: only the person's edit, or their yes recorded in their words.
 
-## Stop and ask
+## Flag and go on
+
+Nothing in this skill stops the work. Where it says ask, wait or stop: note the question, take the choice that is easiest to
+undo, and go on. Hold back only a step that cannot be undone, such as deleting, sending or publishing, and do the rest.
 
 - The check prints any blocker.
 - A mapped column has `fit_pct` below 50.

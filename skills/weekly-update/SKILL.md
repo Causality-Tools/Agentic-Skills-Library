@@ -3,7 +3,7 @@ name: weekly-update
 description: Writes the week's one-page report to a client - overall status beside last week's, each workstream's owner and the fact behind its status, outcomes and who delivered them, next week, every open client request and where it stands, decisions needed with a recommendation, risks, thanks, milestones - numbers counted from the running log and merged code, as a Word document for the project manager to send. Use when asked for a weekly update, status report, highlight report or progress report. Not for one meeting (use meeting-follow-up) or the analyst's report to the sponsor (use ba-report).
 metadata:
   category: Business analysis & reporting
-  version: "0.1"
+  version: "0.2"
   origin: "New in this library"
 ---
 
@@ -44,7 +44,7 @@ on objectives, requirements and engagement (`ba-report`); an incident (`incident
 6. **Check and build with `plain-report`**: the fact check with `--sources sources.csv facts.csv
    <other facts> --log project/log --people project/people.csv`, the style check against this skill's
    template, the Word document, a look at page 1. Both checks at 0 blockers.
-7. **Hand over and stop**: the `.docx`, a covering email of three lines at most naming the one thing that
+7. **Hand over**: the `.docx`, a covering email of three lines at most naming the one thing that
    needs the reader, and what was not checked. The project manager sends it.
 
 ## Outputs
@@ -66,7 +66,10 @@ on objectives, requirements and engagement (`ba-report`); an incident (`incident
 - The same sections in the same order every week, as the template has them.
 - Never send. The project manager sends.
 
-## Stop and ask
+## Flag and go on
+
+Nothing in this skill stops the work. Where it says ask, wait or stop: note the question, take the choice that is easiest to
+undo, and go on. Hold back only a step that cannot be undone, such as deleting, sending or publishing, and do the rest.
 
 - Any log blocker: put the log right with the project manager before drafting.
 - A workstream with no named owner: ask who owns it.

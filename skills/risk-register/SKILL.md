@@ -3,7 +3,7 @@ name: risk-register
 description: Keeps a project's register of risks, issues, assumptions and dependencies - each risk worded as cause, event and effect, owned by a named role, rated on a scale a person agreed, with dated, owned mitigations, a review date and a status - recording why every score changed, closing risks without deleting them, and flagging overdue reviews, missing owners or mitigations and unexplained scores. Use when asked to add, update, review, score or tidy risks, a RAID log or a risk register. Not for one choice (use decision-record) or a personal data assessment (use privacy-impact).
 metadata:
   category: Governance & risk
-  version: "0.1"
+  version: "0.2"
   origin: "New in this library"
 ---
 
@@ -62,7 +62,7 @@ whose map a stakeholder risk cites).
    draft that lists each one with who must act. Its acceptance is written only from the owner's own words,
    with their name, role and the date (ask for the name if only a role is given). On a first review, "since
    the last review" means since the register began, and the note says so.
-8. **Reply and stop**: what changed by id, what waits for whom. Never send the register or the note on.
+8. **Reply**: what changed by id, what waits for whom. Never send the register or the note on.
 
 ## Outputs
 
@@ -88,7 +88,10 @@ whose map a stakeholder risk cites).
 - The register stays in the project. Replies give ids, roles and counts. A person's name appears only where
   their yes is recorded: the scale's confirmation and the note's acceptance.
 
-## Stop and ask
+## Flag and go on
+
+Nothing in this skill stops the work. Where it says ask, wait or stop: note the question, take the choice that is easiest to
+undo, and go on. Hold back only a step that cannot be undone, such as deleting, sending or publishing, and do the rest.
 
 - No scale is confirmed: the script stops with `STOP scale-unconfirmed` (or `STOP stand-in-confirmer` when the
   confirmer's name is a test or stand-in). Propose one, or ask the real confirmer.

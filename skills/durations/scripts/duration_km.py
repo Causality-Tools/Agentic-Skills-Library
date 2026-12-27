@@ -11,7 +11,7 @@ Reads only the columns named, plus _row if the table has it.
 Writes <out>/duration_summary.csv, km_curve.csv, duration_audit.csv, and brings this skill's open rows for this
 table in the issues log up to date: other skills' rows, and rows a person answered, are left as they are, and writes
 commands.json (the arguments that made the files). --check prints the audit and writes nothing.
-Stop rules (SKILL.md, Stop and ask): end-before-start, unreadable-dates, dates-after-extract, zero-durations,
+Stop rules (SKILL.md, Flag and go on): end-before-start, unreadable-dates, dates-after-extract, zero-durations,
 never-finishing, few-finished. One that fires ends the run with its name on the first line, unless a person listed it
 under "accept" in --config (that file holds nothing else). Exit 0 done, 1 stopped by a rule (nothing written), 2 could not run.
 """
@@ -28,7 +28,7 @@ STOPS, ACCEPTED = [], []                                             # stop rule
 
 
 def stop_rule(rule, fired, what, cfg):
-    """A 'Stop and ask' rule of SKILL.md. Fired, it ends the run unless the config's "accept" list names it."""
+    """A 'Flag and go on' rule of SKILL.md. Fired, it ends the run unless the config's "accept" list names it."""
     if fired and rule in (cfg.get("accept") or []):
         ACCEPTED.append(rule)
         print(f"accepted by a person in the config: {rule}: {what}")

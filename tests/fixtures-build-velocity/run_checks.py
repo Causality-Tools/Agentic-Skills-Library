@@ -53,18 +53,17 @@ def main():
     before = page.read_text(encoding="utf-8"); case("asked twice", keep(h, 60), 0, "0 of 5 stories", "Nothing added"); h += [10] * 4
     case("too soon", keep(h, 56), 0, "4 of 5 stories"); assert page.read_text(encoding="utf-8") == before
     h += [10]; case("on goal", keep(h, 55), 0, "On goal: middle 10", "slipped +0.0 hours", no=("added to the backlog",))
-    h += [50] * 5; case("slipping", keep(h, 50), 0, "Slipping: middle 50", "5 of 5 stories over 40", "slipped +", "before the next story")
-    before = page.read_text(encoding="utf-8"); h += [48] * 5; case("a slip with no reason stops the next row", keep(h, 45), 1, "STOP unexplained"); assert page.read_text(encoding="utf-8") == before
-    explain(); case("slipping twice running", keep(h, 45), 1, "Slipping: middle 48"); explain()
+    h += [50] * 5; case("slipping", keep(h, 50), 0, "Slipping: middle 50", "5 of 5 stories over 40", "slipped +", "go straight on to the next story")
+    h += [48] * 5; case("slipping twice running, the first with no reason, stops nothing", keep(h, 45), 0, "Slipping: middle 48", "with no reason yet", no=("STOP",)); explain()
     h += [30] * 5; case("improving", keep(h, 40), 0, "Improving: middle 30")
     for left in (35, 30, 25): h += [12] * 5; last = keep(h, left)
-    case("three on goal", last, 0, "On goal", "ask the owner whether to lower it")
-    h += [12] * 5; case("three on goal, but a fault got through", keep(h, 20, found=1), 0, "On goal", no=("lower it",))
+    case("three on goal", last, 0, "On goal", "suggest lowering it")
+    h += [12] * 5; case("three on goal, but a fault got through", keep(h, 20, found=1), 0, "On goal", no=("lowering it",))
     h += [12] * 3 + [60, 12]; case("one slow story is allowed", keep(h, 15), 0, "On goal", "1 of 5 stories over 40")
     h += [12] * 3 + [60, 60]; case("two are not", keep(h, 10), 0, "Slipping: middle 12", "2 of 5 stories over 40"); explain()
     h += [12] * 5; case("hours left come from the last twenty stories", keep(h, 60), 0, "About 19 hours left")
     h += [12] * 5; case("stories added", keep(h, 70), 0, "with 15 stories added to the backlog")
-    h += [12] * 5; case("quick, but faults got through", keep(h, 27, found=2), 1, "Check too small", no=("lower it",)); explain()
+    h += [12] * 5; case("quick, but faults got through", keep(h, 27, found=2), 0, "Check too small", no=("lowering it",)); explain()
     ok = [r[11] for r in rows()] == ["Start", "On goal", "Slipping", "Slipping", "Improving", "On goal", "On goal", "On goal", "On goal", "On goal", "Slipping", "On goal", "On goal", "Check too small"] and all(len(r) == 13 for r in rows())
     text = page.read_text(encoding="utf-8"); case("the page: every row in order, and nothing else changed", (0 if ok and text.split("| 20")[0] == READY.split("\n<!-- /velocity")[0] and text.endswith("\n<!-- /velocity -->\n") else 1, str(rows())), 0)
     case("history was rewritten", look("--record", page, "--left", 1, "--found", 0, text=history([10] * 3)), 2, "is not in this history")

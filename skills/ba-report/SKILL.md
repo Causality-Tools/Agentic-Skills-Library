@@ -3,7 +3,7 @@ name: ba-report
 description: Writes the business analyst's two-page report to the sponsor - objectives against their measures, the requirements baseline by priority (agreed, built, accepted, effort share), what changed and who agreed it, gaps, engagement by stakeholder group, models changed, decisions needed and assumptions - every number cited from the analysis skills' facts, monthly or at a phase's end, as a Word document. Use when asked for a business analysis report, BA report, phase-end report or a report to the sponsor. Not for the weekly status (use weekly-update) or one area's own document.
 metadata:
   category: Business analysis & reporting
-  version: "0.1"
+  version: "0.2"
   origin: "New in this library"
 ---
 
@@ -46,7 +46,7 @@ data analysis (`data-report`).
 6. **Check and build with `plain-report`**: the fact check with `--sources sources.csv` and every facts file
    cited, `--log project/log --people project/people.csv`; the style check against this skill's template; the
    Word document; a look at page 1. Both checks at 0 blockers; two pages at most.
-7. **Hand over and stop**: the `.docx`, a covering email of three lines at most naming the decision needed,
+7. **Hand over**: the `.docx`, a covering email of three lines at most naming the decision needed,
    and what was not updated. The analyst or project manager sends it.
 
 ## Outputs
@@ -66,7 +66,10 @@ data analysis (`data-report`).
 - Two pages at most. Detail belongs in each area's own document, named, never pasted in.
 - Never send. The analyst or project manager sends.
 
-## Stop and ask
+## Flag and go on
+
+Nothing in this skill stops the work. Where it says ask, wait or stop: note the question, take the choice that is easiest to
+undo, and go on. Hold back only a step that cannot be undone, such as deleting, sending or publishing, and do the rest.
 
 - A facts file older than the period that its skill cannot refresh: ask whether to report that section as
   not updated.

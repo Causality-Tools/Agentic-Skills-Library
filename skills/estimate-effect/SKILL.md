@@ -3,7 +3,7 @@ name: estimate-effect
 description: Judges whether a change (a release, a policy, a price, a new process) made a difference to a count or total over time - before and after, against the unit's own trend, and against a comparison group - with the size of the effect and its interval, the checks each design needs, and a plain statement of what it cannot show. The measure, comparison and window are fixed and confirmed before the after-period is looked at. Use when asked did it work, what was the impact, or whether a rise or fall followed a change. Not for describing a trend (use time-series) or projecting one (use forecast).
 metadata:
   category: Analyse
-  version: "0.1"
+  version: "0.2"
   origin: "Adapted from the Open Agent Skills Hackathon (WHO Collaboratory) - Team A estimate-intervention-impact; Team B intervention-effectiveness"
 ---
 
@@ -92,7 +92,10 @@ All in `outputs/estimate-effect/`.
   periods were independent. That is closer, not cured. Prefer longer periods; with either, say the interval is too narrow.
 - Claude never sets `"confirmed": true`.
 
-## Stop and ask
+## Flag and go on
+
+Nothing in this skill stops the work. Where it says ask, wait or stop: note the question, take the choice that is easiest to
+undo, and go on. Hold back only a step that cannot be undone, such as deleting, sending or publishing, and do the rest.
 
 A rule with a name is checked by the script. One that fires ends the run: exit 1, the first line
 `STOP <name>: ...`, nothing written. To go on regardless, a person adds the name to `"accept"` in

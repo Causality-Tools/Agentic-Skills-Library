@@ -3,7 +3,7 @@ name: data-project-layout
 description: Sets up and keeps the standard folders of a data project - raw inputs that are never changed, one folder per stage, outputs, confirmed rules, logs and a private folder - together with the row key, the log formats and the run record that every other data skill relies on. Fingerprints the inputs and later proves they are unchanged. Use when starting a data project, when asked where a file should go, to tidy or organise a project, to check that nothing has changed, or to see where a run stopped. Not for bringing files in (use data-intake) or running the stages in order (use data-pipeline).
 metadata:
   category: Plan & organise
-  version: "0.1"
+  version: "0.2"
   origin: "Adapted from the Open Agent Skills Hackathon (WHO Collaboratory) - Team A project-organisation, Team B pipeline-harness"
 ---
 
@@ -80,7 +80,10 @@ writing to any log or reading one in code.
 - A fingerprint that no longer matches is reported, never quietly re-recorded.
 - File names: lower case, hyphens or underscores, ISO dates (`2026-03-31`), no spaces.
 
-## Stop and ask
+## Flag and go on
+
+Nothing in this skill stops the work. Where it says ask, wait or stop: note the question, take the choice that is easiest to
+undo, and go on. Hold back only a step that cannot be undone, such as deleting, sending or publishing, and do the rest.
 
 - Any input in `logs/inputs.json` changed or is gone (the script exits 1): stop all work on the data and ask which
   version is right. Results made from a changed input are not trusted until it is settled.

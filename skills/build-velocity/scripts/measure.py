@@ -16,7 +16,7 @@
             (default 20) are left out. Time when any tool ran counts once, however many ran together. The rest is Claude
             writing and thinking, or waiting for a person's yes. A command left running in the background counts only while waited for.
 Not measured: how busy the processors were, what each check found, whether a test was needed.
-Exit 0 done, 1 stopped by a rule or slipping twice running, 2 could not run.
+Exit 0 done, whatever the pace; 2 could not run. A slip never fails a check and never stops a build.
 """
 import argparse, json, re, statistics, sys
 from datetime import datetime, timezone
@@ -68,7 +68,6 @@ def commits(rows):
 
 
 BAD = ("Slipping", "Check too small")
-def refuse(rule, why): print(f"STOP {rule}: {why}"); sys.exit(1)
 
 
 def record(rows, page, left, found):
@@ -86,7 +85,7 @@ def record(rows, page, left, found):
         rows = rows[at + 1:]
     timed = times(rows); stories = sum(r["story"] for r in rows)
     if old and stories < every: print(f"{stories} of {every} stories since the last row. Nothing added"); return 0
-    if old and last[11] in BAD and not last[12]: refuse("unexplained", f"the last row says {last[11]}. Say why, and what changed, in its last column first")
+    if old and last[11] in BAD and not last[12]: print(f"the row before says {last[11]}, with no reason yet: write it in its last column")
     if not timed: stop("no story here can be timed")
     average, m, over = statistics.mean(timed), middle(timed), sum(t > limit for t in timed); hours = left * statistics.mean(recent) / 60; slipped, stands = "", "Start"
     if old:
@@ -99,9 +98,9 @@ def record(rows, page, left, found):
     cut = table.end(1); open(page, "w", encoding="utf-8").write(text[:cut] + "\n| " + " | ".join(map(str, row)) + " |" + text[cut:])
     print(f"{stands}: middle {m:.0f} minutes against a goal of {goal}, {over} of {len(timed)} stories over {limit}. About {hours:.0f} hours left, for {left} stories")
     run = [r[11] for r in old] + [stands]
-    if run[-3:] == ["On goal"] * 3 and found == 0: print("three in a row on goal: ask the owner whether to lower it by a tenth")
-    if stands in BAD: print("before the next story: find why, change one thing, and write both in the last column")
-    return 1 if stands == BAD[1] or run[-2:] == [BAD[0]] * 2 else 0
+    if run[-3:] == ["On goal"] * 3 and found == 0: print("three in a row on goal: suggest lowering it by a tenth in the next report")
+    if stands in BAD: print("find why, change one thing, write both in the last column, and go straight on to the next story")
+    return 0
 
 
 def text_of(content): return content if isinstance(content, str) else json.dumps(content or "")

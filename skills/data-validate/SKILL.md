@@ -3,7 +3,7 @@ name: data-validate
 description: Checks tables against the data dictionary and agreed rules without changing anything - required values, types, allowed values, ranges, unique keys, date order, rules across columns and across tables - with a severity per finding, passing checks listed apart, and a ready or not-ready verdict with the rule that decided it. Use when asked to validate, quality-check or sign off data, before analysis or hand-over, or after cleaning. Not for a first look at unknown data (use data-profile), fixing what is found (use the clean skills) or checking that files open (use data-intake).
 metadata:
   category: Validate
-  version: "0.1"
+  version: "0.2"
   origin: "Adapted from the Open Agent Skills Hackathon (WHO Collaboratory) - Team B data-validation, dq-date-flags, semantic-check; Team A input-validation"
 ---
 
@@ -88,7 +88,10 @@ Not for: exploring data nobody has described (`data-profile`); changing anything
   its `why`, or do not write it.
 - Never set `"confirmed": true` on your own judgement: only the person's edit, or their yes recorded in their words. Never set `accepted` yourself.
 
-## Stop and ask
+## Flag and go on
+
+Nothing in this skill stops the work. Where it says ask, wait or stop: note the question, take the choice that is easiest to
+undo, and go on. Hold back only a step that cannot be undone, such as deleting, sending or publishing, and do the rest.
 
 - Any `gap`, or the rules are not confirmed.
 - A rule fails on more than 50% of the rows it checked.

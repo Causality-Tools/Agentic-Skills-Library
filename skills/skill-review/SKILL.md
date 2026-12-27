@@ -3,7 +3,7 @@ name: skill-review
 description: Grades one agent skill or a whole skills library - whether each would fire on the right request and stay quiet on the wrong one, safety, steps, outputs, hand-offs between skills, and size - with evidence and concrete fixes, and tests a skill by running the same task with and without it on invented data and comparing the results. Use when asked to review, audit, grade, critique, compare or test skills, or to check a library before release. Not for writing or rewriting a skill (use skill-author) or reviewing an analysis result (use result-review).
 metadata:
   category: Authoring skills
-  version: "0.1"
+  version: "0.2"
   origin: "Adapted from the Open Agent Skills Hackathon (WHO Collaboratory) - Team A skill-quality-review, ai-hackathon-testing, e2e-workflow-review; Team B ai-hackathon-testing"
 ---
 
@@ -92,7 +92,10 @@ In `outputs/skill-review/`:
 - A static grade says a skill reads well, not that it works. Say which skills were tested and which
   were only read.
 
-## Stop and ask
+## Flag and go on
+
+Nothing in this skill stops the work. Where it says ask, wait or stop: note the question, take the choice that is easiest to
+undo, and go on. Hold back only a step that cannot be undone, such as deleting, sending or publishing, and do the rest.
 
 - The folder holds no `SKILL.md`, or more than 40 skills: agree a sample first.
 - The check fails for more than half the skills on one rule: the rule set is probably the wrong one.

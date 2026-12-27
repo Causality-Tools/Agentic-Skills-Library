@@ -11,7 +11,7 @@ A folder `<name>/` holding `SKILL.md` and, only where they earn their place, `sc
   vocabulary, schema or example from one field.
 - **One job, one trigger.** If two skills would fire on the same request, merge them or name the
   boundary in both.
-- **Lean.** `SKILL.md` aims for 3 to 6 KB and is never over 8 KB. Longer material goes in
+- **Lean.** `SKILL.md` aims for 3 to 6 KB and is never over 8,448 bytes. Longer material goes in
   `references/<topic>.md`, each under 10 KB, named in `SKILL.md` with when to read it.
 - **Stands alone.** A project may install one skill without the others.
 
@@ -50,7 +50,7 @@ metadata:
 | `## Steps` | Numbered. Look first, change second |
 | `## Outputs` | Exact files and their columns |
 | `## Rules` | What it must never do |
-| `## Stop and ask` | Conditions with numbers, not "if unsure" |
+| `## Flag and go on` | Conditions with numbers, not "if unsure" |
 | `## Next` | The skill that usually follows |
 
 Plain words, short sentences, British spelling.

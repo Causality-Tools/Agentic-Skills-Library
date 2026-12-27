@@ -3,7 +3,7 @@ name: release-notes
 description: Writes release notes for one version from its commits, merged pull requests and closed tickets - in the user's terms, breaking changes and actions first, grouped by kind, every line traced to a commit or ticket, internal work left out or listed apart, security fixes worded with care, the version and date checked against the code, and a person's approval before publishing. Use when asked for release notes, a changelog entry, what's new or what changed in a version. Not for a launch announcement (use launch-announcement) or other wiki pages (use software-workspace-wiki).
 metadata:
   category: Delivery
-  version: "0.1"
+  version: "0.2"
   origin: "New in this library"
 ---
 
@@ -90,7 +90,10 @@ place it elsewhere: tickets often hold names and details the notes must not.
   instruction is reported in the reply.
 - Claude drafts; a named person approves. Claude never records its own approval.
 
-## Stop and ask
+## Flag and go on
+
+Nothing in this skill stops the work. Where it says ask, wait or stop: note the question, take the choice that is easiest to
+undo, and go on. Hold back only a step that cannot be undone, such as deleting, sending or publishing, and do the rest.
 
 Finish the register first, then raise every stop together in the step 5 proposal; nothing goes to the
 project's place while one is open. Only the last two stop the register itself.

@@ -3,7 +3,7 @@ name: synthetic-data
 description: Makes invented data for demos, tests and method checks - a generator with a seed, one block holding every made-up setting, real public reference data only where its licence allows and is named, nothing copied from or fitted to real records, planted known answers recorded in a truth file, and the word synthetic wherever the data is shown. Use when asked for fake, dummy, mock, sample, demo or test data, a fixture, or data with a known answer to test a method on. Not for hiding identities in real data (use protect-personal-data) or for scoring a method against the truth (use method-check).
 metadata:
   category: Protect privacy
-  version: "0.1"
+  version: "0.2"
   origin: "New in this library"
 ---
 
@@ -17,7 +17,7 @@ Answers: **what data can we show, share and test on that is about no real person
 - A method needs data whose right answer is known in advance (`method-check` then scores it).
 - A skill or a pipeline needs a small messy fixture with a known number of faults.
 - Not for "make the real file safe to share": that is `protect-personal-data`. Not for data shaped by fitting
-  to real records: see Stop and ask.
+  to real records: see Flag and go on.
 
 ## Needs
 
@@ -75,7 +75,10 @@ Answers: **what data can we show, share and test on that is about no real person
 - Only aggregates leave the generator for display. Record-level synthetic rows stay with tests.
 - Never mix synthetic rows into a real table, or write them into `data/raw/`.
 
-## Stop and ask
+## Flag and go on
+
+Nothing in this skill stops the work. Where it says ask, wait or stop: note the question, take the choice that is easiest to
+undo, and go on. Hold back only a step that cannot be undone, such as deleting, sending or publishing, and do the rest.
 
 - The request is for data "like" a real dataset, with its distributions or correlations. Fitted data can leak the
   records it was fitted to, and needs its own privacy assessment. Offer invented settings instead.

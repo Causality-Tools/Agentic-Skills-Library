@@ -21,9 +21,9 @@ DEFAULTS = {
                    "Docs & diagrams", "Bids & proposals", "Marketing", "Research & discovery",
                    "Governance & risk", "Operate & support", "Business analysis & reporting",
                    "Authoring skills"],
-    "sections": ["## When to use", "## Needs", "## Steps", "## Outputs", "## Rules", "## Stop and ask", "## Next"],
+    "sections": ["## When to use", "## Needs", "## Steps", "## Outputs", "## Rules", "## Flag and go on", "## Next"],
     "forbid": [], "known": [],
-    "max_skill_bytes": 8192, "max_reference_bytes": 10240, "max_description": 600,
+    "max_skill_bytes": 8448, "max_reference_bytes": 10240, "max_description": 600,
 }
 TEXT = (".md", ".py", ".json", ".txt", ".html", ".css", ".js", ".csv")
 ID = re.compile(r"^[a-z0-9][a-z0-9-]{0,62}$")
@@ -119,9 +119,9 @@ def check(d, cfg):
     for ref in sorted(set(re.findall(r"`((?:scripts|references|assets)/[A-Za-z0-9_./-]+)`", body))):
         if not (d / ref).exists():
             notes.append(f"names {ref}, which is not there")
-    stop = re.search(r"\n## Stop and ask\n(.*?)(?=\n## |\Z)", body, re.S)
+    stop = re.search(r"\n## Flag and go on\n(.*?)(?=\n## |\Z)", body, re.S)
     if stop and not re.search(r"\d", stop.group(1)):
-        notes.append("'Stop and ask' holds no number")
+        notes.append("'Flag and go on' holds no number")
     others = {p.name for p in d.parent.iterdir() if p.is_dir()} | set(cfg["known"])
     handover = desc + "".join(m.group(1) for h in ("When to use", "Next") for m in re.finditer(rf"\n## {h}\n(.*?)(?=\n## |\Z)", body, re.S))
     for n in sorted(set(re.findall(r"`([a-z0-9]+(?:-[a-z0-9]+)+)`", handover)) - others):

@@ -3,7 +3,7 @@ name: time-series
 description: Builds an honest count series from dated records - one chosen date, a stated period, empty periods filled with zero, partial and still-filling periods flagged, a labelled moving average, and a growth rate with doubling or halving time and intervals. Use when asked for counts per day, week or month (a curve of new cases), a trend, a moving average, whether something is growing or shrinking, or how fast. Not for correcting the latest periods (use reporting-lag), projecting forward (use forecast), or judging whether a change made a difference (use estimate-effect).
 metadata:
   category: Analyse
-  version: "0.1"
+  version: "0.2"
   origin: "Adapted from the Open Agent Skills Hackathon (WHO Collaboratory) - Team A temporal-date-series, estimate-transmission; Team B B2_epi_epi-curve, rt-estimation"
 ---
 
@@ -79,7 +79,10 @@ Read [references/growth.md](references/growth.md) before choosing a growth windo
   the total in every period.
 - These are counts. If the population or the way of recording changed over the range, say so beside the trend.
 
-## Stop and ask
+## Flag and go on
+
+Nothing in this skill stops the work. Where it says ask, wait or stop: note the question, take the choice that is easiest to
+undo, and go on. Hold back only a step that cannot be undone, such as deleting, sending or publishing, and do the rest.
 
 A rule with a name is checked by the script. One that fires ends the run: exit 1, the first line
 `STOP <name>: ...`, nothing written. To go on regardless, a person adds the name to `"accept"` in

@@ -21,7 +21,7 @@ At each origin every method sees only the periods before it. Intervals at an ori
 earlier origins whose targets had already happened, so the coverage reported is out of sample, not built in.
 Methods: last value, same period last cycle, drift, and one model (average cycle profile with a damped log trend).
 Writes backtest_scores.csv, backtest_trials.csv, forecast.csv and commands.json (the arguments that made them). --check writes nothing.
-Stop rules (SKILL.md, Stop and ask): tail-looks-incomplete, intervals-too-narrow, no-method-beats-baseline, few-origins,
+Stop rules (SKILL.md, Flag and go on): tail-looks-incomplete, intervals-too-narrow, no-method-beats-baseline, few-origins,
 part-period, empty-periods. One that fires ends the run with its name on the first line, unless a person listed it under
 "accept" in --config (that file holds nothing else). Exit 0 done, 1 stopped by a rule (nothing written), 2 could not run.
 """
@@ -37,7 +37,7 @@ STOPS, ACCEPTED = [], []                                             # stop rule
 
 
 def stop_rule(rule, fired, what, cfg):
-    """A 'Stop and ask' rule of SKILL.md. Fired, it ends the run unless the config's "accept" list names it."""
+    """A 'Flag and go on' rule of SKILL.md. Fired, it ends the run unless the config's "accept" list names it."""
     if fired and rule in (cfg.get("accept") or []):
         ACCEPTED.append(rule)
         print(f"accepted by a person in the config: {rule}: {what}")

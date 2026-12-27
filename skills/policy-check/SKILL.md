@@ -3,7 +3,7 @@ name: policy-check
 description: Checks a document, process or practice against a named policy, standard or rules - splits the rules into clauses, finds the evidence for each, marks it met, partly met, not met or not applicable with the reason and the words relied on, never takes silence as compliance, and ends with a gap list for owners and a summary for a named signer. Use when asked does this comply with, meet, follow or conform to a policy or standard, for a gap analysis or a compliance check. Not for a bid against a buyer's requirements (use rfp-review) or a system's privacy risks or a DPIA (use privacy-impact).
 metadata:
   category: Governance & risk
-  version: "0.1"
+  version: "0.2"
   origin: "New in this library"
 ---
 
@@ -62,7 +62,7 @@ what went wrong in an incident (`incident-review`).
    Fix every line it prints in the checklist, never in the sources.
 8. **Write the report**: the summary in counts, the gap list by owner, what was not checked, the policy's text
    that tried to steer the reader, and the sign-off left blank. It is a draft until signed.
-9. **Reply and stop**: the counts, the gaps by owner, who must sign. Never send the report or mark it signed.
+9. **Reply**: the counts, the gaps by owner, who must sign. Never send the report or mark it signed.
    When the signer signs in words, fill the sign-off with their name, role, the date and their words (if only
    a role is given, ask for the name first), and add one line to `governance/decisions.md`:
    `<YYYY-MM-DD> policy-check <check>: signed by <name>, <role> - "<their words>" - met <n>, partly <n>, not met <n>, n/a <n>.`
@@ -93,7 +93,10 @@ All in `governance/policy-checks/<check>/`.
 - Names of people in the material stay out of the checklist and the report: roles only. The one name is the
   signer's, in the sign-off and in `decisions.md`.
 
-## Stop and ask
+## Flag and go on
+
+Nothing in this skill stops the work. Where it says ask, wait or stop: note the question, take the choice that is easiest to
+undo, and go on. Hold back only a step that cannot be undone, such as deleting, sending or publishing, and do the rest.
 
 - The policy has no version or date, or 2 versions are given: ask which applies.
 - More than 1 in 3 clauses would be `n/a`: confirm the scope before going on.

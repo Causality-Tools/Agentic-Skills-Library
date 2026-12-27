@@ -3,7 +3,7 @@ name: quantify-uncertainty
 description: Puts an honest interval on any estimate - picks the method by kind of figure (share, rate, mean, median, ratio, difference, model output), bootstraps the independent unit when no formula fits, carries uncertainty through derived figures, tests the headline against each assumption, says what the interval leaves out, and applies a published rule, fixed in advance, that turns interval width and sample size into a High, Medium or Low rating. Use when a result needs an interval or margin of error, when asked how sure are we, for a sensitivity analysis, or for confidence ratings on a table.
 metadata:
   category: Analyse
-  version: "0.1"
+  version: "0.2"
   origin: "Adapted from the Open Agent Skills Hackathon (WHO Collaboratory) - Team B uncertainty-analysis; and the confidence rule and interval checks of a demonstration dashboard built as a worked example"
 ---
 
@@ -87,7 +87,10 @@ All in `outputs/quantify-uncertainty/`.
 - A rating is not a verdict on whether the measure is the right one. Say so.
 - Claude never sets `"confirmed": true`.
 
-## Stop and ask
+## Flag and go on
+
+Nothing in this skill stops the work. Where it says ask, wait or stop: note the question, take the choice that is easiest to
+undo, and go on. Hold back only a step that cannot be undone, such as deleting, sending or publishing, and do the rest.
 
 A rule with a name is checked by the script. One that fires ends the run: exit 1, the first line
 `STOP <name>: ...`, nothing written. To go on regardless, a person adds the name to `"accept"` in

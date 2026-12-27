@@ -3,7 +3,7 @@ name: incident-review
 description: Writes a no-blame review of one incident - a timeline from logs, alerts and chat with each entry's source and time zone made consistent, impact measured from data (who, how many, how long), times to detect, respond and mitigate, causes found by asking how the system let it happen, and actions each with an owning role and date. Use when asked for a post-incident review, postmortem, incident report, outage write-up or root cause analysis. Not for times across many incidents (use durations), sorting tickets (use support-triage) or recording a decision (use decision-record).
 metadata:
   category: Operate & support
-  version: "0.1"
+  version: "0.2"
   origin: "New in this library"
 ---
 
@@ -59,7 +59,7 @@ leads to (`decision-record`); the procedure for a repeated task (`runbook`); a s
 8. **Propose actions** that each address a named cause, with how the team will know it is done. Owners and dates
    come from the person, never a guess: until they answer, leave `owner_role` and `due` blank. The check lists them
    as one "waiting for the person" line, and the review stays `draft`.
-9. **Reply and stop**: the review, the times, the disagreements, what was not measured, who approves. Record an
+9. **Reply**: the review, the times, the disagreements, what was not measured, who approves. Record an
    approval only from the approver's words, as a line in `decisions.md`:
    `- <yyyy-mm-dd> | review approved | <name>, <role> | "<their words>"`. A role alone is not enough: ask for the
    name first. Then set the status to `approved`. Never publish, send or post the review.
@@ -92,7 +92,10 @@ All in `operations/incidents/<id>/`; the roster and names files in `private/`.
 - No personal data in the review: no account id, email, address or message text about a person; counts only.
 - An approver whose name is a test or stand-in is never recorded as a person's yes. Roles are not checked.
 
-## Stop and ask
+## Flag and go on
+
+Nothing in this skill stops the work. Where it says ask, wait or stop: note the question, take the choice that is easiest to
+undo, and go on. Hold back only a step that cannot be undone, such as deleting, sending or publishing, and do the rest.
 
 - A source's time zone is not stated anywhere, or 2 system records (not chat) differ by more than 2 minutes for
   the same event.

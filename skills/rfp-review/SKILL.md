@@ -3,7 +3,7 @@ name: rfp-review
 description: Reviews a draft bid, tender or questionnaire response the way the buyer's evaluator will score it - mandatory rows answered and compliant, each answer scored on the published criteria with reasons, limits kept, claims checked against evidence that is approved and in date, contradictions, placeholders, another buyer's name, attachments - then a submission checklist and a verdict for a named person to sign. Never fixes what it reviews. Use when asked to review, score, red-team or sign off a bid or proposal. Not for drafting answers (use rfp-answer) or for data analyses (use result-review).
 metadata:
   category: Bids & proposals
-  version: "0.1"
+  version: "0.2"
   origin: "New in this library"
 ---
 
@@ -95,7 +95,10 @@ All in `bids/<bid>/review/`.
 - A person signs. Claude never fills in the sign-off, and never uploads or submits anything.
 - The review names rows, ids and roles. No personal details.
 
-## Stop and ask
+## Flag and go on
+
+Nothing in this skill stops the work. Where it says ask, wait or stop: note the question, take the choice that is easiest to
+undo, and go on. Hold back only a step that cannot be undone, such as deleting, sending or publishing, and do the rest.
 
 - The reviewer drafted the answers.
 - The script reports more than 10 blockers: report them, and score only if the owner asks for scores anyway.

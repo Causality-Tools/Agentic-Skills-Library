@@ -3,7 +3,7 @@ name: forecast
 description: Projects a count or total forward a stated number of periods, starting from naive baselines, back-testing every method on periods it had not seen, scoring point error and how often its intervals held, and reporting a forecast only with that track record and never beyond the horizon tested. Use when asked what to expect next week or month, to project demand, volume or workload, or whether a forecasting method is any good. Not for filling in recent periods that are still arriving (use reporting-lag) or for judging the effect of a past change (use estimate-effect).
 metadata:
   category: Analyse
-  version: "0.1"
+  version: "0.2"
   origin: "Adapted from the Open Agent Skills Hackathon (WHO Collaboratory) - Team A forecast-cases; Team B forecasting, forecast-evaluation"
 ---
 
@@ -91,7 +91,10 @@ All in `outputs/forecast/`.
 - A scenario is labelled as one, with its assumption. It has no track record.
 - Report the interval, not just the line, and how often it held.
 
-## Stop and ask
+## Flag and go on
+
+Nothing in this skill stops the work. Where it says ask, wait or stop: note the question, take the choice that is easiest to
+undo, and go on. Hold back only a step that cannot be undone, such as deleting, sending or publishing, and do the rest.
 
 A rule with a name is checked by the script. One that fires ends the run: exit 1, the first line
 `STOP <name>: ...`, nothing written. To go on regardless, a person adds the name to `"accept"` in

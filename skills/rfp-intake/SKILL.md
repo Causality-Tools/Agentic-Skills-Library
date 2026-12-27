@@ -3,7 +3,7 @@ name: rfp-intake
 description: Takes in a request for proposal, tender or questionnaire - files the buyer's documents unchanged, reads every one, and builds the requirements matrix (each question or requirement with its source, whether mandatory or pass/fail, weight, limit and kind), the dates, evaluation method, rule-out conditions, clarification questions and a go or no-go summary. Use when an RFP, ITT, tender pack or security or supplier questionnaire arrives, or a compliance matrix or bid or no-bid view is wanted. Not for writing answers (use rfp-answer), reviewing them (use rfp-review) or data files (use data-intake).
 metadata:
   category: Bids & proposals
-  version: "0.1"
+  version: "0.2"
   origin: "New in this library"
 ---
 
@@ -100,7 +100,10 @@ All in `bids/<bid>/`.
 - Claude never contacts the buyer, signs in to a portal, or decides whether to bid.
 - Replies give counts and ids, not people's names.
 
-## Stop and ask
+## Flag and go on
+
+Nothing in this skill stops the work. Where it says ask, wait or stop: note the question, take the choice that is easiest to
+undo, and go on. Hold back only a step that cannot be undone, such as deleting, sending or publishing, and do the rest.
 
 - A document cannot be read in full (a scan without text, a password, a missing appendix): ask for it.
 - 2 documents give different dates, limits or weights: tell the person now, and go on to the earlier or stricter.

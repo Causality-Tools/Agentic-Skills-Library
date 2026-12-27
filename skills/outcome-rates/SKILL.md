@@ -3,7 +3,7 @@ name: outcome-rates
 description: Estimates the share of items that end in an outcome when many are still open (a fatality, failure or churn ratio) - naive, resolved-only and delay-adjusted versions, why they differ, which to quote, by group, with intervals. Use when asked what share fail, return, churn, escalate, default or are rejected while recent items have not finished, or why the rate looks lower for recent items. Not for a share where every item is finished (use summarise-data), how long items take (use durations), or recent counts that are low because records arrive late (use reporting-lag).
 metadata:
   category: Analyse
-  version: "0.1"
+  version: "0.2"
   origin: "Adapted from the Open Agent Skills Hackathon (WHO Collaboratory) - Team A severity-cfr, hospital-severity-burden; Team B B2_epi_cfr_skill, severity-estimation"
 ---
 
@@ -89,7 +89,10 @@ In `outputs/outcome-rates/`:
   to 95% of sets, least often when the outcome is slow compared with the length of history. Say so beside it.
 - The run is seeded. Outputs hold aggregates only.
 
-## Stop and ask
+## Flag and go on
+
+Nothing in this skill stops the work. Where it says ask, wait or stop: note the question, take the choice that is easiest to
+undo, and go on. Hold back only a step that cannot be undone, such as deleting, sending or publishing, and do the rest.
 
 A rule with a name is checked by the script. One that fires ends the run: exit 1, the first line
 `STOP <name>: ...`, nothing written. To go on regardless, a person adds the name to `"accept"` in

@@ -3,7 +3,7 @@ name: business-modelling
 description: Models how work is done now and how it should be - the current process in swimlanes, confirmed by the people who do it, pain points numbered; a target traced to requirements or objectives; a context diagram; and the gaps between, each with an owner - as editable draw.io files, counted (steps, hand-offs, pains) for reports. Use when asked to map, model or redesign a business process, draw a swimlane or context diagram, or do a gap analysis. Not for other diagrams (use draw-diagram), software design (use architecture-diagram) or tables and keys (use data-model).
 metadata:
   category: Business analysis & reporting
-  version: "0.1"
+  version: "0.2"
   origin: "New in this library"
 ---
 
@@ -50,7 +50,7 @@ gathers the process (`facilitated-workshop`, whose record this skill reads).
 7. **Check.** `python3 <skill>/scripts/check_models.py --in <folder> --people project/people.csv`. It refuses a
    target before the current process is confirmed, and writes the `MOD-` facts.
 8. **Write** `<folder>/models.md` from `assets/business-models.md`, citing `MOD-` facts and the sources, and
-   hand it to `plain-report`. Reply and stop: steps, hand-offs and pains, now and target, and the gaps.
+   hand it to `plain-report`. Reply: steps, hand-offs and pains, now and target, and the gaps.
 
 ## Outputs
 
@@ -77,7 +77,10 @@ All in `analysis/models/<name>/`.
 - A target that removes or changes a role goes to the project manager before anyone outside the team sees it.
 - Pictures stay editable: the `.drawio` file is kept beside every PNG.
 
-## Stop and ask
+## Flag and go on
+
+Nothing in this skill stops the work. Where it says ask, wait or stop: note the question, take the choice that is easiest to
+undo, and go on. Hold back only a step that cannot be undone, such as deleting, sending or publishing, and do the rest.
 
 - More than 4 lanes or 15 steps: propose splitting the process by stage, so each picture reads on an A4 page.
 - Two sources describe the same step differently: show both and ask which is true.

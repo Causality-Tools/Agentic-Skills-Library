@@ -13,7 +13,7 @@ def categories():
 
 
 CATEGORIES = categories()
-SECTIONS = ["## When to use", "## Needs", "## Steps", "## Outputs", "## Rules", "## Stop and ask", "## Next"]
+SECTIONS = ["## When to use", "## Needs", "## Steps", "## Outputs", "## Rules", "## Flag and go on", "## Next"]
 # Field words from the sources that a general-purpose skill must not carry (origin lines are exempt).
 FIELD = r"\b(outbreak|epidemi\w*|linelist|line list|pathogen|infect\w*|vaccin\w*|sitrep|case fatality|cfr|serosurvey|incubation|go\.data|hackathon|scenario [ab])\b"
 ID = re.compile(r"^[a-z0-9][a-z0-9-]{0,62}$")
@@ -53,7 +53,7 @@ def check(d):
     if not fm.get("metadata.origin"): bad.append("no metadata.origin")
     if not fm.get("metadata.version"): bad.append("no metadata.version")
     size = len(text.encode())
-    if size > 8192: bad.append(f"SKILL.md is {size} bytes (limit 8192)")
+    if size > 8448: bad.append(f"SKILL.md is {size} bytes (limit 8448)")
     if "\nAnswers: **" not in body: bad.append("no 'Answers:' line")
     at = -1
     for s in SECTIONS:

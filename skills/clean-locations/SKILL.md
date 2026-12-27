@@ -3,7 +3,7 @@ name: clean-locations
 description: Checks and standardises place data in any table - place names against a reference list or a boundary file through a mapping a person confirmed, coordinates that are unreadable, out of range, swapped or at 0,0, and points that fall outside the area their row claims. Nothing is guessed and no point is moved. Use when site, branch, region or address names are spelled several ways, when latitude and longitude look wrong, or before mapping or counting by area. Not for counting or rates by area (use spatial-summary), and not for category spellings that are not places (use clean-values).
 metadata:
   category: Clean
-  version: "0.1"
+  version: "0.2"
   origin: "Adapted from the Open Agent Skills Hackathon (WHO Collaboratory) - Team A geolocation-validation"
 ---
 
@@ -79,7 +79,10 @@ Answers: **does every place name and every point refer to a real, known place, a
   in `config/dictionary.json` are added), and keep them out of chat.
 - Never edit the reference list or the boundary file. Report what is wrong with them.
 
-## Stop and ask
+## Flag and go on
+
+Nothing in this skill stops the work. Where it says ask, wait or stop: note the question, take the choice that is easiest to
+undo, and go on. Hold back only a step that cannot be undone, such as deleting, sending or publishing, and do the rest.
 
 - A script exits 1: more than 5% of a name column is unmatched after the mapping, or more than 20% of points are
   swapped or outside their area. Suspect the wrong reference, swapped columns or another coordinate system.

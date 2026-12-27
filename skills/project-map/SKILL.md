@@ -3,7 +3,7 @@ name: project-map
 description: Finds where things are in this project - its wikis, repositories, backlog, pipelines and pull requests - from the map AI Transformation writes. Use when asked where something is, before any task that spans more than one repository or wiki, or when unsure which folder or connection to use. Not for the work once it is found (use backlog, pull-request-review, pipeline-failure or wiki-page).
 metadata:
   category: AI Transformation
-  version: "0.1"
+  version: "0.2"
   origin: "AI Transformation's own skill (Causality Tools), moved into the library"
 ---
 
@@ -63,7 +63,10 @@ is `wiki-page`.
 - Change nothing outside the folder the task is about.
 - Pull, switch branch or stash only after a yes.
 
-## Stop and ask
+## Flag and go on
+
+Nothing in this skill stops the work. Where it says ask, wait or stop: note the question, take the choice that is easiest to
+undo, and go on. Hold back only a step that cannot be undone, such as deleting, sending or publishing, and do the rest.
 
 - The map is missing: the project has not been set up for Claude. Suggest **Set Up Claude** in AI
   Transformation.

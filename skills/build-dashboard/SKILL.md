@@ -3,7 +3,7 @@ name: build-dashboard
 description: Builds one self-contained dashboard file that opens offline - a summary first, charts with their intervals, filters that recompute from embedded aggregates, a data-quality section, a confidence rating for each figure, method, limits and sources, and a publication view - holding aggregates only and never a record. Use when asked for a dashboard or a situation-report page, an interactive page, a one-file view to share or a page people can filter. Not for a written report (use data-report) and not for clearing figures for release (use disclosure-check).
 metadata:
   category: Report & publish
-  version: "0.1"
+  version: "0.2"
   origin: "Adapted from the Open Agent Skills Hackathon (WHO Collaboratory) - Team A build-epi-dashboard, Team B teamb4-sitrep; and a demonstration dashboard built as a worked example"
 ---
 
@@ -86,7 +86,10 @@ Not for: a narrative write-up (use `data-report`); computing the measures (use `
   numbers in a table. A recent, still-filling period is shaded and never described as a fall.
 - A section that does not follow the filters says so.
 
-## Stop and ask
+## Flag and go on
+
+Nothing in this skill stops the work. Where it says ask, wait or stop: note the question, take the choice that is easiest to
+undo, and go on. Hold back only a step that cannot be undone, such as deleting, sending or publishing, and do the rest.
 
 `build.py` checks the rules with a name. One that fires ends the run: exit 1, the first line
 `STOP <name>: ...`, nothing written. `build-refused` cannot be accepted. For the other two, a person adds

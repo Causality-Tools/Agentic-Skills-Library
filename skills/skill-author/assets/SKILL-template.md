@@ -47,7 +47,7 @@ Not for: <the nearby job> (use `<sibling-skill>`); <another> (use `<sibling-skil
 - <What this skill must never do. One line each. Include the personal-data rule that applies.>
 - <A value is changed only when one answer is clearly right; otherwise it is left and listed.>
 
-## Stop and ask
+## Flag and go on
 
 - <A condition with a number: "more than 5% of rows would change".>
 - <Another: "fewer than 30 rows remain", "2 or more columns could be the key".>

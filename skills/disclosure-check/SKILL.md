@@ -3,7 +3,7 @@ name: disclosure-check
 description: Checks tables of counts and other aggregates before they are published, so no figure reveals a person or a small group - a minimum count below which a figure is withheld, rounding to a base, extra withheld figures so a hidden one cannot be worked back from totals, the risk from subtracting overlapping tables or successive releases, and a record of the rules applied, with a proof. Use when a summary table, chart, map or dashboard about people is about to be published or shared outside the team, or when asked about small numbers or suppression. Not for row-level data (use protect-personal-data).
 metadata:
   category: Protect privacy
-  version: "0.1"
+  version: "0.2"
   origin: "New in this library"
 ---
 
@@ -77,7 +77,10 @@ Answers: **can anyone work out something about a person or a small group from th
 - The script proves one two-way table safe. It may withhold more figures than the fewest that would do, and it
   knows nothing of any other table: step 9 is yours.
 
-## Stop and ask
+## Flag and go on
+
+Nothing in this skill stops the work. Where it says ask, wait or stop: note the question, take the choice that is easiest to
+undo, and go on. Hold back only a step that cannot be undone, such as deleting, sending or publishing, and do the rest.
 
 A rule with a name is checked by the script. One that fires ends the run: exit 1, the first line
 `STOP <name>: ...`, nothing written. To go on regardless, a person adds the name to `"accept"` in

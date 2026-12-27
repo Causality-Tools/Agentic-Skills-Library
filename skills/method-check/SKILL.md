@@ -3,7 +3,7 @@ name: method-check
 description: Tests a method against data with a known answer before it is trusted on real data - invented data whose truth the method never sees, the method run exactly as it will run for real, then bias, error and whether its intervals hold the truth as often as they claim, overall and by slice, and again with the inputs made worse, ending in a recorded verdict and the conditions it holds under. Use when a method, model, adjustment or interval is new, complex or doubted, when asked does this method work, can we trust these intervals or how was this validated, or before quoting how reliable a figure is.
 metadata:
   category: Review & assure
-  version: "0.1"
+  version: "0.2"
   origin: "New in this library, from the known-truth tests of a demonstration dashboard built as a worked example; the validate-before-use idea from the Open Agent Skills Hackathon (WHO Collaboratory) - Team A calibrate-epinow2"
 ---
 
@@ -87,7 +87,10 @@ All in `outputs/method-check/`.
   resembles it. State the conditions tested beside every use of the verdict.
 - Never present a figure from invented data as a finding.
 
-## Stop and ask
+## Flag and go on
+
+Nothing in this skill stops the work. Where it says ask, wait or stop: note the question, take the choice that is easiest to
+undo, and go on. Hold back only a step that cannot be undone, such as deleting, sending or publishing, and do the rest.
 
 A rule with a name is checked by the script. One that fires ends the run: exit 1, the first line
 `STOP <name>: ...`. The verdict files are written all the same, and a failure reads `fails` in them whether

@@ -10,7 +10,7 @@ or several joined by commas) and a column naming the independent run each row ca
 Writes <out>/method_check.csv (one row for all trials kept, then one per slice) and <out>/method_check.json.
 --check prints the same summary and writes nothing. Also writes commands.json (the arguments that made the files).
 --config holds the pass marks (nominal, min_trials, bias_tolerance_pct) and the settings n_boot and seed of the resampling.
-Stop rules (SKILL.md, Stop and ask): method-fails, too-few-trials, runs-without-answer. One that fires ends the run with
+Stop rules (SKILL.md, Flag and go on): method-fails, too-few-trials, runs-without-answer. One that fires ends the run with
 its name on the first line, unless a person listed it under "accept" in the config. The verdict files are written
 either way: a failure, accepted or not, is recorded as "fails". Exit 0 done, 1 stopped by a rule, 2 could not run.
 
@@ -34,7 +34,7 @@ STOPS, ACCEPTED = [], []                                             # stop rule
 
 
 def stop_rule(rule, fired, what, cfg):
-    """A 'Stop and ask' rule of SKILL.md. Fired, it ends the run unless the config's "accept" list names it."""
+    """A 'Flag and go on' rule of SKILL.md. Fired, it ends the run unless the config's "accept" list names it."""
     if fired and rule in (cfg.get("accept") or []):
         ACCEPTED.append(rule)
         print(f"accepted by a person in the config: {rule}: {what}")

@@ -3,7 +3,7 @@ name: find-duplicates
 description: Finds repeated records in any table in three tiers - exact copies (removed to a side file, so any removal can be undone), the same key with different values (a review list, never resolved automatically) and likely the same entity under different keys (a review list). Conservative, and never merges rows. Use when asked to deduplicate, find duplicates, check an identifier is unique, or explain counts that are too high. Not for testing keys and links across tables (use data-model), tidying the values compared (use clean-values first) or linking two different datasets.
 metadata:
   category: Clean
-  version: "0.1"
+  version: "0.2"
   origin: "Adapted from the Open Agent Skills Hackathon (WHO Collaboratory) - Team A linelist-deduplication, Team B deduplicate-records, dq-data-clean"
 ---
 
@@ -89,7 +89,10 @@ after the colon in `_row`.
 - Keep `_removed/` with the data it came from; it never goes into a report or a repository.
 - Never set `"confirmed": true` on your own judgement: only the person's edit, or their yes recorded in their words. Never raise a limit yourself.
 
-## Stop and ask
+## Flag and go on
+
+Nothing in this skill stops the work. Where it says ask, wait or stop: note the question, take the choice that is easiest to
+undo, and go on. Hold back only a step that cannot be undone, such as deleting, sending or publishing, and do the rest.
 
 The script prints `LIMIT`, exits 1 and removes or lists nothing for that tier in the first two cases.
 
