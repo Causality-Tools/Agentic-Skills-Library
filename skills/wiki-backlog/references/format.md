@@ -48,7 +48,7 @@ Acceptance criteria:
 | `Needs: T-0102, T-0104` | The stories that come first; `–` for none |
 | `Waits for: P-03` | There is nothing to build until this person or thing is ready |
 | `Then: P-12` | Build it now. A person, or the real thing, tries it afterwards |
-| `Doing: Claude` | Who is building it |
+| `Doing: Claude` | Who is building it. It says so to others only once it is in the folder they watch |
 | `Done: 1a2b3c4` | The commits that built it, with its checks passing: 7 or more characters each, commas between, no backticks |
 | `Checked: Developer A` | Who tried it, or accepted it. A story with a `Then` is in test until it has one |
 

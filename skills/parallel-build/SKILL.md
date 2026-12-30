@@ -3,7 +3,7 @@ name: parallel-build
 description: Runs a build with several Claude agents at once - groups stories that belong together, gives each group its own copy of the code, a builder and a fresh reader, tests each group once before it is joined, and keeps the main session for planning. Use when one Claude is too slow for the backlog, finished work waits to be joined, agents undo or repeat each other's work, or the main session keeps filling up. Not for building one story (use story-delivery), choosing what is tested when (use test-strategy) or measuring the pace (use build-velocity).
 metadata:
   category: Delivery
-  version: "0.2"
+  version: "0.3"
   origin: "New in this library"
 ---
 
@@ -41,14 +41,16 @@ about six stories ready, one Claude is simpler.
    the same files. Give out anything numbered in turn, such as database steps, before they begin.
 2. **Write one brief**, from `assets/Brief.md`: where things are, the rules that matter most, the testing page, what a report
    says. Under 150 lines. Keep it in the project, not a temporary folder. Lessons go in it at once, and old ones come out.
-3. **Give each group its own copy**, taken from the joined branch, with a tag where it began.
+3. **Mark its stories as started** on the joined branch, then **give each group its own copy**, taken from there, with a tag where it
+   began. Bring the backlog folder that people watch up to the joined branch at the same time (`wiki-backlog`, step 12).
 4. **Build.** Each story is one commit. The builder compiles and runs that story's own tests, and nothing wider.
 5. **Read.** Somebody fresh reads the acceptance criteria and the change, not the builder's report first. They look for what could
    hurt somebody, prove each fault with a failing test, and mend it.
 6. **Finish the group in its own copy, once.** The reader brings in the newest joined work, settles what clashes, and runs the
    *Group done* check: what the group changed, within its limit, never a whole package. This is what keeps joining short: it happens side by side, not in a queue.
 7. **Join.** If nothing was joined since step 6, it goes in as it is. If something was, compile, run the smoke test and the joined
-   stories' own tests, and test what both changed. Save the branch somewhere that lasts, after every group.
+   stories' own tests, and test what both changed. Save the branch somewhere that lasts, after every group,
+   and bring the watched backlog folder up to it, so that anybody can see what is built.
 8. **Keep joining ahead of building.** Count the groups finished and not yet joined. With two or more waiting, start no new
    builder: join. With none waiting, start another, while the disk and memory have room.
 9. **Start the next group at once.** Never wait idle for a gate or a long test. Heavy work holds back only while tests that go by
@@ -83,6 +85,7 @@ holds wherever a step above says ask, wait or stop.
 
 - 2 or more finished groups are waiting, or one has waited over an hour.
 - Joining a group took over 5 minutes of tests, or longer than the last three did.
+- The backlog that people watch is behind the joined branch, or shows nothing in progress while groups are at work.
 - Two groups changed the same file in more than 3 places.
 - Under a tenth of the disk is free.
 - An agent has run for over 2 hours with no commit.

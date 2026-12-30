@@ -14,11 +14,14 @@
 Pages read: Backlog.md, Backlog-*.md beside it, and a Backlog folder. The form is references/format.md, and where a
 story stands is worked out as the AI Transformation extension works it out. The build order is the table between
 <!-- order --> and <!-- /order --> on Backlog.md: by milestone, then as it already stands, each story after what it needs.
+The counts, --next, --epics and --gate also say when another branch of the wiki on this computer has stories built that are not
+built in this folder. Git is asked for its branches and their pages, and never to fetch or change anything.
 --against takes a number to be an entry's own when it starts a heading, a table row or a list entry.
 Not checked: that a commit exists or built what it says, that a check was run, that a conversion kept a story's meaning.
 Exit 0 nothing wrong (--gate: nothing left to build), 1 problems found (--gate: something left), 2 could not run.
 """
-import argparse, os, re, sys, unicodedata
+import argparse, os, re, subprocess, sys, unicodedata
+from datetime import datetime
 from pathlib import Path
 
 NUM = r"[A-Z][A-Z0-9]{0,9}-[0-9]{1,6}"
@@ -308,6 +311,31 @@ def load(folder):
     except UnicodeDecodeError as e: stop(f"a page is not UTF-8 text: {e}")
 
 
+def further_on(folder, all_, where):
+    """What to say when another branch has stories built that this folder has not; nothing when none has, or this is not in Git."""
+    env = {k: v for k, v in os.environ.items() if k not in ("GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_OBJECT_DIRECTORY", "GIT_NAMESPACE")}
+    env |= {"GIT_OPTIONAL_LOCKS": "0", "GIT_NO_LAZY_FETCH": "1", "GIT_TERMINAL_PROMPT": "0", "LC_ALL": "C"}
+    def git(*args):
+        return subprocess.run(["git", "--no-pager", "-c", "core.quotePath=false", "-c", "core.fsmonitor=false", *args], cwd=folder, env=env, capture_output=True, check=True, timeout=60).stdout.decode("utf-8", "replace")
+    here, best, seen = {n for n in all_ if where[n][0] in BUILT}, None, set()
+    try:
+        since = int(git("log", "-1", "--no-show-signature", "--format=%ct"))
+        refs = git("for-each-ref", "--no-merged=HEAD", "--sort=-committerdate", "--format=%(objectname) %(committerdate:unix) %(refname:short)", "refs/heads", "refs/remotes")
+        for commit, at, branch in (l.split(" ", 2) for l in refs.splitlines()):
+            if commit in seen or len(seen) == 30: continue        # one commit under two names, and the newest thirty
+            seen.add(commit)
+            files = [l.split("\t", 1) for l in git("ls-tree", "-r", commit).splitlines()]
+            files = [(f, about.split()[2]) for about, f in files if about.startswith("100") and re.fullmatch(r"Backlog(-[^/]*)?\.md|Backlog/.*\.md", f)]
+            theirs = read({f[:-3]: git("cat-file", "blob", blob) for f, blob in files})[0]
+            built = {n for n, s in theirs.items() if stands(s, theirs)[0] in BUILT}
+            if len(built - here) > (best[0] if best else 0): best = len(built - here), branch, len(built), len(theirs), int(at)
+    except (OSError, ValueError, subprocess.SubprocessError): return ""
+    if not best: return ""
+    day = lambda t: datetime.fromtimestamp(t).strftime("%Y-%m-%d %H:%M")
+    return (f"BEHIND: branch {best[1]} has {best[0]} built that {'is' if best[0] == 1 else 'are'} not built here: {best[2]} of {best[3]} there, last changed {day(best[4])}. "
+            f"This folder has {len(here)} of {len(all_)}, last changed {day(since)}")
+
+
 def against(old, pages, all_, dropped):
     files = [f for o in old for f in (sorted(o.rglob("*.md")) if o.is_dir() else [o])]
     if not files or not all(f.is_file() for f in files): stop("the old backlog is not there")
@@ -362,17 +390,20 @@ def main():
         for title, some in (("Still to build", left), ("Waiting for somebody", wait), ("Built, and still to be tried", test)):
             if some: print(f"{title}: {len(some)}" + "".join(f"\n  {where[n][0]}{': ' + where[n][1] if where[n][1] else ''} | {say(n)}" for n in some))
         shut = left or a.tried and (wait or test)
+        if behind := further_on(a.folder, all_, where): print(behind)
         print("Something is left." if shut else "Everything that can be built is built." if wait or test else "All of it is built.")
         return 1 if shut else 0
     if a.epics:
         if not groups: stop("the backlog has no epics: one is a heading such as '# Epic: Visitors' over its stories")
         say_epics(all_, where, groups)
+        if behind := further_on(a.folder, all_, where): print(behind)
         return 0
     if a.free:
         print("Next free: " + ", ".join(free(w, a.folder, pages, set(all_) | dropped) for w in a.free))
         return 0
     if a.next:
         print(f"{sum(w in BUILT for w, _ in where.values())} of {len(all_)} built")
+        if behind := further_on(a.folder, all_, where): print(behind)
         for what, title in (("To put right", "To put right"), ("In progress", "In progress"), ("Ready", "Ready, in order"), ("In test", "In test: built, still to be tried")):
             those = [n for n in in_order(all_)[0] if where[n][0] == what]
             print(f"{title}: {len(those)}" + "".join(f"\n  {say(n)}{': ' + where[n][1] if where[n][1] else ''}{' - no acceptance criteria yet' if what == 'Ready' and not all_[n]['checks'] else ''}" for n in those[:10]) + ("\n  ..." if those[10:] else ""))
@@ -408,6 +439,7 @@ def main():
     for what, _ in where.values(): counts[what] = counts.get(what, 0) + 1
     on = len({s["page"] for s in all_.values()})
     print(f"{len(all_)} stories on {on} page{'s' * (on != 1)}: " + ", ".join(f"{v} {k}" for k, v in sorted(counts.items(), key=lambda c: -c[1])))
+    if behind := further_on(a.folder, all_, where): print(behind)
     print(f"{len(bad)} problems, {len(notes)} notes")
     return 1 if bad else 0
 

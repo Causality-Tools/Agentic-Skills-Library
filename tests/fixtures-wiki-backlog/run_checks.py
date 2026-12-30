@@ -5,7 +5,7 @@
 Each case copies worked/, epics/ or features/, changes one thing, runs the script twice and expects the same output both times, a given exit
 code and given words. The fixture itself is never written to. Exit 1 if any case fails. Everything here is synthetic.
 """
-import argparse, hashlib, json, pathlib, re, shutil, subprocess, sys
+import argparse, hashlib, json, os, pathlib, re, shutil, subprocess, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 SCRIPT = HERE.parent.parent / "skills/wiki-backlog/scripts/check_backlog.py"
@@ -141,6 +141,22 @@ def main():
     (folder / "Backlog").mkdir(); (folder / "Backlog/Part.md").write_text("### A-2 In a folder\n*Needs: –*\n\n* It works.\n", encoding="utf-8")
     out = run(folder, ["--write-order"]); text = (folder / "Backlog.md").read_text(encoding="utf-8")
     case("no-milestones", out[0] == 0 and "No milestone" not in text and "| 1 | [A-1 One \\| two](#a-1-one--two) |" in text and "| 2 | A-2 In a folder |" in text, f"{out}\n{text}")
+    # Another branch with more built is said wherever there are counts, never when it has nothing more, and Git is left as it was.
+    folder = work / "branches"
+    shutil.rmtree(folder, ignore_errors=True); shutil.copytree(HERE / "worked", folder)
+    page = folder / "Backlog.md"; text = page.read_text(encoding="utf-8")
+    env = {**os.environ, "GIT_AUTHOR_DATE": "1790000000 +0000", "GIT_COMMITTER_DATE": "1790000000 +0000"}
+    git = lambda *a: subprocess.run(["git", "-c", "user.name=Developer A", "-c", "user.email=a@example.com", "-c", "commit.gpgsign=false", *a], cwd=folder, env=env, capture_output=True, text=True, check=True).stdout
+    asked = (["--next"], ["--gate", "M1"], [])
+    alone = [run(folder, a) for a in asked]
+    git("init", "-q", "-b", "main"); git("add", "-A"); git("commit", "-q", "-m", "x"); git("checkout", "-q", "-b", "joined")
+    page.write_text(text.replace("Doing: Developer A", "Done: abc1234"), encoding="utf-8"); git("commit", "-q", "-a", "-m", "x"); git("checkout", "-q", "main")
+    said = "BEHIND: branch joined has 1 built that is not built here: 6 of 15 there"
+    outs = [run(folder, a) for a in asked]
+    case("behind-another-branch", all(said in o and "This folder has 5 of 15" in o for _, o in outs) and [c for c, _ in outs] == [c for c, _ in alone] and git("status", "--porcelain") == "", str(outs))
+    case("behind-not-for-one-story", "BEHIND" not in run(folder, ["--story", "LW-006"])[1], "")
+    git("merge", "-q", "--ff-only", "joined"); git("branch", "older", "HEAD~1")
+    case("behind-no-longer", not any("BEHIND" in run(folder, a)[1] for a in asked) and not any("BEHIND" in o for _, o in alone), "")
     case("the fixture is as it was", digest(HERE) == before, "")
     print(f"{len(results)} cases, {results.count(False)} FAIL")
     sys.exit(1 if False in results else 0)
