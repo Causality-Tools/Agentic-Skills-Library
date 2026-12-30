@@ -27,7 +27,8 @@ For every builder, reader and joiner. The project's rules are in `<CLAUDE.md or 
 
 ## Commits
 
-One for each story, titled `<how>`. One for what the reader mended. Change the wiki pages that the story makes wrong.
+One for each story, titled `<how>`. One for what the reader mended. Save each at once, so that it isn't only in your copy:
+`git -C <the project's own clone> fetch -q <your copy> HEAD:refs/heads/group-<name>`. It changes no other branch. Change the wiki pages that the story makes wrong.
 
 ## Your report
 

@@ -3,7 +3,7 @@ name: build-velocity
 description: Makes building with Claude quicker and steadier without lowering the standard - measures where the hours go, sizes checks to the change, stops tests growing without need, takes out wasted work, trims Claude's own time, then tracks the pace against a goal every few stories and acts on slips. Use when stories take very different times, the computer is flat out for no clear reason, every change runs every test, a build falls behind, or to set or check a velocity goal. Not for building a story (use story-delivery) or planning which tests run when (use test-strategy).
 metadata:
   category: Delivery
-  version: "0.6"
+  version: "0.7"
   origin: "New in this library"
 ---
 
@@ -64,8 +64,11 @@ Not for: building a story (`story-delivery`); one red or flaky pipeline (`pipeli
 7. **Make the rules hold by themselves.** A rule in a page is usually followed, not always. So the check command itself knows which
    size it is and its limit, logs its minutes, and ends a full one with step 8. It never refuses to go on for want of a full one.
 8. **Track it against a goal.** Copy `assets/Velocity.md` to the project's wiki or docs. The owner sets the goal and the limit,
-   from step 1's figures. After every full check, add `--record <page> --left <stories to build> --found <faults that only
-   the full check found>` to the first command. It writes one row, with the hours left and how far they have slipped.
+   from step 1's figures. After every full check, add `--record <page> --left <stories to build> --found <product faults that
+   only the full check found>` to the first command. It writes one row, with the hours left and how far they have slipped.
+   Tests that were wrong are not product faults: say how many in the last column. `--gates <log>` keeps a gate's minutes out of
+   the next story. **When several groups build at once,** use the script's second git command and `--together`: it gives the
+   minutes for each story joined, after every few joins, as there may be no full check for days.
    - **On goal:** go on. After three in a row, suggest lowering it by a tenth in the next report.
    - **Improving:** go on, and change nothing else yet.
    - **Slipping:** look at the slowest story, change one thing, and write why in the last column.

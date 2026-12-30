@@ -3,7 +3,7 @@ name: parallel-build
 description: Runs a build with several Claude agents at once - groups stories that belong together, gives each group its own copy of the code, a builder and a fresh reader, tests each group once before it is joined, and keeps the main session for planning. Use when one Claude is too slow for the backlog, finished work waits to be joined, agents undo or repeat each other's work, or the main session keeps filling up. Not for building one story (use story-delivery), choosing what is tested when (use test-strategy) or measuring the pace (use build-velocity).
 metadata:
   category: Delivery
-  version: "0.5"
+  version: "0.6"
   origin: "New in this library"
 ---
 
@@ -43,7 +43,8 @@ about six stories ready, one Claude is simpler.
    says. Under 150 lines. Keep it in the project, not a temporary folder. Lessons go in it at once, and old ones come out.
 3. **Mark its stories as started** on the joined branch, then **give each group its own copy**, taken from there, with a tag where it
    began. Save that branch where the backlog's figures are read from (`wiki-backlog`, step 12).
-4. **Build.** Each story is one commit. The builder compiles and runs that story's own tests, and nothing wider.
+4. **Build.** Each story is one commit. The builder compiles and runs that story's own tests, and nothing wider. **Save each commit
+   at once,** as a branch of the group's own in the project's clone: a group may be hours from joining, and a restart can clear its copy.
 5. **Read.** Somebody fresh reads the acceptance criteria and the change, not the builder's report first. They look for what could
    hurt somebody, prove each fault with a failing test, and mend it.
 6. **Finish the group in its own copy, once.** The reader brings in the newest joined work, settles what clashes, and runs the
@@ -58,8 +59,9 @@ about six stories ready, one Claude is simpler.
 10. **Hold a gate** at each milestone, or for two together when each is small, given to one agent. It tests what the
     milestone changed. Everything runs once, in final testing. When the last story of an epic is joined, its `polish` is a group
     like any other, beside the building.
-11. **Keep the main session small.** Reports of under 30 lines, and long output in files. After each gate, write a handover of a
-    page: what is joined, what is under way and where, what is next, what waits for a person.
+11. **Keep the main session small.** Reports of under 30 lines, and long output in files. After each join, write the handover again
+    from nothing, in a page: what is joined, what is under way and where, what is next, what waits for a person, and the rules that
+    hold today. A note put on top of an old one leaves the old rules to be followed.
 
 `assets/streams.js` does steps 4 to 6 as a Claude Code workflow. Fill in its first lines, and pass it the groups.
 
@@ -67,13 +69,14 @@ about six stories ready, one Claude is simpler.
 
 - One joined branch, with one commit for each story and one for what each reader mended.
 - The brief, the workflow script and the handover, in the project.
+- The pace, from `build-velocity` with `--together`, after every few joins.
 - After each group: stories joined, faults the reader found, how long it waited to be joined.
 
 ## Rules
 
 - Nobody changes another group's copy, or the main branch, except the joiner.
 - An agent stops only programs it started, and removes only files it made.
-- Scripts and rules that agents need are kept in the project. A temporary folder can vanish at a restart.
+- Scripts, rules and the plan of what comes next are kept in the project. A temporary folder can vanish at a restart.
 - Do not write a helper script for something the project's commands do. Mend the command.
 - Joining the hundredth group takes no longer than joining the first.
 - Extra agents build more. They do not check the same thing more.
@@ -86,6 +89,7 @@ holds wherever a step above says ask, wait or stop.
 
 - 2 or more finished groups are waiting, or one has waited over an hour.
 - Joining a group took over 5 minutes of tests, or longer than the last three did.
+- 1 or more commits are only in a group's copy, or the handover is older than the last join.
 - The backlog shows nothing in progress while groups are at work.
 - Two groups changed the same file in more than 3 places.
 - Under a tenth of the disk is free.

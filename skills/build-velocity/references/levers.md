@@ -28,6 +28,7 @@ are hundreds of combinations, one test with a table, or one with random values a
 | A test needs a longer limit every month | Find what it waits for: a fixed sleep, two waits in turn, a container started twice |
 | A check is slow the first time only | Build once, before the parts that share it. Never time the first run |
 | The tests are quick, and the check is slow | Time each step. It is often linking, starting, or one part at a time |
+| Every new program is slow to start, or a build slows down week by week | Count the files in the build folder. One project had over a million old ones. Clear it when no build is running, and have the check command say when it has grown |
 | Many small Rust test programs | One test program for each crate, with modules [I]. Run the programs side by side |
 | Many test files in Node, Python or Java | A few at a time in one process. Share a started browser or database |
 
@@ -60,4 +61,4 @@ Only when one Claude's times are steady.
 - Each brings in the others' work just before it joins its own, and runs the small check once, on the result.
 - One plan, held in one place. Locks slowed others down, and so did one Claude who tested and joined everybody's work [G]. So each
   group is tested in its own copy, side by side, and joining only compiles, tries the main path and runs the joined stories' own tests.
-- Start with two. Add one only if stories finished in a day went up.
+- Start with two. Add one only if stories joined in an hour went up: `--together` counts them. Minutes between commits cannot say.

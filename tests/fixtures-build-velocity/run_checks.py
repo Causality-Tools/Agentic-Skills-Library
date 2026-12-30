@@ -69,6 +69,26 @@ def main():
     case("history was rewritten", look("--record", page, "--left", 1, "--found", 0, text=history([10] * 3)), 2, "is not in this history")
     case("left and found are needed", look("--record", page, text=history([10])), 2, "needs --commits, --left and --found")
 
+    # Gates have minutes of their own.
+    log = work / "gates.log"; log.write_text(f"# began, ended\n{T0 + 1260} {T0 + 1260 + 9000} shut\n{T0 + 1300},{T0 + 2000} open\n", encoding="utf-8")
+    case("a gate is no part of a story", look("--gates", log, text=history([10, 10, 170])), 0, "3 of them timed", "longest 20", "gates took 150 minutes")
+    page.write_text(READY, encoding="utf-8"); case("a gate on the page", look("--record", page, "--left", 5, "--found", 0, "--gates", log, text=history([10, 10, 170])), 0, "gates took 150 minutes, in no story's time"); assert rows()[0][5] == "20" and rows()[0][12] == "Gates: 150 minutes."
+    log.write_text("yesterday\n", encoding="utf-8"); case("a gate that cannot be read", look("--gates", log, text=history([10])), 2, "line 1 of the gates")
+
+    # Three groups at once: branches b and c left at 0, and are joined later than some of a's work.
+    c = lambda m, h, parents, title: f"@{T0 + m * 60} {h * 7} [{' '.join(p * 7 for p in parents)}] {title}\n\n10\t0\tsrc/a.ts\n"
+    first = c(0, "0", "", "Start of it all") + c(30, "1", "0", "XY-001 One")
+    later = first.replace(c(30, "1", "0", "XY-001 One"), "") + c(20, "2", "0", "XY-002, XY-003 and XY-004: three") + c(30, "1", "0", "XY-001 One") + c(50, "3", "0", "XY-005 Five") + c(55, "4", "3", "XY-005 mended") + c(60, "5", "124", "Two groups joined")
+    side = lambda *a, text: look("--together", *a, text=text)
+    case("together", side(text=later), 0, "6 commits, 5 stories joined in 1.0 hours", "each story joined: 12, or 5.0 stories an hour", "no story finished: 20 minutes")
+    case("together, with no parents", side(text=history([10])), 2, "needs each commit's parents")
+    case("one at a time, with parents in it", look(text=later), 0, "6 commits, 4 stories")
+    page.write_text(READY, encoding="utf-8"); case("together: the start", side("--record", page, "--left", 9, "--found", 0, text=first), 0, "Start: 30 minutes for each story joined")
+    more = later.replace("XY-005 Five", "XY-005 & XY-006 Five")
+    case("together: work older than the last row, joined after it, counts", side("--record", page, "--left", 4, "--found", 0, text=more), 0, "On goal: 6 minutes for each story joined"); assert rows()[1][1:6] == ["5" * 7, "5", "6", "6", "20"] and rows()[1][12] == "Side by side.", rows()
+    case("together: asked twice", side("--record", page, "--left", 4, "--found", 0, text=more), 0, "0 of 5 stories", "Nothing added")
+    case("together: a break", side(text=later + c(400, "6", "5", "XY-009 Nine")), 0, "1 breaks", "6 stories joined in 1.0 hours")
+
     at = lambda s: f"2026-01-01T10:{s // 60:02d}:{s % 60:02d}.000Z"; use = {"input_tokens": 1000, "cache_read_input_tokens": 49000}
     call = lambda s, i, name, command: {"type": "assistant", "timestamp": at(s), "uuid": f"a{i}", "message": {"id": f"m{i}", "usage": use, "content": [{"type": "tool_use", "id": f"t{i}", "name": name, "input": {"command": command}}]}}
     back = lambda s, i, text="SECRET": {"type": "user", "timestamp": at(s), "uuid": f"b{i}", "message": {"content": [{"type": "tool_result", "tool_use_id": f"t{i}", "content": text}]}}
