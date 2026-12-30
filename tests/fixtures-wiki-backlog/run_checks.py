@@ -141,22 +141,32 @@ def main():
     (folder / "Backlog").mkdir(); (folder / "Backlog/Part.md").write_text("### A-2 In a folder\n*Needs: –*\n\n* It works.\n", encoding="utf-8")
     out = run(folder, ["--write-order"]); text = (folder / "Backlog.md").read_text(encoding="utf-8")
     case("no-milestones", out[0] == 0 and "No milestone" not in text and "| 1 | [A-1 One \\| two](#a-1-one--two) |" in text and "| 2 | A-2 In a folder |" in text, f"{out}\n{text}")
-    # Another branch with more built is said wherever there are counts, never when it has nothing more, and Git is left as it was.
+    # What another branch has started or built is counted, and named; a gate is of the folder alone; and Git is left as it was.
     folder = work / "branches"
     shutil.rmtree(folder, ignore_errors=True); shutil.copytree(HERE / "worked", folder)
     page = folder / "Backlog.md"; text = page.read_text(encoding="utf-8")
     env = {**os.environ, "GIT_AUTHOR_DATE": "1790000000 +0000", "GIT_COMMITTER_DATE": "1790000000 +0000"}
     git = lambda *a: subprocess.run(["git", "-c", "user.name=Developer A", "-c", "user.email=a@example.com", "-c", "commit.gpgsign=false", *a], cwd=folder, env=env, capture_output=True, text=True, check=True).stdout
-    asked = (["--next"], ["--gate", "M1"], [])
-    alone = [run(folder, a) for a in asked]
-    git("init", "-q", "-b", "main"); git("add", "-A"); git("commit", "-q", "-m", "x"); git("checkout", "-q", "-b", "joined")
-    page.write_text(text.replace("Doing: Developer A", "Done: abc1234"), encoding="utf-8"); git("commit", "-q", "-a", "-m", "x"); git("checkout", "-q", "main")
-    said = "BEHIND: branch joined has 1 built that is not built here: 6 of 15 there"
-    outs = [run(folder, a) for a in asked]
-    case("behind-another-branch", all(said in o and "This folder has 5 of 15" in o for _, o in outs) and [c for c, _ in outs] == [c for c, _ in alone] and git("status", "--porcelain") == "", str(outs))
-    case("behind-not-for-one-story", "BEHIND" not in run(folder, ["--story", "LW-006"])[1], "")
-    git("merge", "-q", "--ff-only", "joined"); git("branch", "older", "HEAD~1")
-    case("behind-no-longer", not any("BEHIND" in run(folder, a)[1] for a in asked) and not any("BEHIND" in o for _, o in alone), "")
+    def branch(name, new, start="main"):
+        git("checkout", "-q", "-b", name, start); page.write_text(new, encoding="utf-8"); git("commit", "-q", "-a", "-m", "x"); git("checkout", "-q", "main")
+    ask = lambda *a: run(folder, list(a))[1]
+    git("init", "-q", "-b", "main"); git("add", "-A"); git("commit", "-q", "-m", "x")
+    branch("ideas", text + "\n### LW-300 Not agreed\n*Needs: –*\n\n* It works.\n")
+    alone = ask("--next")
+    case("branches-an-idea-is-not-progress", "With work on" not in alone and "5 of 15 built" in alone, alone)
+    done = text.replace("Doing: Developer A", "Done: abc1234")
+    branch("joined", done + "\n### LW-200 New there\n*Needs: –*\n\n* It works.\n")
+    branch("group", text.replace(FACTS6, "*M1 · P1 · Needs: LW-002, LW-005 · Doing: Developer B*"))
+    seen, gate = ask("--next"), run(folder, ["--gate", "M1"])
+    case("branches-joined", "6 of 16 built\nWith work on joined, group that this folder does not have yet" in seen and "In progress: 1\n  LW-006" in seen, seen)
+    case("branches-one-story", "In progress: Developer B" in ask("--story", "LW-006") and "needs LW-005 Change the date (Backlog, M1): Done" in ask("--story", "LW-006"), ask("--story", "LW-006"))
+    case("branches-gate-is-the-folder", gate[0] == 1 and "4 of 8 built" in gate[1] and "Counted in this folder alone: there is more on joined, group" in gate[1], gate[1])
+    checked = run(folder, [])
+    case("branches-counted", checked[0] == 0 and "16 stories on 1 page" in checked[1] and "0 problems" in checked[1] and git("status", "--porcelain") == "", checked[1])
+    page.write_text(text.replace(FACTS6, "*M1 · P1 · Could · Needs: LW-002, LW-005*"), encoding="utf-8")
+    case("branches-never-taken-back", "6 of 16 built" in ask("--next") and "In progress: Developer B" in ask("--story", "LW-006"), ask("--next"))
+    git("checkout", "-q", "--", "."); git("merge", "-q", "--ff-only", "joined"); git("branch", "-q", "-D", "group")
+    case("branches-merged", "6 of 16 built" in ask("--next") and "With work on" not in ask("--next"), ask("--next"))
     case("the fixture is as it was", digest(HERE) == before, "")
     print(f"{len(results)} cases, {results.count(False)} FAIL")
     sys.exit(1 if False in results else 0)

@@ -3,7 +3,7 @@ name: wiki-backlog
 description: Starts, converts, keeps and checks a backlog written in the project's own wiki - epics, features and user stories, whose status is worked out from a line of facts, so AI Transformation shows it. Use when asked to start a backlog in the wiki, turn a Claude backlog, table, tick list or issue list into a trackable one, say what is next, ready, in progress, in test or done in it, or whether a milestone is finished, or mark a story started, built or tried. Not for an Azure DevOps backlog (use backlog), shaping stories from requirements (use backlog-shaping) or building them (use story-delivery).
 metadata:
   category: AI Transformation
-  version: "0.6"
+  version: "0.7"
   origin: "New in this library"
 ---
 
@@ -44,7 +44,7 @@ them in this form); the building itself (`story-delivery`, which records with th
    feature is done; `--story T-0103` for one story and what
    it needs; `--gate M1` for what can still be built in a milestone, with `--tried` for what is still to be tried as well;
    `--free T-E01 BUG` for the next free numbers. Say what the script says, in words. Read whole pages only if that is not enough.
-   **`BEHIND`** means another branch has more built than this folder: say so first, and give that branch's figures too.
+   It counts what the wiki's other branches have started or built too, and names them. `--gate` counts this folder alone.
 
 **Start one**
 
@@ -75,12 +75,11 @@ them in this form); the building itself (`story-delivery`, which records with th
 
 **When several build at once**
 
-12. **One folder is the one people watch**: the wiki's own clone, which AI Transformation reads. Builders work in copies, so nothing
-    they write shows there until it is joined. The session that shares out the work keeps that folder true:
+12. AI Transformation and the script read every branch in the wiki's own clone, whichever one its folder is on. They cannot see a copy
+    elsewhere, so the session that shares out the work puts its commits in that clone, as a branch:
     - **Before a group starts**, add `Doing: <who>` to each of its stories on the joined branch, commit, and only then make its copy.
     - **When a group is joined**, `Doing` is gone and `Done` is there, or the story goes back to having neither.
-    - **After each**, bring the watched folder up to the joined branch, with `git merge --ff-only <joined branch>`. If that is refused,
-      or somebody has changes there, leave it as it is and say so. `BEHIND` shows when this was forgotten.
+    - **After each**, save the joined branch to that clone. Nothing has to be merged into the folder for the figures to be right.
 
 ## Outputs
 

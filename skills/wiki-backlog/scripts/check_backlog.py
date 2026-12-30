@@ -14,14 +14,13 @@
 Pages read: Backlog.md, Backlog-*.md beside it, and a Backlog folder. The form is references/format.md, and where a
 story stands is worked out as the AI Transformation extension works it out. The build order is the table between
 <!-- order --> and <!-- /order --> on Backlog.md: by milestone, then as it already stands, each story after what it needs.
-The counts, --next, --epics and --gate also say when another branch of the wiki on this computer has stories built that are not
-built in this folder. Git is asked for its branches and their pages, and never to fetch or change anything.
+The counts, --next, --epics and --story include what other branches of the wiki on this computer have started or built, and say
+which; problems, --gate and --write-order are of this folder alone. Git is asked for branches and pages, never to fetch or change.
 --against takes a number to be an entry's own when it starts a heading, a table row or a list entry.
 Not checked: that a commit exists or built what it says, that a check was run, that a conversion kept a story's meaning.
 Exit 0 nothing wrong (--gate: nothing left to build), 1 problems found (--gate: something left), 2 could not run.
 """
 import argparse, os, re, subprocess, sys, unicodedata
-from datetime import datetime
 from pathlib import Path
 
 NUM = r"[A-Z][A-Z0-9]{0,9}-[0-9]{1,6}"
@@ -311,29 +310,64 @@ def load(folder):
     except UnicodeDecodeError as e: stop(f"a page is not UTF-8 text: {e}")
 
 
-def further_on(folder, all_, where):
-    """What to say when another branch has stories built that this folder has not; nothing when none has, or this is not in Git."""
+def far(s):
+    """How far along a story is by its own facts: tried or with nothing to try, built, started, or none of them."""
+    return 0 if not s or s["wrong"] else (2 if s["then"] and not s["checked"] else 3) if s["done"] is not None else 1 if s["doing"] is not None else 0
+
+
+def same(a, b): return bool(b) and all(a[k] == b[k] for k in ("title", "facts", "text"))
+
+
+def across(folder, mine):
+    """The backlog with what the wiki's other branches on this computer add, as the extension reads it, and their names.
+    `mine` is what the folder's own pages hold, and is given back when nothing is further on or this is not in Git."""
     env = {k: v for k, v in os.environ.items() if k not in ("GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_OBJECT_DIRECTORY", "GIT_NAMESPACE")}
     env |= {"GIT_OPTIONAL_LOCKS": "0", "GIT_NO_LAZY_FETCH": "1", "GIT_TERMINAL_PROMPT": "0", "LC_ALL": "C"}
     def git(*args):
         return subprocess.run(["git", "--no-pager", "-c", "core.quotePath=false", "-c", "core.fsmonitor=false", *args], cwd=folder, env=env, capture_output=True, check=True, timeout=60).stdout.decode("utf-8", "replace")
-    here, best, seen = {n for n in all_ if where[n][0] in BUILT}, None, set()
-    try:
-        since = int(git("log", "-1", "--no-show-signature", "--format=%ct"))
-        refs = git("for-each-ref", "--no-merged=HEAD", "--sort=-committerdate", "--format=%(objectname) %(committerdate:unix) %(refname:short)", "refs/heads", "refs/remotes")
-        for commit, at, branch in (l.split(" ", 2) for l in refs.splitlines()):
-            if commit in seen or len(seen) == 30: continue        # one commit under two names, and the newest thirty
-            seen.add(commit)
+    known = {}
+    def held(commit):
+        if commit not in known:
             files = [l.split("\t", 1) for l in git("ls-tree", "-r", commit).splitlines()]
             files = [(f, about.split()[2]) for about, f in files if about.startswith("100") and re.fullmatch(r"Backlog(-[^/]*)?\.md|Backlog/.*\.md", f)]
-            theirs = read({f[:-3]: git("cat-file", "blob", blob) for f, blob in files})[0]
-            built = {n for n, s in theirs.items() if stands(s, theirs)[0] in BUILT}
-            if len(built - here) > (best[0] if best else 0): best = len(built - here), branch, len(built), len(theirs), int(at)
-    except (OSError, ValueError, subprocess.SubprocessError): return ""
-    if not best: return ""
-    day = lambda t: datetime.fromtimestamp(t).strftime("%Y-%m-%d %H:%M")
-    return (f"BEHIND: branch {best[1]} has {best[0]} built that {'is' if best[0] == 1 else 'are'} not built here: {best[2]} of {best[3]} there, last changed {day(best[4])}. "
-            f"This folder has {len(here)} of {len(all_)}, last changed {day(since)}")
+            known[commit] = read({f[:-3]: git("cat-file", "blob", blob) for f, blob in files})
+        return known[commit]
+    try:
+        refs = git("for-each-ref", "--no-merged=HEAD", "--sort=-committerdate", "--format=%(objectname) %(committerdate:unix) %(refname:short)", "refs/heads", "refs/remotes")
+        head, tips, newest, branches = git("rev-parse", "--verify", "HEAD^{commit}").strip(), {}, None, []
+        for commit, at, name in (l.split(" ", 2) for l in refs.splitlines()):
+            newest = newest or int(at)      # one left alone for 30 days beside the newest is taken to be given up
+            if commit not in tips and len(tips) < 30 and int(at) >= newest - 30 * 86400: tips[commit] = name
+        for commit, name in tips.items():
+            try: left = git("merge-base", "HEAD", commit).strip()
+            except subprocess.CalledProcessError: continue      # it shares no history with this one
+            branches.append((name, held(commit), held(left), left == head))
+        committed = held(head)
+    except (OSError, ValueError, subprocess.SubprocessError): return mine, []
+    # A branch with all that is here and more built is the backlog itself: its new stories, its order and its epics.
+    def further(b):     # how many it has built that are not built here, and then how many it has brought on at all
+        on = [far(s) for n, s in b[1][0].items() if far(s) > far(mine[0].get(n))]
+        return sum(f > 1 for f in on), len(on)
+    lead = max((b for b in branches if b[3] and further(b)[1]), key=further, default=None)
+    base = lead[1] if lead else mine
+    all_, names, dropped, nearly, groups = dict(base[0]), *base[1:]
+    out = [lead[0]] if lead else []
+    def group_in(theirs, at):
+        if at is None: return None
+        level, name, within = theirs[at]; parent = group_in(theirs, within)
+        return next((i for i, g in enumerate(groups) if (g[0], g[1].lower(), g[2]) == (level, name.lower(), parent)), None)
+    def add(theirs, was, name=None):
+        for n, s in theirs[0].items():
+            now = all_.get(n)
+            if same(s, was[0].get(n)) or now and same(s, now): continue
+            # What is being written here counts as it is written. One that only another branch has is a proposal until it is started.
+            if far(s) < far(now) if name is None else far(s) <= far(now): continue
+            all_[n] = {**s, "group": now["group"] if now else group_in(theirs[4], s["group"])}
+            if name and name not in out: out.append(name)
+    if lead: add(mine, committed)
+    for b in branches:
+        if b is not lead: add(b[1], b[2], b[0])
+    return ((all_, names, dropped, nearly, groups), out) if out else (mine, [])
 
 
 def against(old, pages, all_, dropped):
@@ -374,6 +408,9 @@ def main():
     pages = load(a.folder)
     all_, names, dropped, nearly, groups = read(pages)
     if not all_: stop("no story was found: a story is a heading such as '### T-0101 Its title', with a line of facts under it. A list in another form is converted first")
+    whole, a.also = across(a.folder, (all_, names, dropped, nearly, groups))
+    also = f"With work on {', '.join(a.also)} that this folder does not have yet"
+    if a.story or a.epics or a.next: all_, names, dropped, nearly, groups = whole
     where = {n: stands(s, all_) for n, s in all_.items()}
     say = lambda n: f"{n} {all_[n]['title']} ({', '.join([all_[n]['page'], *([all_[n]['milestone']] if all_[n]['milestone'] else [])])})"
     if a.story:
@@ -390,20 +427,19 @@ def main():
         for title, some in (("Still to build", left), ("Waiting for somebody", wait), ("Built, and still to be tried", test)):
             if some: print(f"{title}: {len(some)}" + "".join(f"\n  {where[n][0]}{': ' + where[n][1] if where[n][1] else ''} | {say(n)}" for n in some))
         shut = left or a.tried and (wait or test)
-        if behind := further_on(a.folder, all_, where): print(behind)
+        if a.also: print(f"Counted in this folder alone: there is more on {', '.join(a.also)}")
         print("Something is left." if shut else "Everything that can be built is built." if wait or test else "All of it is built.")
         return 1 if shut else 0
     if a.epics:
         if not groups: stop("the backlog has no epics: one is a heading such as '# Epic: Visitors' over its stories")
         say_epics(all_, where, groups)
-        if behind := further_on(a.folder, all_, where): print(behind)
+        if a.also: print(also)
         return 0
     if a.free:
         print("Next free: " + ", ".join(free(w, a.folder, pages, set(all_) | dropped) for w in a.free))
         return 0
     if a.next:
-        print(f"{sum(w in BUILT for w, _ in where.values())} of {len(all_)} built")
-        if behind := further_on(a.folder, all_, where): print(behind)
+        print(f"{sum(w in BUILT for w, _ in where.values())} of {len(all_)} built" + (f"\n{also}" if a.also else ""))
         for what, title in (("To put right", "To put right"), ("In progress", "In progress"), ("Ready", "Ready, in order"), ("In test", "In test: built, still to be tried")):
             those = [n for n in in_order(all_)[0] if where[n][0] == what]
             print(f"{title}: {len(those)}" + "".join(f"\n  {say(n)}{': ' + where[n][1] if where[n][1] else ''}{' - no acceptance criteria yet' if what == 'Ready' and not all_[n]['checks'] else ''}" for n in those[:10]) + ("\n  ..." if those[10:] else ""))
@@ -435,11 +471,12 @@ def main():
         bad, notes = bad + more[0], notes + more[1]
     for b in bad: print(f"WRONG {b}")
     for n in notes: print(f"note  {n}")
-    counts = {}
+    all_ = whole[0] if a.also else all_
+    counts, where = {}, {n: stands(s, all_) for n, s in all_.items()}
     for what, _ in where.values(): counts[what] = counts.get(what, 0) + 1
     on = len({s["page"] for s in all_.values()})
     print(f"{len(all_)} stories on {on} page{'s' * (on != 1)}: " + ", ".join(f"{v} {k}" for k, v in sorted(counts.items(), key=lambda c: -c[1])))
-    if behind := further_on(a.folder, all_, where): print(behind)
+    if a.also: print(also)
     print(f"{len(bad)} problems, {len(notes)} notes")
     return 1 if bad else 0
 
