@@ -3,7 +3,7 @@ name: parallel-build
 description: Runs a build with several Claude agents at once - groups stories that belong together, gives each group its own copy of the code, a builder and a fresh reader, tests each group once before it is joined, and keeps the main session for planning. Use when one Claude is too slow for the backlog, finished work waits to be joined, agents undo or repeat each other's work, or the main session keeps filling up. Not for building one story (use story-delivery), choosing what is tested when (use test-strategy) or measuring the pace (use build-velocity).
 metadata:
   category: Delivery
-  version: "0.4"
+  version: "0.5"
   origin: "New in this library"
 ---
 
@@ -56,7 +56,8 @@ about six stories ready, one Claude is simpler.
 9. **Start the next group at once.** Never wait idle for a gate or a long test. Heavy work holds back only while tests that go by
    a real clock are running.
 10. **Hold a gate** at each milestone, or for two together when each is small, given to one agent. It tests what the
-    milestone changed. Everything runs once, in final testing.
+    milestone changed. Everything runs once, in final testing. When the last story of an epic is joined, its `polish` is a group
+    like any other, beside the building.
 11. **Keep the main session small.** Reports of under 30 lines, and long output in files. After each gate, write a handover of a
     page: what is joined, what is under way and where, what is next, what waits for a person.
 
