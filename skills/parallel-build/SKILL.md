@@ -3,7 +3,7 @@ name: parallel-build
 description: Runs a build with several Claude agents at once - groups stories that belong together, gives each group its own copy of the code, a builder and a fresh reader, tests each group once before it is joined, and keeps the main session for planning. Use when one Claude is too slow for the backlog, finished work waits to be joined, agents undo or repeat each other's work, or the main session keeps filling up. Not for building one story (use story-delivery), choosing what is tested when (use test-strategy) or measuring the pace (use build-velocity).
 metadata:
   category: Delivery
-  version: "0.1"
+  version: "0.2"
   origin: "New in this library"
 ---
 
@@ -46,14 +46,15 @@ about six stories ready, one Claude is simpler.
 5. **Read.** Somebody fresh reads the acceptance criteria and the change, not the builder's report first. They look for what could
    hurt somebody, prove each fault with a failing test, and mend it.
 6. **Finish the group in its own copy, once.** The reader brings in the newest joined work, settles what clashes, and runs the
-   *Group done* check. This is what keeps joining short: it happens side by side, not in a queue.
-7. **Join.** If nothing was joined since step 6, it goes in as it is. If something was, compile, run the smoke test, and test only
-   what both changed. Save the branch somewhere that lasts, after every group.
+   *Group done* check: what the group changed, within its limit, never a whole package. This is what keeps joining short: it happens side by side, not in a queue.
+7. **Join.** If nothing was joined since step 6, it goes in as it is. If something was, compile, run the smoke test and the joined
+   stories' own tests, and test what both changed. Save the branch somewhere that lasts, after every group.
 8. **Keep joining ahead of building.** Count the groups finished and not yet joined. With two or more waiting, start no new
    builder: join. With none waiting, start another, while the disk and memory have room.
 9. **Start the next group at once.** Never wait idle for a gate or a long test. Heavy work holds back only while tests that go by
    a real clock are running.
-10. **Hold a gate** at each milestone, or for two together when each is small, given to one agent.
+10. **Hold a gate** at each milestone, or for two together when each is small, given to one agent. It tests what the
+    milestone changed. Everything runs once, in final testing.
 11. **Keep the main session small.** Reports of under 30 lines, and long output in files. After each gate, write a handover of a
     page: what is joined, what is under way and where, what is next, what waits for a person.
 
@@ -71,6 +72,7 @@ about six stories ready, one Claude is simpler.
 - An agent stops only programs it started, and removes only files it made.
 - Scripts and rules that agents need are kept in the project. A temporary folder can vanish at a restart.
 - Do not write a helper script for something the project's commands do. Mend the command.
+- Joining the hundredth group takes no longer than joining the first.
 - Extra agents build more. They do not check the same thing more.
 - Never push, unless the project's rules say when. Never by force.
 
@@ -80,6 +82,7 @@ Flag these. Whether work then pauses or carries on is for the person's own rules
 holds wherever a step above says ask, wait or stop.
 
 - 2 or more finished groups are waiting, or one has waited over an hour.
+- Joining a group took over 5 minutes of tests, or longer than the last three did.
 - Two groups changed the same file in more than 3 places.
 - Under a tenth of the disk is free.
 - An agent has run for over 2 hours with no commit.

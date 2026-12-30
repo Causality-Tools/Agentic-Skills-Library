@@ -20,8 +20,9 @@ For every builder, reader and joiner. The project's rules are in `<CLAUDE.md or 
 
 - **Builder:** it compiles, and your own story's tests, by name. See each test fail first. Nothing wider.
 - **Reader:** only the tests that prove or mend a fault. Then finish the group once: bring in the newest joined work, and run
-  `<the Group done command>`.
-- **Joiner:** `<compile and smoke test>`, and what two groups both changed.
+  `<the Group done command>`. It tests what the group changed. If it goes over its limit, say so in your report.
+- **Joiner:** `<compile and smoke test>`, the joined stories' own tests, and what two groups both changed.
+- Never run a whole package or everything "to be sure". That happens once, in final testing.
 - While `<file>` exists, tests that go by a real clock are running. Read and write, and start nothing heavy.
 
 ## Commits

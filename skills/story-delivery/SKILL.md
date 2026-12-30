@@ -3,7 +3,7 @@ name: story-delivery
 description: Takes an agreed backlog story from picked to built, checked, recorded and committed, then goes straight on to the next one until the agreed run of stories ends - proposing the run before building, a test for each acceptance criterion, quick checks as each story lands and the full checks once at the end. Use when picking up, building, verifying, committing or recording a backlog story, or proposing or planning the next run of agreed stories. Not for turning requirements into epics and stories (use backlog-shaping), and not for keeping documentation pages true (use software-workspace-wiki).
 metadata:
   category: Delivery
-  version: "0.5"
+  version: "0.6"
   origin: "Generalised from a project's own story skill (Causal Companion, companion-story)"
 ---
 
@@ -27,7 +27,7 @@ several agents building at once (`parallel-build`).
 - The backlog: where stories live and how their state is written.
 - **An agreed arc**: an ordered run of stories the owner has said yes to. Without one, start at step 1. If the owner has said to build it all, the arc is the whole backlog.
 - The project's checks, in two tiers: the quick ones for a story (compile, type check, the tests it touches) and
-  the full gate for the end (every test, and anything slow).
+  the gate for the end (the tests of what the arc changed, a smoke test, and anything slow that the arc went near).
 
 ## Steps
 
@@ -46,7 +46,7 @@ several agents building at once (`parallel-build`).
    question is asked in the running text with a recommendation, and work goes on from the recommendation. A story
    that cannot go on without the owner is flagged. A new finding goes to the backlog as a proposal; it is not
    built.
-7. **At the arc's end, once**: run the full gate over everything built and fix what it finds; then anything slow
+7. **At the arc's end, once**: run the gate over what the arc changed and fix what it finds; then anything slow
    or live (a look at the real app, a smoke test). Report what was built and its commits, what is owed, and the
    decisions waiting for the owner.
 
@@ -60,7 +60,7 @@ several agents building at once (`parallel-build`).
 
 - Never build a story the owner has not agreed, and never widen one quietly: the extra goes to the backlog.
 - Never push, and never mark your own work accepted.
-- The full gate runs once, at the end. Running it for every story spends the time the arc needs. In a long arc it also runs
+- The gate runs once, at the end. Every test there is runs only in final testing, before a release. Running it for every story spends the time the arc needs. In a long arc it also runs
   where the project's testing page says, such as at each milestone (`test-strategy`). After a failure, run what failed and what
   the mend touches, not all of it again.
 - When building in parallel, work in a separate working tree or on files nobody else is touching.

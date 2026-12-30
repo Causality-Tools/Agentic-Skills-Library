@@ -33,6 +33,10 @@ sorting was by the words in the log, so take each figure as near, not exact.
   the builder had tested. A finished story waited nearly three hours. That was the narrowest place in the whole build.
 - One gate was begun from the start four times in an afternoon, 30 to 42 minutes a time. The parts that failed were a few tests each
   time. Many had failed only because of the busy computer.
+- **The cost of a story climbed with the product.** The check for one story ran every test in the main language, and after five stories
+  it refused to go on until everything had run. The checks in each gate took 7 minutes at first, then 9, 17, 18 and 24. The last two
+  gates took 42 and 59 minutes in all. One story's join ran all 554 tests of the largest part. Rules on a page had not changed this,
+  because it was written in the check command.
 - Tests of the checking tools grew to be the longest part that did not go by a clock: 10 minutes at each gate.
 
 ## What others say
@@ -46,4 +50,8 @@ sorting was by the words in the log, so take each figure as near, not exact.
 ## Not known
 
 Nobody has timed this plan against the one it replaced on the same work. The two halves of a gate, and joining with only a smoke
-test, are reasoned from the figures above and have not been proved. Watch the faults that reach a gate, and move a check back if they rise.
+test and the joined stories' own tests, and a gate that runs only what its milestone changed, are reasoned from the figures above and have not been proved. The limits in minutes are
+judgement. Watch the faults that reach a gate, and move a check back if they rise.
+
+**The price of a flat cost:** a fault in a part that nobody changed may wait for the final test, and then there is more to look through
+to find its cause. On this project one join broke seven tests of the story being joined, with one cause. That is why joining runs them.

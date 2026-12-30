@@ -174,7 +174,7 @@ else is installed, and no script contacts anything.
 | [`parallel-build`](skills/parallel-build/SKILL.md) | How do several agents build one product at once, without waiting for each other or doing work twice? |  |
 | [`release-notes`](skills/release-notes/SKILL.md) | What changed in this version for the people who use it, what must they do about it, and can every line be shown? |  |
 | [`story-delivery`](skills/story-delivery/SKILL.md) | What is the next story, and how do I take it from agreed to built, checked, recorded and committed? |  |
-| [`test-strategy`](skills/test-strategy/SKILL.md) | Which tests run, when, and who runs them, so that each fault is caught once, as cheaply as it can be? |  |
+| [`test-strategy`](skills/test-strategy/SKILL.md) | Which tests run, when, and who runs them, so that each fault is caught once, and story 250 costs no more to test than story 25? |  |
 
 ### Docs & diagrams
 

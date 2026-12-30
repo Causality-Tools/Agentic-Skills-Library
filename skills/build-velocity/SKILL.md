@@ -3,7 +3,7 @@ name: build-velocity
 description: Makes building with Claude quicker and steadier without lowering the standard - measures where the hours go, sizes checks to the change, stops tests growing without need, takes out wasted work, trims Claude's own time, then tracks the pace against a goal every few stories and acts on slips. Use when stories take very different times, the computer is flat out for no clear reason, every change runs every test, a build falls behind, or to set or check a velocity goal. Not for building a story (use story-delivery) or planning which tests run when (use test-strategy).
 metadata:
   category: Delivery
-  version: "0.5"
+  version: "0.6"
   origin: "New in this library"
 ---
 
@@ -46,10 +46,11 @@ Not for: building a story (`story-delivery`); one red or flaky pipeline (`pipeli
    | Size | When | What runs |
    |---|---|---|
    | Quick | While writing | This story's own tests |
-   | Small | Once, for each story or each group of them | What changed and what depends on it, and the fast rules. Aim for about a minute |
-   | Full | When the owner says: at each milestone, or every few stories | Every test and check. After a failure, only what failed and what the mends touch |
+   | Small | Once, for each story or each group of them | What changed and what calls it directly, and the fast rules. Never a whole package |
+   | Full | When the owner says, such as at a milestone | What changed since the last one, and a smoke test. After a failure, only what failed and what the mends touch |
    | Release | At the end, or before it is given to anybody | Everything from a clean copy, and a reader who did not write it |
 
+   Each size has a limit in minutes that does not rise as the product grows: story 250 costs no more to check than story 25.
    Whatever the owner named under *Needs* runs its full tests whenever a story goes near it.
 4. **Give new tests a budget.** One test for each acceptance criterion, at the lowest level that can fail for it. Before
    adding one, look for a test that already fails for the same reason, and extend it. A bug adds one test. None for a
@@ -61,7 +62,7 @@ Not for: building a story (`story-delivery`); one red or flaky pipeline (`pipeli
 6. **Trim Claude's own half.** Try one effort level lower for routine stories. Keep a story to one sitting. Start a fresh
    session from a short written handover, rather than carry a long one on. Keep the project's rules short.
 7. **Make the rules hold by themselves.** A rule in a page is usually followed, not always. So the check command itself knows which
-   size it is, says how many stories there are since the last full one, and ends a full one with step 8.
+   size it is and its limit, logs its minutes, and ends a full one with step 8. It never refuses to go on for want of a full one.
 8. **Track it against a goal.** Copy `assets/Velocity.md` to the project's wiki or docs. The owner sets the goal and the limit,
    from step 1's figures. After every full check, add `--record <page> --left <stories to build> --found <faults that only
    the full check found>` to the first command. It writes one row, with the hours left and how far they have slipped.
@@ -100,6 +101,7 @@ holds wherever a step above says ask, wait or stop.
 - The full check finds two or more faults in five stories that the small one missed. The small check is too small.
 - Fewer than 10 stories can be timed. Say so, and give no trend.
 - A change would leave out a check that a law, a contract or a customer asks for: keep that check.
+- Test minutes for each story rose by over a fifth since the last full check: the cost is climbing with the product.
 - The hours left have grown by over a fifth because stories were added. Say so in the next report.
 
 ## Next
