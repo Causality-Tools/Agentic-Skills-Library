@@ -29,11 +29,11 @@ runs fail for no reason.
 
 - **Fewer tests or better ones?** C says that the number hardly mattered. K says that the checks decide everything. Both
   can be true: what counts is a check that notices the wrong result, not how many there are.
-- **Perfect commits?** G let small errors through for speed. K had to become stricter when old features kept breaking. The
-  small check and a full one every five stories sit between the two. Move the five if the figures say so.
+- **Perfect commits?** G let small errors through for speed. K had to become stricter when old features kept breaking. A
+  small check, and a full one as often as the owner says, sit between the two. Move it if the figures say so.
 
 ## Not found
 
-No study here timed one Claude on one person's computer, compared five stories between full checks with any other number, or
+No study here timed one Claude on one person's computer, compared one distance between full checks with another, or
 said how many parts to run at once. Nor is there a source for twenty stories in the forecast, or two slips before
 stopping. All are starting points, and the Velocity page is there to test them.

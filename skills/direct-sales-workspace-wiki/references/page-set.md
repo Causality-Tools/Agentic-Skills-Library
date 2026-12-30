@@ -119,7 +119,7 @@ to a page; then the final check. Registers are not page changes. Take each defau
   restored, a page back to the stage definition, a gap line, a page put in the index). What a reference only
   permits ("may"), new pages, renames and moves wait, listed.
 - **A stop** (SKILL.md) is listed with its question, and the run goes on with what does not depend on it. A
-  wiki readable outside the sales team holds the whole run; an export that cannot be trusted holds the
-  pipeline figures; 2 versions of the stage definition hold the playbook and pipeline.
+  wiki readable outside the sales team touches everything; an export that cannot be trusted touches the
+  pipeline figures; 2 versions of the stage definition touch the playbook and pipeline.
 
 Commit nothing. The reply shows the structure or change list, every default taken, the stops and what waits.

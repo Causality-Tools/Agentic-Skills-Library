@@ -7,7 +7,7 @@ letter in brackets is a source in `evidence.md`. A change with no letter is ordi
 
 | The sign | The change | What it risks |
 |---|---|---|
-| One line changed, and most of the checks ran | Small check: what changed and what depends on it [A, B] | A fault elsewhere is seen up to five stories later |
+| One line changed, and most of the checks ran | Small check: what changed and what depends on it [A, B] | A fault elsewhere is seen only at the next full check |
 | More test than product, and rising | A budget for new tests (step 4) [C, D] | A gap, if the criteria were poor. Mend the criteria |
 | Many tests fail for one fault | Keep the lowest one that names the fault. List the rest for the owner | Two tests can look alike and differ. Break the code once to see |
 | Hours go on breaking code on purpose | Only changed lines, only what could hurt somebody, one break a line [E] | A weak test elsewhere is found later |
@@ -56,6 +56,7 @@ Only when one Claude's times are steady.
 - Each has its own working copy and its own part of the code. Two with one shared file will undo each other's work [K, G].
 - Two small checks at the same moment share the processors. Time them together: if one after the other is quicker, let
   them take turns.
-- Each brings in the others' work just before it joins its own, and runs the small check again on the result.
-- One plan, held in one place. Locks and a separate Claude to join the work slowed others down [G].
+- Each brings in the others' work just before it joins its own, and runs the small check once, on the result.
+- One plan, held in one place. Locks slowed others down, and so did one Claude who tested and joined everybody's work [G]. So each
+  group is tested in its own copy, side by side, and joining only compiles and tries the main path.
 - Start with two. Add one only if stories finished in a day went up.

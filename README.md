@@ -171,8 +171,10 @@ else is installed, and no script contacts anything.
 | --- | --- | --- |
 | [`backlog-shaping`](skills/backlog-shaping/SKILL.md) | What exactly will the team build, in stories small enough to finish and clear enough to test, and does every requirement have one? |  |
 | [`build-velocity`](skills/build-velocity/SKILL.md) | Where do the hours go when Claude builds, what should change, and is the pace holding to its goal? | 1 |
+| [`parallel-build`](skills/parallel-build/SKILL.md) | How do several agents build one product at once, without waiting for each other or doing work twice? |  |
 | [`release-notes`](skills/release-notes/SKILL.md) | What changed in this version for the people who use it, what must they do about it, and can every line be shown? |  |
 | [`story-delivery`](skills/story-delivery/SKILL.md) | What is the next story, and how do I take it from agreed to built, checked, recorded and committed? |  |
+| [`test-strategy`](skills/test-strategy/SKILL.md) | Which tests run, when, and who runs them, so that each fault is caught once, as cheaply as it can be? |  |
 
 ### Docs & diagrams
 

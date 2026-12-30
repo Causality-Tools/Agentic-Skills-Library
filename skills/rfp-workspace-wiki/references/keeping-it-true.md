@@ -69,8 +69,8 @@ the source says with its ref, and the action from the table. Write a contact det
   changes. List, Stop and Propose items wait for their answer.
 - **Nobody can answer** (an unattended run): write the same full list where the run's output goes (its reply, or
   the report file the request names) before the first edit, and say no one has confirmed it. Then make the same
-  Fix, Fix the pointer, Fix the page and Add changes; List, Stop and Propose items wait, listed. A Stop holds only
-  what depends on it, except the stops SKILL.md marks as holding the whole run.
+  Fix, Fix the pointer, Fix the page and Add changes; List, Stop and Propose items wait, listed. A flag touches
+  only what depends on it, except those that SKILL.md says touch everything. Whether work waits is for the person's own rules.
 
 The reply ends with the same list, each item marked done or waiting, and for whom by role.
 

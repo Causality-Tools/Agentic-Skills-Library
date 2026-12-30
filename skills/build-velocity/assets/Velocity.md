@@ -3,6 +3,7 @@ script, and nobody changes a row's figures afterwards.
 
 Goal: ? minutes · Limit: ? minutes · Every: 5 stories
 
+- **Every** is the fewest stories that make a row. Where the full check runs only at a milestone, set it to the smallest milestone.
 - **Goal** is for the middle story: half are quicker. **Limit** is for any one story. Minutes are those between stories' commits, so a
   milestone's own checks count in the story after it.
 - **Found late** is how many faults the full check found that the small checks had missed. Pace does not count as good without it.
