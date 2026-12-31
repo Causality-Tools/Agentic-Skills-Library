@@ -8,7 +8,8 @@
     python3 -I scripts/measure.py --session <session>.jsonl [...]
 
 --commits   a story is a commit whose title starts with a number such as T-0103. --story '<pattern>' changes that.
-            Its minutes are those since the story before, so work committed between two stories counts in the second. A story
+            A bug's or a decision's number (BUG, TD, ADR, CVE) is none, and a story named again, as when it is mended, counts once.
+            --backlog <wiki folder> counts only the stories on that backlog, which is surest. Its minutes are those since the story before, so work committed between two stories counts in the second. A story
             with a gap of over --pause minutes in it (default 120) had a break, and is not timed. --tests '<pattern>' says
             which files are tests. Hours left are worked out from the last 20 stories: five are too few for that.
 --together  when several groups build at once, the minutes between two commits say nothing about one story. So it counts the stories
@@ -28,8 +29,9 @@ Exit 0 done, whatever the pace; 2 could not run.
 """
 import argparse, json, re, statistics, sys
 from datetime import datetime, timezone
+from pathlib import Path
 
-STORY = r"[A-Z][A-Z0-9]{0,9}-[0-9]{1,6}\b"
+STORY = r"(?!(?:BUG|TD|ADR|CVE)-)[A-Z][A-Z0-9]{0,9}-[0-9]{1,6}\b"
 TESTS = r"(^|/)(tests?|testing|__tests__|spec|specs|fixtures[^/]*)/|[._-](test|spec)s?\.[a-z]+$|(^|/)test_[^/]*$"
 CODE = r"\.(rs|tsx?|m[jt]s|c[jt]s|jsx?|py|go|java|kt|cs|rb|php|swift|c|cc|cpp|h|hpp|sql|css|scss|vue|svelte|sh)$"
 KINDS = [("tests and checks", r"\b(cargo (test|nextest)|pytest|unittest|node --test|vitest|jest|playwright|go test|dotnet test|mvn|gradle|ctest|tox|(make|npm|pnpm|yarn)\b[^|;&]*\b(test|check|ci|gate|small|verify)\w*)"),
@@ -64,17 +66,29 @@ def gates_in(path):
 def within(gates, a, b): return sum(max(0, min(b, d) - max(a, c)) for c, d in gates) / 60
 
 
-def read(text, story, tests, pause, gates=()):
-    rows, last, spent, broken = [], None, 0, False
+def stories_on(folder):
+    """The numbers of the stories on a wiki's backlog: the headings that start with one."""
+    folder = Path(folder); pages = [*folder.glob("Backlog*.md"), *(folder / "Backlog").rglob("*.md")]
+    try: found = {n for p in pages for n in re.findall(r"^#{1,6} +([A-Z][A-Z0-9]{0,9}-[0-9]{1,6})\b", p.read_text(encoding="utf-8"), re.M)}
+    except (OSError, UnicodeDecodeError) as e: stop(f"the backlog: {e}")
+    if not found: stop(f"no story was found on a Backlog page in {folder}")
+    return found
+
+
+def read(text, story, tests, pause, gates=(), only=None):
+    rows, last, spent, broken, told = [], None, 0, False, set()
     for line in text.splitlines():
         if m := re.match(r"@(\d+) ([0-9a-f]{7,40})(?: \[([0-9a-f ]*)\])? (.*)$", line):
-            at, is_story = int(m[1]), bool(re.match(story, m[4])); gap = 0 if last is None else (at - last) / 60
-            if gap > 0: gap = max(gap - within(gates, last, at), 0)
             named = re.match(rf"(?:(?:{story})(?:\s*(?:,|&|\+|and\b)\s*)*)+", m[4])
+            # A pattern with no number in it, such as "feat:", names no story twice: each commit is one.
+            names = {x[0] if re.search(r"\d", x[0]) else m[2] for x in re.finditer(story, named[0])} if named else set()
+            if only is not None: names &= only
+            at, is_story = int(m[1]), bool(names - told); told |= names; gap = 0 if last is None else (at - last) / 60
+            if gap > 0: gap = max(gap - within(gates, last, at), 0)
             # Nobody can say how long a story took if it was the first commit of all, or had a break in it.
             if 0 <= gap <= pause and not (last is None and is_story): spent += gap
             else: broken = True
-            rows.append({"at": at, "hash": m[2], "from": None if m[3] is None else m[3].split(), "names": {x[0] for x in re.finditer(story, named[0])} if named else set(), "story": is_story, "min": spent if is_story and not broken else None, "test": 0, "product": 0}); last = at
+            rows.append({"at": at, "hash": m[2], "from": None if m[3] is None else m[3].split(), "names": names, "story": is_story, "min": spent if is_story and not broken else None, "test": 0, "product": 0}); last = at
             if is_story: spent, broken = 0, False
         elif rows and (m := re.match(r"(\d+)\t\d+\t(.+)$", line)):
             kind = "test" if re.search(tests, m[2]) else "product" if re.search(CODE, m[2]) else None
@@ -208,7 +222,7 @@ def session(path, idle):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--commits"); p.add_argument("--session", nargs="+", default=[]); p.add_argument("--story", default=STORY); p.add_argument("--tests", default=TESTS)
+    p.add_argument("--commits"); p.add_argument("--session", nargs="+", default=[]); p.add_argument("--story", default=STORY); p.add_argument("--backlog"); p.add_argument("--tests", default=TESTS)
     p.add_argument("--pause", type=float, default=120); p.add_argument("--idle", type=float, default=20)
     p.add_argument("--together", action="store_true"); p.add_argument("--gates"); p.add_argument("--record"); p.add_argument("--left", type=int); p.add_argument("--found", type=int); a = p.parse_args(); code = 0
     if not a.commits and not a.session: stop("give it --commits or --session")
@@ -219,7 +233,7 @@ def main():
     if a.commits:
         try: text = sys.stdin.read() if a.commits == "-" else open(a.commits, encoding="utf-8", errors="replace").read()
         except OSError as e: stop(e.strerror)
-        gates = gates_in(a.gates) if a.gates else []; rows = read(text, a.story, a.tests, a.pause, () if a.together else gates)
+        gates = gates_in(a.gates) if a.gates else []; rows = read(text, a.story, a.tests, a.pause, () if a.together else gates, stories_on(a.backlog) if a.backlog else None)
         if a.record: code = record(rows, a.record, a.left, a.found, a.together, a.pause, gates)
         else:
             side_by_side(rows, a.pause) if a.together else commits(rows)

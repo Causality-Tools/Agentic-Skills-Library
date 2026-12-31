@@ -82,12 +82,19 @@ def main():
     side = lambda *a, text: look("--together", *a, text=text)
     case("together", side(text=later), 0, "6 commits, 5 stories joined in 1.0 hours", "each story joined: 12, or 5.0 stories an hour", "no story finished: 20 minutes")
     case("together, with no parents", side(text=history([10])), 2, "needs each commit's parents")
-    case("one at a time, with parents in it", look(text=later), 0, "6 commits, 4 stories")
+    case("one at a time, with parents in it", look(text=later), 0, "6 commits, 3 stories")
     page.write_text(READY, encoding="utf-8"); case("together: the start", side("--record", page, "--left", 9, "--found", 0, text=first), 0, "Start: 30 minutes for each story joined")
     more = later.replace("XY-005 Five", "XY-005 & XY-006 Five")
     case("together: work older than the last row, joined after it, counts", side("--record", page, "--left", 4, "--found", 0, text=more), 0, "On goal: 6 minutes for each story joined"); assert rows()[1][1:6] == ["5" * 7, "5", "6", "6", "20"] and rows()[1][12] == "Side by side.", rows()
     case("together: asked twice", side("--record", page, "--left", 4, "--found", 0, text=more), 0, "0 of 5 stories", "Nothing added")
     case("together: a break", side(text=later + c(400, "6", "5", "XY-009 Nine")), 0, "1 breaks", "6 stories joined in 1.0 hours")
+
+    # What is no story: a bug's number, a decision's, and a story that is named again.
+    mixed = c(0, "0", "", "Start of it all") + c(10, "1", "0", "XY-001 One") + c(20, "2", "1", "BUG-001: a mend") + c(30, "3", "2", "XY-001: mended again") + c(40, "4", "3", "TD-004 A decision") + c(50, "5", "4", "ZZ-009 Not on the backlog") + c(60, "6", "5", "XY-002 Two")
+    case("bugs, decisions and mends are no stories", look(text=mixed), 0, "3 stories, 3 of them timed", "longest 40"); case("the same, together", side(text=mixed), 0, "3 stories joined in 1.0 hours")
+    wiki = work / "wiki"; wiki.mkdir(); (wiki / "Backlog-Shop.md").write_text("# Epic: Shop\n\n### XY-001 One\n*M1*\n\n### XY-002 Two\n*M1*\n", encoding="utf-8")
+    case("only what is on the backlog", side("--backlog", wiki, text=mixed), 0, "2 stories joined in 1.0 hours"); case("no backlog there", look("--backlog", work / "nowhere", text=mixed), 2, "no story was found")
+    case("a pattern with no number", look("--story", "feat:", text=mixed.replace("XY-001", "feat:").replace("XY-002", "feat:")), 0, "7 commits, 3 stories")
 
     at = lambda s: f"2026-01-01T10:{s // 60:02d}:{s % 60:02d}.000Z"; use = {"input_tokens": 1000, "cache_read_input_tokens": 49000}
     call = lambda s, i, name, command: {"type": "assistant", "timestamp": at(s), "uuid": f"a{i}", "message": {"id": f"m{i}", "usage": use, "content": [{"type": "tool_use", "id": f"t{i}", "name": name, "input": {"command": command}}]}}
