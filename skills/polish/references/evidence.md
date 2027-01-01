@@ -11,6 +11,10 @@ Read this when somebody asks why a small mend is read again, or why not everythi
   faults are worth the risk of a mend. <https://learn.microsoft.com/en-us/archive/blogs/virtual_pc_guy/does-it-meet-the-bar> and
   <https://technet.microsoft.com/en-us/library/bb497042.aspx>
 
+- **Mending everything does not end.** Measured on one large build made by agents, at the end of December 2026: in 12 hours of mending with no bar,
+  168 faults were closed and 203 new ones were found, so more were open at the end than at the start. About 9 in 10 of the new ones were
+  only rough or small. Over half were found by whoever was mending something else.
+
 What follows from it: 40 small mends at 7% bring about three new faults. If the 40 were things that nobody would have met, the
 product is worse for it.
 

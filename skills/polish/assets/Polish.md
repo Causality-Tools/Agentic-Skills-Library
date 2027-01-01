@@ -12,6 +12,7 @@
 - **Time:** <minutes>, of <limit>
 - **Walked as:** <who>. **Not walked:** <who, which devices>
 - **Mends the reader found wrong:** <n> of <n>
+- **New faults found while mending:** <n>, against <n> closed
 
 ## Left, and why
 
